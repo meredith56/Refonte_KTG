@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KingTech Design — Agence Créative</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="main.js"></script>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    royal:     '#1a3a8f',
+                    royalDark: '#122970',
+                    royalLight:'#2350c8',
+                    mint:      '#3eb489',
+                    mintLight: '#4fd1a5',
+                    orange:    '#f97316',
+                    orangeHov: '#ea6c0a',
+                },
+                fontFamily: {
+                    display: ['"Playfair Display"', 'serif'],
+                    body:    ['"DM Sans"', 'sans-serif'],
+                },
+            }
+        }
+    }
+</script>
+
+<style>
+    /* ── Global ── */
+    * { box-sizing: border-box; }
+    body { font-family: 'DM Sans', sans-serif; scroll-behavior: smooth; }
+
+    /* ── Sticky Header Shadow ── */
+    header { position: sticky; top: 0; z-index: 50; }
+
+    /* ── Nav Hover underline ── */
+    .nav-link {
+        position: relative;
+        padding-bottom: 4px;
+        transition: color .25s;
+    }
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: 0; left: 0;
+        width: 0; height: 2px;
+        background: #2350c8;
+        transition: width .3s ease;
+    }
+    .nav-link:hover { color: #2350c8; }
+    .nav-link:hover::after { width: 100%; }
+
+    /* ── Hero gradient background ── */
+    .hero-bg {
+        background: linear-gradient(135deg, #1a3a8f 0%, #122970 60%, #0d1f55 100%);
+    }
+
+    /* ── Floating shapes in hero ── */
+    .hero-shape {
+        position: absolute;
+        border-radius: 50%;
+        opacity: .08;
+        animation: float 8s ease-in-out infinite;
+    }
+    @keyframes float {
+        0%, 100% { transform: translateY(0) scale(1); }
+        50%       { transform: translateY(-30px) scale(1.05); }
+    }
+
+    /* ── Card hover lift ── */
+    .card-lift {
+        transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .card-lift:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(26,58,143,.15);
+    }
+
+    /* ── Portfolio image zoom ── */
+    .portfolio-img { overflow: hidden; }
+    .portfolio-img img {
+        transition: transform .5s ease, filter .4s ease;
+        width: 100%; height: 100%; object-fit: cover;
+    }
+    .portfolio-img:hover img {
+        transform: scale(1.1);
+        filter: brightness(.85);
+    }
+    .portfolio-overlay {
+        position: absolute; inset: 0;
+        background: linear-gradient(to top, rgba(26,58,143,.75) 0%, transparent 60%);
+        opacity: 0;
+        transition: opacity .4s ease;
+    }
+    .portfolio-img:hover .portfolio-overlay { opacity: 1; }
+
+    /* ── Testimonial ── */
+    .testi-card {
+        transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .testi-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 36px rgba(26,58,143,.12);
+    }
+
+    /* ── Section reveal animation ── */
+    .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* ── Mobile menu ── */
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: block; }
+
+    /* ── Active nav ── */
+    .nav-active { color: #2350c8; font-weight: 600; }
+
+    /* ── Input focus ring ── */
+    .form-input:focus {
+        outline: none;
+        border-color: #1a3a8f;
+        box-shadow: 0 0 0 3px rgba(26,58,143,.15);
+    }
+
+    /* ── Stat counter animation ── */
+    .stat-num { transition: all .5s ease; }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #1a3a8f; border-radius: 3px; }
+</style>
+
+
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+<!--HEADER / NAVIGATION -->
+
+<header class="bg-white shadow-md">
+    <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between gap-6">
+
+
+    <!-- Portail Link -->
+    <a href="../accueil.html" class="flex items-center gap-2 text-royal font-semibold text-sm whitespace-nowrap hover:text-royalLight transition-colors duration-200 group">
+        <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform duration-200"></i>
+        <span>Portail</span>
+    </a>
+
+    <!-- Logo -->
+    <a href="home.html" class="flex-shrink-0">
+        <img src="Images/logo-kingtech-design.png"
+             alt="KingTech Design"
+             class="h-10 w-auto"
+             onerror="this.outerHTML='<span class=\'font-display font-bold text-royal text-xl\'>KingTech<span class=\'text-orange\'>Design</span></span>'">
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden md:flex items-center gap-7">
+        <a href="home.html"        class="nav-link nav-active text-sm font-medium text-gray-700"> Home </a>
+        <a href="porfolio.html"    class="nav-link text-sm font-medium text-gray-700">Portfolio</a>
+        <a href="services.html"    class="nav-link text-sm font-medium text-gray-700">Services</a>
+        <a href="testimonials.html"class="nav-link text-sm font-medium text-gray-700">Testimonials</a>
+        <a href="about.html"       class="nav-link text-sm font-medium text-gray-700"> About </a>
+        <a href="basket.html"      class="nav-link text-sm font-medium text-gray-700"> Basket</a>
+        <a href="help.html"        class="nav-link text-sm font-medium text-gray-700"> Help </a>
+    </nav>
+
+    <!-- CTA Button -->
+    <a href="contact.html"
+       class="hidden md:inline-flex items-center gap-2 bg-orange hover:bg-orangeHov text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5">
+        <i class="fa-solid fa-paper-plane text-xs"></i>
+        Contact
+    </a>
+
+    <!-- Hamburger -->
+    <button id="menu-btn"
+            class="md:hidden text-royal text-2xl focus:outline-none"
+            aria-label="Menu">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+</div>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="md:hidden bg-white border-t border-gray-100 px-6 pb-4">
+    <nav class="flex flex-col gap-3 pt-3">
+        <a href="home.html"        class="text-royal font-semibold text-sm py-1.5 border-b border-gray-100"> Home </a>
+        <a href="porfolio.html"    class="text-gray-700 hover:text-royalLight text-sm py-1.5 border-b border-gray-100 transition-colors">Portfolio</a>
+        <a href="services.html"    class="text-gray-700 hover:text-royalLight text-sm py-1.5 border-b border-gray-100 transition-colors">Services</a>
+        <a href="testimonials.html"class="text-gray-700 hover:text-royalLight text-sm py-1.5 border-b border-gray-100 transition-colors">Testimonials</a>
+        <a href="about.html"       class="text-gray-700 hover:text-royalLight text-sm py-1.5 border-b border-gray-100 transition-colors"> About </a>
+        <a href="basket.html"      class="text-gray-700 hover:text-royalLight text-sm py-1.5 border-b border-gray-100 transition-colors"> Basket </a>
+        <a href="help.html"        class="text-gray-700 hover:text-royalLight text-sm py-1.5 border-b border-gray-100 transition-colors"> Help </a>
+        <a href="contact.html"
+           class="mt-2 inline-flex items-center justify-center gap-2 bg-orange text-white text-sm font-semibold px-5 py-2.5 rounded-full">
+            <i class="fa-solid fa-paper-plane text-xs"></i> Contact
+        </a>
+    </nav>
+</div>
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero-bg relative overflow-hidden min-h-screen flex items-center">
+
+
+<!-- Floating background shapes -->
+<div class="hero-shape w-96 h-96 bg-white" style="top:-60px;right:-80px;animation-delay:0s;"></div>
+<div class="hero-shape w-64 h-64 bg-orange" style="bottom:-40px;left:-60px;animation-delay:3s;"></div>
+<div class="hero-shape w-48 h-48 bg-mint" style="top:40%;right:20%;animation-delay:5s;"></div>
+
+<div class="max-w-7xl mx-auto px-6 py-24 relative z-10 grid md:grid-cols-2 gap-16 items-center w-full">
+
+    <!-- Left: Text Content -->
+    <div class="reveal">
+        <!-- Badge -->
+        <span class="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white text-xs font-semibold px-4 py-2 rounded-full mb-6 backdrop-blur-sm">
+            <i class="fa-solid fa-star text-orange"></i>
+            Agence de communication
+        </span>
+
+        <!-- Heading -->
+        <h1 class="font-display text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight mb-6">
+            Donnons vie à vos
+            <span class="text-orange">idées créatives</span>
+        </h1>
+
+        <!-- Description -->
+        <p class="text-blue-100 text-lg leading-relaxed mb-8 max-w-lg">
+            Design graphique, identité visuelle, web design et stratégie de communication.
+            Nous transformons votre vision en une expérience visuelle mémorable.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-wrap gap-4 mb-10">
+            <a href="porfolio.html"
+               class="inline-flex items-center gap-2 bg-orange hover:bg-orangeHov text-white font-bold px-7 py-3.5 rounded-full shadow-xl transition-all duration-200 hover:shadow-orange/40 hover:-translate-y-1">
+                <i class="fa-solid fa-arrow-right"></i>
+                Voir nos réalisations
+            </a>
+            <a href="contact.html"
+               class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold px-7 py-3.5 rounded-full backdrop-blur-sm transition-all duration-200 hover:-translate-y-1">
+                <i class="fa-solid fa-file-invoice"></i>
+                Demander un devis
+            </a>
+        </div>
+
+        <!-- Service Pills -->
+        <div class="flex flex-wrap gap-3">
+            <span class="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white text-sm px-4 py-2 rounded-full backdrop-blur-sm">
+                <i class="fa-solid fa-palette text-mint"></i>
+                Design Graphique
+            </span>
+            <span class="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white text-sm px-4 py-2 rounded-full backdrop-blur-sm">
+                <i class="fa-solid fa-desktop text-mint"></i>
+                Web Design
+            </span>
+            <span class="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white text-sm px-4 py-2 rounded-full backdrop-blur-sm">
+                <i class="fa-solid fa-bullhorn text-mint"></i>
+                Communication
+            </span>
+        </div>
+    </div>
+
+    <!-- Right: Stats Cards -->
+    <div class="reveal grid grid-cols-2 gap-4" style="animation-delay:.2s">
+        <div class="bg-white/10 border border-white/20 backdrop-blur-sm rounded-2xl p-6 text-center hover:bg-white/15 transition-colors">
+            <p class="font-display text-4xl font-black text-orange mb-1">50+</p>
+            <p class="text-blue-100 text-sm font-medium">Clients satisfaits</p>
+        </div>
+        <div class="bg-white/10 border border-white/20 backdrop-blur-sm rounded-2xl p-6 text-center hover:bg-white/15 transition-colors">
+            <p class="font-display text-4xl font-black text-mint mb-1">120+</p>
+            <p class="text-blue-100 text-sm font-medium">Projets livrés</p>
+        </div>
+        <div class="bg-white/10 border border-white/20 backdrop-blur-sm rounded-2xl p-6 text-center hover:bg-white/15 transition-colors">
+            <p class="font-display text-4xl font-black text-orange mb-1">5 ans</p>
+            <p class="text-blue-100 text-sm font-medium">D'expérience</p>
+        </div>
+        <div class="bg-white/10 border border-white/20 backdrop-blur-sm rounded-2xl p-6 text-center hover:bg-white/15 transition-colors">
+            <p class="font-display text-4xl font-black text-mint mb-1">100%</p>
+            <p class="text-blue-100 text-sm font-medium">Satisfaction client</p>
+        </div>
+    </div>
+</div>
+
+<!-- Wave Divider -->
+<div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
+    <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#f9fafb"/>
+    </svg>
+</div>
+</section>
+
+<!-- NOS SERVICES -->
+
+<section class="py-24 bg-gray-50" id="services">
+    <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16 reveal">
+        <span class="inline-block text-mint font-semibold text-sm uppercase tracking-widest mb-3">Nos services</span>
+        <h2 class="font-display text-4xl md:text-5xl font-black text-royal mb-5">
+            Des solutions créatives sur mesure
+        </h2>
+        <p class="text-gray-500 text-lg max-w-2xl mx-auto leading-relaxed">
+            Nous offrons une gamme complète de services de design et de communication
+            pour accompagner votre entreprise dans sa croissance.
+        </p>
+    </div>
+
+    <!-- Services  -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- Service -->
+        <div class="card-lift bg-white rounded-2xl p-8 border border-gray-100 shadow-sm reveal">
+            <div class="w-14 h-14 bg-mint/10 rounded-xl flex items-center justify-center mb-6">
+                <i class="fa-solid fa-palette text-2xl text-mint"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-royal mb-3">Identité Visuelle</h3>
+            <p class="text-gray-500 text-sm leading-relaxed mb-5">
+                Création de logos, chartes graphiques et systèmes visuels complets qui
+                reflètent l'essence de votre marque.
+            </p>
+            <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                <span class="text-orange font-bold text-sm">À partir de 150 000 FCFA</span>
+                <a href="services.html" class="text-royal hover:text-royalLight transition-colors">
+                    <i class="fa-solid fa-arrow-right text-sm"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Service Card 2 -->
+        <div class="card-lift bg-white rounded-2xl p-8 border border-gray-100 shadow-sm reveal" style="animation-delay:.1s">
+            <div class="w-14 h-14 bg-mint/10 rounded-xl flex items-center justify-center mb-6">
+                <i class="fa-solid fa-desktop text-2xl text-mint"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-royal mb-3">Web Design</h3>
+            <p class="text-gray-500 text-sm leading-relaxed mb-5">
+                Conception de sites web modernes, responsives et optimisés pour
+                une expérience utilisateur exceptionnelle.
+            </p>
+            <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                <span class="text-orange font-bold text-sm">À partir de 300 000 FCFA</span>
+                <a href="services.html" class="text-royal hover:text-royalLight transition-colors">
+                    <i class="fa-solid fa-arrow-right text-sm"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Service -->
+        <div class="card-lift bg-white rounded-2xl p-8 border border-gray-100 shadow-sm reveal" style="animation-delay:.2s">
+            <div class="w-14 h-14 bg-mint/10 rounded-xl flex items-center justify-center mb-6">
+                <i class="fa-solid fa-bullhorn text-2xl text-mint"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-royal mb-3">Communication Digitale</h3>
+            <p class="text-gray-500 text-sm leading-relaxed mb-5">
+                Stratégie de contenu, gestion des réseaux sociaux et campagnes publicitaires ciblées.
+            </p>
+            <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                <span class="text-orange font-bold text-sm">À partir de 100 000 FCFA/mois</span>
+                <a href="services.html" class="text-royal hover:text-royalLight transition-colors">
+                    <i class="fa-solid fa-arrow-right text-sm"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Service -->
+        <div class="card-lift bg-white rounded-2xl p-8 border border-gray-100 shadow-sm reveal" style="animation-delay:.3s">
+            <div class="w-14 h-14 bg-mint/10 rounded-xl flex items-center justify-center mb-6">
+                <i class="fa-solid fa-pen-nib text-2xl text-mint"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-royal mb-3">Design Graphique</h3>
+            <p class="text-gray-500 text-sm leading-relaxed mb-5">
+                Création de supports print : flyers, brochures, cartes de visite,
+                affiches et packaging.
+            </p>
+            <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                <span class="text-orange font-bold text-sm">À partir de 50 000 FCFA</span>
+                <a href="services.html" class="text-royal hover:text-royalLight transition-colors">
+                    <i class="fa-solid fa-arrow-right text-sm"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Service Card 5 -->
+        <div class="card-lift bg-white rounded-2xl p-8 border border-gray-100 shadow-sm reveal" style="animation-delay:.4s">
+            <div class="w-14 h-14 bg-mint/10 rounded-xl flex items-center justify-center mb-6">
+                <i class="fa-solid fa-camera text-2xl text-mint"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-royal mb-3">Photographie & Retouche</h3>
+            <p class="text-gray-500 text-sm leading-relaxed mb-5">
+                Séances photo professionnelles, retouche d'images et montage pour vos projets visuels.
+            </p>
+            <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                <span class="text-orange font-bold text-sm">À partir de 75 000 FCFA</span>
+                <a href="services.html" class="text-royal hover:text-royalLight transition-colors">
+                    <i class="fa-solid fa-arrow-right text-sm"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Service-->
+        <div class="card-lift bg-white rounded-2xl p-8 border border-gray-100 shadow-sm reveal" style="animation-delay:.5s">
+            <div class="w-14 h-14 bg-mint/10 rounded-xl flex items-center justify-center mb-6">
+                <i class="fa-solid fa-table-columns text-2xl text-mint"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-royal mb-3">UI/UX Design</h3>
+            <p class="text-gray-500 text-sm leading-relaxed mb-5">
+                Conception d'interfaces utilisateur intuitives pour vos applications mobiles et web.
+            </p>
+            <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                <span class="text-orange font-bold text-sm">À partir de 200 000 FCFA</span>
+                <a href="services.html" class="text-royal hover:text-royalLight transition-colors">
+                    <i class="fa-solid fa-arrow-right text-sm"></i>
+                </a>
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!--PORTFOLIO -->
+
+<section class="py-24 bg-white" id="portfolio">
+    <div class="max-w-7xl mx-auto px-6">
+
+
+    <!--  Header -->
+    <div class="text-center mb-12 reveal">
+        <span class="inline-block text-mint font-semibold text-sm uppercase tracking-widest mb-3">Portfolio</span>
+        <h2 class="font-display text-4xl md:text-5xl font-black text-royal mb-5">
+            Nos réalisations récentes
+        </h2>
+        <p class="text-gray-500 text-lg max-w-2xl mx-auto leading-relaxed">
+            Découvrez une sélection de projets qui illustrent notre savoir-faire
+            et notre passion pour le design.
+        </p>
+    </div>
+
+    <!--  Tabs -->
+    <div class="flex flex-wrap justify-center gap-3 mb-12 reveal">
+        <a href="tout.html"
+           class="px-5 py-2 rounded-full bg-royal text-white text-sm font-semibold shadow transition-all hover:bg-royalLight">
+            Tout
+        </a>
+        <a href="branding.html"
+           class="px-5 py-2 rounded-full border border-gray-200 text-gray-600 text-sm font-semibold hover:bg-royal hover:text-white hover:border-royal transition-all">
+            Branding
+        </a>
+        <a href="web.html"
+           class="px-5 py-2 rounded-full border border-gray-200 text-gray-600 text-sm font-semibold hover:bg-royal hover:text-white hover:border-royal transition-all">
+            Web
+        </a>
+        <a href="print.html"
+           class="px-5 py-2 rounded-full border border-gray-200 text-gray-600 text-sm font-semibold hover:bg-royal hover:text-white hover:border-royal transition-all">
+            Print
+        </a>
+        <a href="Social Media.html"
+           class="px-5 py-2 rounded-full border border-gray-200 text-gray-600 text-sm font-semibold hover:bg-royal hover:text-white hover:border-royal transition-all">
+            Social Media
+        </a>
+    </div>
+
+    <!-- Portfolio Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Item 1 -->
+        <div class="portfolio-img relative rounded-2xl h-64 bg-gray-100 reveal cursor-pointer">
+            <img src="Images/branding.jpg" alt="Identité Visuelle — Luxe Cosmétiques">
+            <div class="portfolio-overlay rounded-2xl"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-5 z-10 opacity-0 group-hover:opacity-100 transition-opacity"
+                 style="transition: opacity .4s ease;">
+                <span class="text-xs font-bold text-orange uppercase tracking-widest">Branding</span>
+                <p class="text-white font-bold text-lg leading-tight">Identité Visuelle — Luxe Cosmétiques</p>
+            </div>
+            <!-- Always-visible label on hover via overlay -->
+            <div class="portfolio-label absolute bottom-0 left-0 right-0 p-5 rounded-b-2xl"
+                 style="background:linear-gradient(to top, rgba(26,58,143,.85) 0%, transparent 100%); opacity:0; transition:opacity .4s ease;">
+                <span class="block text-xs font-bold text-orange uppercase tracking-widest">Branding</span>
+                <span class="block text-white font-semibold text-sm">Identité Visuelle — Luxe Cosmétiques</span>
+            </div>
+        </div>
+
+        <div class="portfolio-img relative rounded-2xl h-64 bg-gray-100 reveal cursor-pointer" style="animation-delay:.1s">
+            <img src="Images/web-design.jpg" alt="Site Web — Cabinet d'Avocats">
+            <div class="portfolio-overlay rounded-2xl"></div>
+            <div class="portfolio-label absolute bottom-0 left-0 right-0 p-5 rounded-b-2xl"
+                 style="background:linear-gradient(to top, rgba(26,58,143,.85) 0%, transparent 100%); opacity:0; transition:opacity .4s ease;">
+                <span class="block text-xs font-bold text-orange uppercase tracking-widest">Web</span>
+                <span class="block text-white font-semibold text-sm">Site Web — Cabinet d'Avocats</span>
+            </div>
+        </div>
+
+        <div class="portfolio-img relative rounded-2xl h-64 bg-gray-100 reveal cursor-pointer" style="animation-delay:.2s">
+            <img src="Images/social-media.jpg" alt="Campagne Réseaux Sociaux — Restaurant">
+            <div class="portfolio-overlay rounded-2xl"></div>
+            <div class="portfolio-label absolute bottom-0 left-0 right-0 p-5 rounded-b-2xl"
+                 style="background:linear-gradient(to top, rgba(26,58,143,.85) 0%, transparent 100%); opacity:0; transition:opacity .4s ease;">
+                <span class="block text-xs font-bold text-orange uppercase tracking-widest">Social Media</span>
+                <span class="block text-white font-semibold text-sm">Campagne Réseaux Sociaux — Restaurant</span>
+            </div>
+        </div>
+
+        
+        <div class="portfolio-img relative rounded-2xl h-64 bg-gray-100 reveal cursor-pointer" style="animation-delay:.3s">
+            <img src="Images/packaging.jpg" alt="Packaging — Produits Alimentaires">
+            <div class="portfolio-overlay rounded-2xl"></div>
+            <div class="portfolio-label absolute bottom-0 left-0 right-0 p-5 rounded-b-2xl"
+                 style="background:linear-gradient(to top, rgba(26,58,143,.85) 0%, transparent 100%); opacity:0; transition:opacity .4s ease;">
+                <span class="block text-xs font-bold text-orange uppercase tracking-widest">Print</span>
+                <span class="block text-white font-semibold text-sm">Packaging — Produits Alimentaires</span>
+            </div>
+        </div>
+
+        <div class="portfolio-img relative rounded-2xl h-64 bg-gray-100 reveal cursor-pointer" style="animation-delay:.4s">
+            <img src="Images/print.jpg" alt="Brochure Corporate — Groupe Industrie">
+            <div class="portfolio-overlay rounded-2xl"></div>
+            <div class="portfolio-label absolute bottom-0 left-0 right-0 p-5 rounded-b-2xl"
+                 style="background:linear-gradient(to top, rgba(26,58,143,.85) 0%, transparent 100%); opacity:0; transition:opacity .4s ease;">
+                <span class="block text-xs font-bold text-orange uppercase tracking-widest">Print</span>
+                <span class="block text-white font-semibold text-sm">Brochure Corporate — Groupe Industrie</span>
+            </div>
+        </div>
+
+        <div class="portfolio-img relative rounded-2xl h-64 bg-gray-100 reveal cursor-pointer" style="animation-delay:.5s">
+            <img src="Images/app-design.jpg" alt="Application Mobile — FinTech">
+            <div class="portfolio-overlay rounded-2xl"></div>
+            <div class="portfolio-label absolute bottom-0 left-0 right-0 p-5 rounded-b-2xl"
+                 style="background:linear-gradient(to top, rgba(26,58,143,.85) 0%, transparent 100%); opacity:0; transition:opacity .4s ease;">
+                <span class="block text-xs font-bold text-orange uppercase tracking-widest">Web</span>
+                <span class="block text-white font-semibold text-sm">Application Mobile — FinTech</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- View All Button -->
+    <div class="text-center mt-12 reveal">
+        <a href="porfolio.html"
+           class="inline-flex items-center gap-2 bg-orange hover:bg-orangeHov text-white font-bold px-8 py-3.5 rounded-full shadow-lg transition-all duration-200 hover:shadow-orange/30 hover:-translate-y-1">
+            <i class="fa-solid fa-eye"></i>
+            Voir tout le portfolio
+        </a>
+    </div>
+</div>
+</section>
+
+<!--TÉMOIGNAGES-->
+
+<section class="py-24 bg-gray-50" id="temoignages">
+    <div class="max-w-7xl mx-auto px-6">
+    <!--  Header -->
+    <div class="text-center mb-16 reveal">
+        <span class="inline-block text-mint font-semibold text-sm uppercase tracking-widest mb-3">Témoignages</span>
+        <h2 class="font-display text-4xl md:text-5xl font-black text-royal mb-5">
+            Ce que disent nos clients
+        </h2>
+        <p class="text-gray-500 text-lg max-w-xl mx-auto">
+            La satisfaction de nos clients est notre meilleure carte de visite.
+        </p>
+    </div>
+
+    <!-- Testimonials  -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        
+        <div class="testi-card bg-white rounded-2xl p-8 border border-gray-100 shadow-sm reveal">
+            <i class="fa-solid fa-quote-right text-3xl text-mint/40 mb-5 block"></i>
+            <p class="text-gray-600 leading-relaxed mb-6 italic">
+                KingTech Design a parfaitement capturé l'essence de notre marque. Leur créativité et leur
+                professionnalisme sont remarquables. Notre nouvelle identité visuelle a considérablement
+                renforcé notre image.
+            </p>
+            <div class="flex items-center gap-4 pt-4 border-t border-gray-100">
+                <div class="w-12 h-12 rounded-full bg-royal flex items-center justify-center text-white font-bold font-display text-lg flex-shrink-0">
+                    MN
+                </div>
+                <div>
+                    <p class="font-bold text-royal text-sm">Marie Nguemo</p>
+                    <p class="text-gray-400 text-xs">Directrice, Luxe Cosmétiques</p>
+                </div>
+                <div class="ml-auto flex gap-0.5">
+                    <i class="fa-solid fa-star text-orange text-xs"></i>
+                    <i class="fa-solid fa-star text-orange text-xs"></i>
+                    <i class="fa-solid fa-star text-orange text-xs"></i>
+                    <i class="fa-solid fa-star text-orange text-xs"></i>
+                    <i class="fa-solid fa-star text-orange text-xs"></i>
+                </div>
+            </div>
+        </div>
+
+       
+        <div class="testi-card bg-white rounded-2xl p-8 border border-gray-100 shadow-sm reveal" style="animation-delay:.1s">
+            <i class="fa-solid fa-quote-right text-3xl text-mint/40 mb-5 block"></i>
+            <p class="text-gray-600 leading-relaxed mb-6 italic">
+                La campagne sur les réseaux sociaux a dépassé toutes nos attentes. Nos réservations ont
+                augmenté de 40% en trois mois. Une équipe à l'écoute et réactive.
+            </p>
+            <div class="flex items-center gap-4 pt-4 border-t border-gray-100">
+                <div class="w-12 h-12 rounded-full bg-mint flex items-center justify-center text-white font-bold font-display text-lg flex-shrink-0">
+                    PM
+                </div>
+                <div>
+                    <p class="font-bold text-royal text-sm">Paul Mbarga</p>
+                    <p class="text-gray-400 text-xs">Gérant, Restaurant Le Palmier</p>
+                </div>
+                <div class="ml-auto flex gap-0.5">
+                    <i class="fa-solid fa-star text-orange text-xs"></i>
+                    <i class="fa-solid fa-star text-orange text-xs"></i>
+                    <i class="fa-solid fa-star text-orange text-xs"></i>
+                    <i class="fa-solid fa-star text-orange text-xs"></i>
+                    <i class="fa-solid fa-star text-orange text-xs"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testi 3 -->
+        <div class="testi-card bg-white rounded-2xl p-8 border border-gray-100 shadow-sm reveal" style="animation-delay:.2s">
+            <i class="fa-solid fa-quote-right text-3xl text-mint/40 mb-5 block"></i>
+            <p class="text-gray-600 leading-relaxed mb-6 italic">
+                Notre site web est exactement ce que nous imaginions, voire mieux. L'expérience utilisateur est fluide
+                et le design reflète parfaitement nos valeurs d'innovation.
+            </p>
+            <div class="flex items-center gap-4 pt-4 border-t border-gray-100">
+                <div class="w-12 h-12 rounded-full bg-orange flex items-center justify-center text-white font-bold font-display text-lg flex-shrink-0">
+                    SE
+                </div>
+                <div>
+                    <p class="font-bold text-royal text-sm">Sylvie Ekotto</p>
+                    <p class="text-gray-400 text-xs">CEO, TechStart Cameroun</p>
+                </div>
+                <div class="ml-auto flex gap-0.5">
+                    <i class="fa-solid fa-star text-orange text-xs"></i>
+                    <i class="fa-solid fa-star text-orange text-xs"></i>
+                    <i class="fa-solid fa-star text-orange text-xs"></i>
+                    <i class="fa-solid fa-star text-orange text-xs"></i>
+                    <i class="fa-solid fa-star text-orange text-xs"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testi 4 -->
+        <div class="testi-card bg-white rounded-2xl p-8 border border-gray-100 shadow-sm reveal" style="animation-delay:.3s">
+            <i class="fa-solid fa-quote-right text-3xl text-mint/40 mb-5 block"></i>
+            <p class="text-gray-600 leading-relaxed mb-6 italic">
+                Collaboration excellente du début à la fin. Ils ont su comprendre nos besoins
+                et proposer des solutions créatives pertinentes. Je recommande vivement.
+            </p>
+            <div class="flex items-center gap-4 pt-4 border-t border-gray-100">
+                <div class="w-12 h-12 rounded-full bg-royalDark flex items-center justify-center text-white font-bold font-display text-lg flex-shrink-0">
+                    JF
+                </div>
+                <div>
+                    <p class="font-bold text-royal text-sm">Jean-Pierre Fotso</p>
+                    <p class="text-gray-400 text-xs">Directeur Marketing, Groupe Azur</p>
+                </div>
+                <div class="ml-auto flex gap-0.5">
+                    <i class="fa-solid fa-star text-orange text-xs"></i>
+                    <i class="fa-solid fa-star text-orange text-xs"></i>
+                    <i class="fa-solid fa-star text-orange text-xs"></i>
+                    <i class="fa-solid fa-star text-orange text-xs"></i>
+                    <i class="fa-solid fa-star text-orange text-xs"></i>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- À PROPOS -->
+
+<section class="py-24 bg-white" id="apropos">
+    <div class="max-w-7xl mx-auto px-6">
+    <div class="grid md:grid-cols-2 gap-16 items-center">
+        <div class="reveal">
+            <span class="inline-block text-mint font-semibold text-sm uppercase tracking-widest mb-3">À Propos</span>
+            <h2 class="font-display text-4xl md:text-5xl font-black text-royal mb-6 leading-tight">
+                Une équipe passionnée au service de votre image
+            </h2>
+            <p class="text-gray-500 leading-relaxed mb-5">
+                Fondée au cœur de Douala, <strong class="text-royal">KingTech Design</strong> est née de la volonté de proposer
+                des services de design de qualité internationale aux entreprises camerounaises et africaines.
+            </p>
+            <p class="text-gray-500 leading-relaxed mb-5">
+                Notre équipe pluridisciplinaire rassemble des designers graphiques, des développeurs web et des
+                stratèges en communication, tous animés par la même passion : créer des expériences visuelles
+                qui marquent les esprits.
+            </p>
+            <p class="text-gray-500 leading-relaxed mb-8">
+                Depuis notre création, nous avons accompagné plus de <strong class="text-royal">50 entreprises</strong> dans leur
+                transformation visuelle, des startups aux grands groupes, en passant par les PME et les institutions.
+            </p>
+
+            <!-- Stats Row -->
+            <div class="grid grid-cols-3 gap-4">
+                <div class="text-center bg-royal/5 rounded-xl p-4">
+                    <p class="font-display text-3xl font-black text-royal">50+</p>
+                    <p class="text-gray-500 text-xs mt-1">Clients</p>
+                </div>
+                <div class="text-center bg-mint/10 rounded-xl p-4">
+                    <p class="font-display text-3xl font-black text-mint">120+</p>
+                    <p class="text-gray-500 text-xs mt-1">Projets</p>
+                </div>
+                <div class="text-center bg-orange/10 rounded-xl p-4">
+                    <p class="font-display text-3xl font-black text-orange">5 ans</p>
+                    <p class="text-gray-500 text-xs mt-1">D'expérience</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Values Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 reveal" style="animation-delay:.2s">
+
+            <div class="card-lift bg-white border border-gray-100 rounded-2xl p-6 shadow-sm">
+                <div class="w-12 h-12 bg-mint/10 rounded-xl flex items-center justify-center mb-4">
+                    <i class="fa-regular fa-lightbulb text-xl text-mint"></i>
+                </div>
+                <h4 class="font-display font-bold text-royal mb-2">Créativité</h4>
+                <p class="text-gray-500 text-sm leading-relaxed">
+                    Chaque projet est une opportunité d'innover et de repousser les limites du design.
+                </p>
+            </div>
+
+            <div class="card-lift bg-white border border-gray-100 rounded-2xl p-6 shadow-sm">
+                <div class="w-12 h-12 bg-mint/10 rounded-xl flex items-center justify-center mb-4">
+                    <i class="fa-regular fa-circle-dot text-xl text-mint"></i>
+                </div>
+                <h4 class="font-display font-bold text-royal mb-2">Précision</h4>
+                <p class="text-gray-500 text-sm leading-relaxed">
+                    Nous portons une attention méticuleuse aux détails pour un résultat impeccable.
+                </p>
+            </div>
+
+            <div class="card-lift bg-white border border-gray-100 rounded-2xl p-6 shadow-sm">
+                <div class="w-12 h-12 bg-mint/10 rounded-xl flex items-center justify-center mb-4">
+                    <i class="fa-regular fa-heart text-xl text-mint"></i>
+                </div>
+                <h4 class="font-display font-bold text-royal mb-2">Passion</h4>
+                <p class="text-gray-500 text-sm leading-relaxed">
+                    Notre amour du design transparaît dans chaque pixel et chaque création.
+                </p>
+            </div>
+
+            <div class="card-lift bg-white border border-gray-100 rounded-2xl p-6 shadow-sm">
+                <div class="w-12 h-12 bg-mint/10 rounded-xl flex items-center justify-center mb-4">
+                    <i class="fa-solid fa-user-group text-xl text-mint"></i>
+                </div>
+                <h4 class="font-display font-bold text-royal mb-2">Collaboration</h4>
+                <p class="text-gray-500 text-sm leading-relaxed">
+                    Nous travaillons main dans la main avec nos clients pour dépasser leurs attentes.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- CONTACT-->
+
+<section class="py-24 bg-gray-50" id="contact">
+    <form action="send_mail.php" method="POST"></form>
+    <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16 reveal">
+        <span class="inline-block text-mint font-semibold text-sm uppercase tracking-widest mb-3">Contact</span>
+        <h2 class="font-display text-4xl md:text-5xl font-black text-royal mb-5">
+            Parlons de votre projet
+        </h2>
+        <p class="text-gray-500 text-lg max-w-xl mx-auto">
+            Prêt à donner vie à vos idées ? Contactez-nous dès aujourd'hui.
+        </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-12 items-start">
+
+        <!-- Contact Form -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 reveal">
+            <h3 class="font-display text-2xl font-bold text-royal mb-6">Envoyer un message</h3>
+
+            <div class="space-y-5">
+
+                <!-- Nom -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2" for="Nomcomp">
+                        Nom complet
+                    </label>
+                    <div class="relative">
+                        <i class="fa-solid fa-user absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                        <input
+                            type="text"
+                            id="Nomcomp"
+                            name="Nomcomp"
+                            placeholder="Votre nom complet"
+                            class="form-input w-full pl-11 pr-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50 text-gray-800 text-sm placeholder-gray-400 transition-all duration-200"
+                        >
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2" for="Email">
+                        Adresse email
+                    </label>
+                    <div class="relative">
+                        <i class="fa-solid fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                        <input
+                            type="email"
+                            id="Email"
+                            name="Email"
+                            placeholder="votreemail@exemple.com"
+                            required
+                            class="form-input w-full pl-11 pr-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50 text-gray-800 text-sm placeholder-gray-400 transition-all duration-200"
+                        >
+                    </div>
+                </div>
+
+                <!-- Formation -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2" for="Formation">
+                        Service souhaité
+                    </label>
+                    <div class="relative">
+                        <i class="fa-solid fa-list absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                        <input
+                            type="text"
+                            id="Formation"
+                            name="Formation souhaitée"
+                            placeholder="Sélectionner un service"
+                            required
+                            class="form-input w-full pl-11 pr-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50 text-gray-800 text-sm placeholder-gray-400 transition-all duration-200"
+                        >
+                    </div>
+                </div>
+
+                <!-- Message -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2" for="Message">
+                        Votre message
+                    </label>
+                    <textarea
+                        id="Message"
+                        name="Message"
+                        rows="4"
+                        placeholder="Précisez votre demande (inscription, informations, financement...)"
+                        required
+                        class="form-input w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50 text-gray-800 text-sm placeholder-gray-400 transition-all duration-200 resize-none"
+                    ></textarea>
+                </div>
+
+                <!-- Submit -->
+                <button
+                    type="button"
+                    class="w-full flex items-center justify-center gap-3 bg-orange hover:bg-orangeHov text-white font-bold py-4 rounded-xl shadow-lg transition-all duration-200 hover:shadow-orange/30 hover:-translate-y-0.5 text-sm">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    Envoyer ma demande
+                </button>
+
+            </div>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="space-y-6 reveal" style="animation-delay:.2s">
+
+            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex items-start gap-5 card-lift">
+                <div class="w-12 h-12 bg-mint/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-envelope text-mint text-lg"></i>
+                </div>
+                <div>
+                    <p class="font-bold text-royal mb-1">Email</p>
+                    <a href="mailto:kingtechdesign28@gmail.com"
+                       class="text-gray-500 text-sm hover:text-royalLight transition-colors">
+                        kingtechdesign28@gmail.com
+                    </a>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex items-start gap-5 card-lift">
+                <div class="w-12 h-12 bg-mint/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-phone text-mint text-lg"></i>
+                </div>
+                <div>
+                    <p class="font-bold text-royal mb-1">Téléphone</p>
+                    <a href="tel:+237698964290"
+                       class="text-gray-500 text-sm hover:text-royalLight transition-colors">
+                        +237 698 96 42 90
+                    </a>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex items-start gap-5 card-lift">
+                <div class="w-12 h-12 bg-mint/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-map-marker-alt text-mint text-lg"></i>
+                </div>
+                <div>
+                    <p class="font-bold text-royal mb-1">Adresse</p>
+                    <p class="text-gray-500 text-sm">Yaoundé, Cameroun</p>
+                </div>
+            </div>
+
+            <!-- WhatsApp CTA -->
+            <a href="https://wa.me/237698964290"
+               target="_blank"
+               class="flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#1ebe59] text-white font-bold py-4 rounded-2xl shadow-lg transition-all duration-200 hover:-translate-y-0.5 text-sm">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                Discuter sur WhatsApp
+            </a>
+
+        </div>
+    </div>
+</div>
+</section>
+
+<!--  FOOTER-->   
+<footer class="bg-royal text-white">
+
+<!-- Main  -->
+<div class="max-w-7xl mx-auto px-6 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+
+        <!-- Brand Column -->
+        <div class="lg:col-span-1">
+            <img src="Images/logo-kingtech-design.png"
+                 alt="KingTech Design"
+                 class="h-10 w-auto mb-5 brightness-0 invert"
+                 onerror="this.outerHTML='<span class=\'font-display font-bold text-white text-xl\'>KingTech<span class=\'text-orange\'>Design</span></span>'">
+            <p class="text-blue-200 text-sm leading-relaxed mb-6">
+                Votre partenaire créatif pour une communication visuelle percutante et mémorable.
+            </p>
+            <!-- Social Icons -->
+            <div class="flex gap-3">
+                <a href="#"
+                   class="w-9 h-9 bg-white/10 hover:bg-orange rounded-lg flex items-center justify-center transition-colors duration-200">
+                    <i class="fa-brands fa-facebook-f text-sm"></i>
+                </a>
+                <a href="#"
+                   class="w-9 h-9 bg-white/10 hover:bg-orange rounded-lg flex items-center justify-center transition-colors duration-200">
+                    <i class="fa-brands fa-instagram text-sm"></i>
+                </a>
+                <a href="#"
+                   class="w-9 h-9 bg-white/10 hover:bg-orange rounded-lg flex items-center justify-center transition-colors duration-200">
+                    <i class="fa-brands fa-linkedin-in text-sm"></i>
+                </a>
+                <a href="#"
+                   class="w-9 h-9 bg-white/10 hover:bg-orange rounded-lg flex items-center justify-center transition-colors duration-200">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div>
+            <h5 class="font-bold text-white text-sm uppercase tracking-widest mb-5 pb-3 border-b border-white/20">
+                Navigation
+            </h5>
+            <ul class="space-y-3">
+                <li>
+                    <a href="home.html"
+                       class="text-blue-200 text-sm hover:text-white hover:pl-1 transition-all duration-200 flex items-center gap-2">
+                        <i class="fa-solid fa-chevron-right text-xs text-mint"></i> Accueil
+                    </a>
+                </li>
+                <li>
+                    <a href="porfolio.html"
+                       class="text-blue-200 text-sm hover:text-white hover:pl-1 transition-all duration-200 flex items-center gap-2">
+                        <i class="fa-solid fa-chevron-right text-xs text-mint"></i> Portfolio
+                    </a>
+                </li>
+                <li>
+                    <a href="services.html"
+                       class="text-blue-200 text-sm hover:text-white hover:pl-1 transition-all duration-200 flex items-center gap-2">
+                        <i class="fa-solid fa-chevron-right text-xs text-mint"></i> Services
+                    </a>
+                </li>
+                <li>
+                    <a href="testimonials.html"
+                       class="text-blue-200 text-sm hover:text-white hover:pl-1 transition-all duration-200 flex items-center gap-2">
+                        <i class="fa-solid fa-chevron-right text-xs text-mint"></i> Témoignages
+                    </a>
+                </li>
+                <li>
+                    <a href="about.html"
+                       class="text-blue-200 text-sm hover:text-white hover:pl-1 transition-all duration-200 flex items-center gap-2">
+                        <i class="fa-solid fa-chevron-right text-xs text-mint"></i> À Propos
+                    </a>
+                </li>
+                <li>
+                    <a href="contact.html"
+                       class="text-blue-200 text-sm hover:text-white hover:pl-1 transition-all duration-200 flex items-center gap-2">
+                        <i class="fa-solid fa-chevron-right text-xs text-mint"></i> Contact
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Groupe KingTech Column -->
+        <div>
+            <h5 class="font-bold text-white text-sm uppercase tracking-widest mb-5 pb-3 border-b border-white/20">
+                Groupe KingTech
+            </h5>
+            <ul class="space-y-3">
+                <li>
+                    <a class="text-blue-200 text-sm hover:text-white hover:pl-1 transition-all duration-200 flex items-center gap-2">
+                        <i class="fa-solid fa-chevron-right text-xs text-mint"></i> Portail KingTech
+                    </a>
+                </li>
+                <li>
+                    <a href="#"
+                       class="text-blue-200 text-sm hover:text-white hover:pl-1 transition-all duration-200 flex items-center gap-2">
+                        <i class="fa-solid fa-chevron-right text-xs text-mint"></i> KingTech Design
+                    </a>
+                </li>
+                <li>
+                    <a href="#"
+                       class="text-blue-200 text-sm hover:text-white hover:pl-1 transition-all duration-200 flex items-center gap-2">
+                        <i class="fa-solid fa-chevron-right text-xs text-mint"></i> KingTech Travel
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Contact Column -->
+        <div>
+            <h5 class="font-bold text-white text-sm uppercase tracking-widest mb-5 pb-3 border-b border-white/20">
+                Contact
+            </h5>
+            <ul class="space-y-4">
+                <li class="flex items-start gap-3">
+                    <div class="w-8 h-8 bg-mint/20 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <i class="fa-solid fa-envelope text-mint text-xs"></i>
+                    </div>
+                    <a href="mailto:kingtechdesign28@gmail.com"
+                       class="text-blue-200 text-sm hover:text-white transition-colors break-all">
+                        kingtechdesign28@gmail.com
+                    </a>
+                </li>
+                <li class="flex items-start gap-3">
+                    <div class="w-8 h-8 bg-mint/20 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <i class="fa-solid fa-phone text-mint text-xs"></i>
+                    </div>
+                    <a href="tel:+237698964290"
+                       class="text-blue-200 text-sm hover:text-white transition-colors">
+                        +237 698 96 42 90
+                    </a>
+                </li>
+                <li class="flex items-start gap-3">
+                    <div class="w-8 h-8 bg-mint/20 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <i class="fa-solid fa-map-marker-alt text-mint text-xs"></i>
+                    </div>
+                    <span class="text-blue-200 text-sm">Yaoundé, Cameroun</span>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+</div>
+
+<!-- Footer -->
+<div class="border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row items-center justify-between gap-3">
+        <p class="text-blue-300 text-xs text-center md:text-left">
+            ©️ 2026 KingTech Design — Filiale du groupe KingTech. Tous droits réservés.
+        </p>
+        <div class="flex items-center gap-4">
+            <a href="#" class="text-blue-300 hover:text-white text-xs transition-colors">Politique de confidentialité</a>
+            <span class="text-white/20">|</span>
+            <a href="#" class="text-blue-300 hover:text-white text-xs transition-colors">Mentions légales</a>
+        </div>
+    </div>
+</div>
+
+
+</footer>
+
+
+<script>
+    // ── Mobile Menu Toggle ──
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('open');
+        const icon = menuBtn.querySelector('i');
+        icon.classList.toggle('fa-bars');
+        icon.classList.toggle('fa-times');
+    });
+
+    // ── Scroll Reveal Animation ──
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // ── Portfolio image overlay on hover (JS fallback) ──
+    document.querySelectorAll('.portfolio-img').forEach(item => {
+        const label = item.querySelector('.portfolio-label');
+        item.addEventListener('mouseenter', () => {
+            if (label) label.style.opacity = '1';
+        });
+        item.addEventListener('mouseleave', () => {
+            if (label) label.style.opacity = '0';
+        });
+    });
+
+    // ── Sticky Header Shadow on Scroll ──
+    window.addEventListener('scroll', () => {
+        const header = document.querySelector('header');
+        if (window.scrollY > 10) {
+            header.classList.add('shadow-lg');
+        } else {
+            header.classList.remove('shadow-lg');
+        }
+    });
+</script>
+
+</body>
+</html>

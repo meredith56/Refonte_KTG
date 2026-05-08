@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aide & FAQ </title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        royal:      '#1a3a8f',
+                        royalDark:  '#122970',
+                        royalLight: '#2350c8',
+                        mint:       '#3eb489',
+                        mintLight:  '#4fd1a5',
+                        orange:     '#f97316',
+                        orangeHov:  '#ea6c0a',
+                    },
+                    fontFamily: {
+                        display: ['"Playfair Display"', 'serif'],
+                        body:    ['"DM Sans"', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'DM Sans', sans-serif; scroll-behavior: smooth; }
+        header { position: sticky; top: 0; z-index: 50; }
+
+        .nav-link { position: relative; padding-bottom: 4px; transition: color .25s; }
+        .nav-link::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: #2350c8; transition: width .3s ease; }
+        .nav-link:hover { color: #2350c8; }
+        .nav-link:hover::after { width: 100%; }
+        .nav-active { color: #2350c8; font-weight: 600; }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #1a3a8f 0%, #122970 60%, #0d1f55 100%);
+        }
+        .hero-shape { position: absolute; border-radius: 50%; opacity: .08; animation: float 8s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-30px) scale(1.05); } }
+
+        .card-lift { transition: transform .3s ease, box-shadow .3s ease; }
+        .card-lift:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(26,58,143,.12); }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: opacity .7s ease, transform .7s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        #mobile-menu { display: none; }
+        #mobile-menu.open { display: block; }
+
+        /* FAQ Accordion */
+        .faq-item { border-bottom: 1px solid #e5e7eb; }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height .4s ease, padding .3s ease; }
+        .faq-answer.open { max-height: 500px; }
+        .faq-icon { transition: transform .3s ease; }
+        .faq-icon.open { transform: rotate(45deg); }
+
+        /* Search bar */
+        .search-input:focus { outline: none; border-color: #1a3a8f; box-shadow: 0 0 0 3px rgba(26,58,143,.15); }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #1a3a8f; border-radius: 3px; }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+<!-- HEADER -->
+<header class="bg-white shadow-md">
+    <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between gap-6">
+        <a href="../accueil.html" class="flex items-center gap-2 text-royal font-semibold text-sm whitespace-nowrap hover:text-royalLight transition-colors duration-200 group">
+            <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform duration-200"></i>
+            <span>Portail</span>
+        </a>
+        <a href="home.html" class="flex-shrink-0">
+            <img src="Images/logo-kingtech-travel.png" alt="KingTech Travel" class="h-10 w-auto"
+                 onerror="this.outerHTML='<span class=\'font-display font-bold text-royal text-xl\'>KingTech<span class=\'text-orange\'>Travel</span></span>'">
+        </a>
+        <nav class="hidden md:flex items-center gap-7">
+            <a href="home.html"         class="nav-link text-sm font-medium text-gray-700">Home</a>
+            <a href="services.html"     class="nav-link text-sm font-medium text-gray-700">Services</a>
+            <a href="destination.html"  class="nav-link text-sm font-medium text-gray-700">Destinations</a>
+            <a href="testimonials.html" class="nav-link text-sm font-medium text-gray-700">Testimonials</a>
+            <a href="about_us.html"     class="nav-link text-sm font-medium text-gray-700">About Us</a>
+            <a href="basket.html"       class="nav-link text-sm font-medium text-gray-700">Basket</a>
+            <a href="help.html"         class="nav-link nav-active text-sm font-medium text-gray-700">Help</a>
+        </nav>
+        <a href="contact.html"
+           class="hidden md:inline-flex items-center gap-2 bg-orange hover:bg-orangeHov text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5">
+            <i class="fa-solid fa-paper-plane text-xs"></i>
+            Contact
+        </a>
+        <button id="menu-btn" class="md:hidden text-royal text-2xl focus:outline-none" aria-label="Ouvrir le menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </div>
+    <div id="mobile-menu" class="md:hidden bg-white border-t border-gray-100 px-6 pb-4">
+        <nav class="flex flex-col gap-3 pt-3">
+            <a href="home.html"         class="text-gray-700 hover:text-royalLight text-sm py-1.5 border-b border-gray-100 transition-colors">Home</a>
+            <a href="services.html"     class="text-gray-700 hover:text-royalLight text-sm py-1.5 border-b border-gray-100 transition-colors">Services</a>
+            <a href="destination.html"  class="text-gray-700 hover:text-royalLight text-sm py-1.5 border-b border-gray-100 transition-colors">Destinations</a>
+            <a href="testimonials.html" class="text-gray-700 hover:text-royalLight text-sm py-1.5 border-b border-gray-100 transition-colors">Testimonials</a>
+            <a href="about_us.html"     class="text-gray-700 hover:text-royalLight text-sm py-1.5 border-b border-gray-100 transition-colors">About Us</a>
+            <a href="basket.html"       class="text-gray-700 hover:text-royalLight text-sm py-1.5 border-b border-gray-100 transition-colors">Basket</a>
+            <a href="help.html"         class="text-royal font-semibold text-sm py-1.5 border-b border-gray-100">Help</a>
+            <a href="contact.html" class="mt-2 inline-flex items-center justify-center gap-2 bg-orange text-white text-sm font-semibold px-5 py-2.5 rounded-full">
+                <i class="fa-solid fa-paper-plane text-xs"></i>
+                Contact
+            </a>
+        </nav>
+    </div>
+</header>
+
+<!--HERO -->
+<section class="hero-bg relative overflow-hidden py-24 flex items-center">
+    <div class="hero-shape w-96 h-96 bg-white"  style="top:-60px; right:-80px; animation-delay:0s;"></div>
+    <div class="hero-shape w-64 h-64 bg-orange" style="bottom:-40px; left:-60px; animation-delay:3s;"></div>
+    <div class="hero-shape w-48 h-48 bg-mint"   style="top:40%; right:20%; animation-delay:5s;"></div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10 text-center w-full">
+        <span class="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white text-xs font-semibold px-4 py-2 rounded-full mb-6 backdrop-blur-sm">
+            <i class="fa-solid fa-circle-question text-orange"></i>
+            Centre d'aide
+        </span>
+        <h1 class="font-display text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight mb-6">
+            Comment pouvons-nous<br><span class="text-orange">vous aider ?</span>
+        </h1>
+        <p class="text-blue-100 text-lg leading-relaxed mb-10 max-w-2xl mx-auto">
+            Trouvez rapidement des réponses à vos questions sur nos services de voyage, 
+            d'immigration et de contrats de travail.
+        </p>
+
+        <!-- Search Bar -->
+        <div class="max-w-xl mx-auto relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+            <input
+                type="text"
+                id="faq-search"
+                placeholder="Rechercher une question..."
+                class="search-input w-full pl-12 pr-5 py-4 rounded-full border-2 border-white/20 bg-white/10 backdrop-blur-sm text-white placeholder-blue-200 text-sm transition-all duration-200 focus:bg-white/20"
+            >
+        </div>
+
+        <!-- links -->
+        <div class="flex flex-wrap justify-center gap-3 mt-8">
+            <button onclick="scrollToSection('visa')"     class="text-xs bg-white/10 border border-white/20 text-white px-4 py-2 rounded-full hover:bg-white/20 transition-colors backdrop-blur-sm">
+                <i class="fa-solid fa-passport mr-1 text-orange"></i> Visa & Documents
+            </button>
+            <button onclick="scrollToSection('immigration')" class="text-xs bg-white/10 border border-white/20 text-white px-4 py-2 rounded-full hover:bg-white/20 transition-colors backdrop-blur-sm">
+                <i class="fa-solid fa-globe mr-1 text-orange"></i> Immigration
+            </button>
+            <button onclick="scrollToSection('paiement')"  class="text-xs bg-white/10 border border-white/20 text-white px-4 py-2 rounded-full hover:bg-white/20 transition-colors backdrop-blur-sm">
+                <i class="fa-solid fa-credit-card mr-1 text-orange"></i> Paiement
+            </button>
+            <button onclick="scrollToSection('delais')"    class="text-xs bg-white/10 border border-white/20 text-white px-4 py-2 rounded-full hover:bg-white/20 transition-colors backdrop-blur-sm">
+                <i class="fa-solid fa-clock mr-1 text-orange"></i> Délais
+            </button>
+        </div>
+    </div>
+
+    <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
+        <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#f9fafb"/>
+        </svg>
+    </div>
+</section>
+
+<!-- HELP CARDS  -->
+<section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-6">
+
+        <div class="text-center mb-14 reveal">
+            <span class="inline-block text-mint font-semibold text-sm uppercase tracking-widest mb-3">Aide rapide</span>
+            <h2 class="font-display text-4xl font-black text-royal mb-4">Que recherchez-vous ?</h2>
+            <p class="text-gray-500 max-w-xl mx-auto">Accédez directement à la rubrique qui vous concerne.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+
+            <div class="card-lift bg-white rounded-2xl p-7 border border-gray-100 shadow-sm text-center reveal cursor-pointer" onclick="scrollToSection('visa')">
+                <div class="w-14 h-14 bg-mint/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <i class="fa-solid fa-passport text-2xl text-mint"></i>
+                </div>
+                <h3 class="font-display font-bold text-royal mb-2">Visa & Documents</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">Demandes de visa, passeport, légalisation de documents.</p>
+                <span class="inline-block mt-4 text-xs text-mint font-semibold">8 articles →</span>
+            </div>
+
+            <div class="card-lift bg-white rounded-2xl p-7 border border-gray-100 shadow-sm text-center reveal cursor-pointer" style="animation-delay:.1s" onclick="scrollToSection('immigration')">
+                <div class="w-14 h-14 bg-mint/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <i class="fa-solid fa-globe text-2xl text-mint"></i>
+                </div>
+                <h3 class="font-display font-bold text-royal mb-2">Immigration</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">Résidence permanente, regroupement familial, asile.</p>
+                <span class="inline-block mt-4 text-xs text-mint font-semibold">12 articles →</span>
+            </div>
+
+            <div class="card-lift bg-white rounded-2xl p-7 border border-gray-100 shadow-sm text-center reveal cursor-pointer" style="animation-delay:.2s" onclick="scrollToSection('paiement')">
+                <div class="w-14 h-14 bg-mint/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <i class="fa-solid fa-credit-card text-2xl text-mint"></i>
+                </div>
+                <h3 class="font-display font-bold text-royal mb-2">Paiement & Tarifs</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">Modes de paiement, devis, remboursements et tarifs.</p>
+                <span class="inline-block mt-4 text-xs text-mint font-semibold">6 articles →</span>
+            </div>
+
+            <div class="card-lift bg-white rounded-2xl p-7 border border-gray-100 shadow-sm text-center reveal cursor-pointer" style="animation-delay:.3s" onclick="scrollToSection('delais')">
+                <div class="w-14 h-14 bg-mint/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <i class="fa-solid fa-clock text-2xl text-mint"></i>
+                </div>
+                <h3 class="font-display font-bold text-royal mb-2">Délais & Suivi</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">Suivi de dossier, délais de traitement, mises à jour.</p>
+                <span class="inline-block mt-4 text-xs text-mint font-semibold">5 articles →</span>
+            </div>
+
+        </div>
+
+        <!-- FAQ : Visa & Documents-->
+        <div id="visa" class="mb-16 reveal">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="w-10 h-10 bg-mint/10 rounded-xl flex items-center justify-center">
+                    <i class="fa-solid fa-passport text-mint"></i>
+                </div>
+                <h2 class="font-display text-2xl font-bold text-royal">Visa &amp; Documents</h2>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                <div class="faq-item">
+                    <button class="faq-btn w-full flex items-center justify-between p-6 text-left hover:bg-gray-50 transition-colors">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Quels documents sont nécessaires pour une demande de visa ?</span>
+                        <i class="fa-solid fa-plus text-mint faq-icon flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="text-gray-500 text-sm leading-relaxed pb-5">
+                            Les documents requis varient selon le pays de destination et le type de visa. En général, vous aurez besoin d'un passeport valide (au moins 6 mois après la date de retour), de photos d'identité, d'un justificatif de domicile, d'un justificatif financier (relevés bancaires), d'une lettre de motivation et, selon le cas, d'une invitation ou d'une promesse d'embauche. Notre équipe vous fournit la liste complète et personnalisée selon votre profil.
+                        </p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-btn w-full flex items-center justify-between p-6 text-left hover:bg-gray-50 transition-colors">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Combien de temps prend l'obtention d'un visa ?</span>
+                        <i class="fa-solid fa-plus text-mint faq-icon flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="text-gray-500 text-sm leading-relaxed pb-5">
+                            Les délais varient selon l'ambassade et le type de visa. En moyenne : visa touristique (5–15 jours), visa étudiant (2–6 semaines), visa de travail (4–8 semaines), résidence permanente (3–12 mois). KingTech Travel anticipe ces délais et dépose votre dossier suffisamment à l'avance pour respecter vos échéances.
+                        </p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-btn w-full flex items-center justify-between p-6 text-left hover:bg-gray-50 transition-colors">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Pouvez-vous m'aider si mon visa a déjà été refusé ?</span>
+                        <i class="fa-solid fa-plus text-mint faq-icon flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="text-gray-500 text-sm leading-relaxed pb-5">
+                            Oui, absolument. Un refus précédent n'est pas une fatalité. Notre équipe analyse les motifs du refus, renforce le dossier et vous conseille sur la meilleure stratégie pour représenter votre demande avec succès. Nous avons un taux de réussite de 85% sur les dossiers de refus précédents.
+                        </p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-btn w-full flex items-center justify-between p-6 text-left hover:bg-gray-50 transition-colors">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Comment renouveler mon passeport avec votre aide ?</span>
+                        <i class="fa-solid fa-plus text-mint faq-icon flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="text-gray-500 text-sm leading-relaxed pb-5">
+                            Nous vous accompagnons dans la préparation du dossier de renouvellement, la prise de rendez-vous à l'ambassade ou au consulat, et le suivi administratif. Contactez-nous avec votre passeport actuel et nous gérons le reste. Le délai moyen est de 3 à 8 semaines selon les pays.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--  Immigration-->
+        <div id="immigration" class="mb-16 reveal">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="w-10 h-10 bg-mint/10 rounded-xl flex items-center justify-center">
+                    <i class="fa-solid fa-globe text-mint"></i>
+                </div>
+                <h2 class="font-display text-2xl font-bold text-royal">Immigration</h2>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                <div class="faq-item">
+                    <button class="faq-btn w-full flex items-center justify-between p-6 text-left hover:bg-gray-50 transition-colors">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Quels pays accompagnez-vous pour l'immigration ?</span>
+                        <i class="fa-solid fa-plus text-mint faq-icon flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="text-gray-500 text-sm leading-relaxed pb-5">
+                            Nous accompagnons principalement vers le Canada (Entrée Express, PNP), la France (titre de séjour, regroupement familial), l'Allemagne (Ausbildung, carte bleue, Jobseeker), les Émirats Arabes Unis (Golden Visa, visa investisseur) et plus de 25 autres pays. Contactez-nous pour vérifier la disponibilité pour votre destination cible.
+                        </p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-btn w-full flex items-center justify-between p-6 text-left hover:bg-gray-50 transition-colors">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Quelle est la différence entre visa de travail et résidence permanente ?</span>
+                        <i class="fa-solid fa-plus text-mint faq-icon flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="text-gray-500 text-sm leading-relaxed pb-5">
+                            Le visa de travail est temporaire et lié à un employeur spécifique. Il vous permet de travailler légalement pour une durée définie (généralement 1 à 3 ans, renouvelable). La résidence permanente vous accorde le droit de vivre et travailler indéfiniment dans le pays, sans dépendre d'un employeur. Elle constitue généralement une étape vers la citoyenneté.
+                        </p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-btn w-full flex items-center justify-between p-6 text-left hover:bg-gray-50 transition-colors">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Comment fonctionne le programme Entrée Express pour le Canada ?</span>
+                        <i class="fa-solid fa-plus text-mint faq-icon flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="text-gray-500 text-sm leading-relaxed pb-5">
+                            L'Entrée Express est un système de gestion des candidatures pour la résidence permanente au Canada. Vous créez un profil avec vos informations (formation, expérience, maîtrise des langues), vous obtenez un score CRS, et les candidats avec les scores les plus élevés reçoivent une invitation à présenter une demande. Notre équipe optimise votre profil pour maximiser votre score.
+                        </p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-btn w-full flex items-center justify-between p-6 text-left hover:bg-gray-50 transition-colors">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Puis-je faire venir ma famille une fois installé à l'étranger ?</span>
+                        <i class="fa-solid fa-plus text-mint faq-icon flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="text-gray-500 text-sm leading-relaxed pb-5">
+                            Oui, le regroupement familial est possible dans la plupart des pays où nous opérons. Les conditions varient : vous devez généralement disposer d'un statut de résident légal stable, de ressources financières suffisantes et d'un logement adéquat. KingTech Travel prend en charge l'ensemble du dossier de regroupement familial pour vous et vos proches.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--FAQ -->
+        <div id="paiement" class="mb-16 reveal">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="w-10 h-10 bg-mint/10 rounded-xl flex items-center justify-center">
+                    <i class="fa-solid fa-credit-card text-mint"></i>
+                </div>
+                <h2 class="font-display text-2xl font-bold text-royal">Paiement &amp; Tarifs</h2>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                <div class="faq-item">
+                    <button class="faq-btn w-full flex items-center justify-between p-6 text-left hover:bg-gray-50 transition-colors">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Quels sont vos modes de paiement acceptés ?</span>
+                        <i class="fa-solid fa-plus text-mint faq-icon flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="text-gray-500 text-sm leading-relaxed pb-5">
+                            Nous acceptons les paiements par Mobile Money (MTN, Orange Money), virement bancaire, et espèces dans nos bureaux à Douala et Yaoundé. Des facilités de paiement en plusieurs tranches sont disponibles pour les dossiers d'immigration complexes. Tous les paiements sont confirmés par reçu officiel.
+                        </p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-btn w-full flex items-center justify-between p-6 text-left hover:bg-gray-50 transition-colors">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Proposez-vous un devis gratuit ?</span>
+                        <i class="fa-solid fa-plus text-mint faq-icon flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="text-gray-500 text-sm leading-relaxed pb-5">
+                            Oui, la première consultation et le devis sont entièrement gratuits et sans engagement. Remplissez le formulaire de contact ou contactez-nous via WhatsApp. Nous analysons votre situation et vous envoyons une proposition détaillée sous 24 à 48 heures.
+                        </p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-btn w-full flex items-center justify-between p-6 text-left hover:bg-gray-50 transition-colors">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Quelle est votre politique de remboursement ?</span>
+                        <i class="fa-solid fa-plus text-mint faq-icon flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="text-gray-500 text-sm leading-relaxed pb-5">
+                            En cas de refus de visa malgré un dossier complet et correctement monté par nos soins, nous vous proposons soit un remboursement partiel de nos honoraires, soit la préparation d'une nouvelle demande sans frais supplémentaires. Les frais d'ambassade restent à la charge du client car ils sont non remboursables. Chaque cas est évalué individuellement.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ  -->
+        <div id="delais" class="mb-8 reveal">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="w-10 h-10 bg-mint/10 rounded-xl flex items-center justify-center">
+                    <i class="fa-solid fa-clock text-mint"></i>
+                </div>
+                <h2 class="font-display text-2xl font-bold text-royal">Délais &amp; Suivi</h2>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                <div class="faq-item">
+                    <bouton class="faq-btn w-full flex items-center justify-between p-6 text-left hover:bg-gray-50 transition-colors">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Comment puis-je suivre l'avancement de mon dossier ?</span>
+                        <i class="fa-solid fa-plus text-mint faq-icon flex-shrink-0"></i>
+                    </bouton>
+                    <div class="faq-answer px-6">
+                        <p class="text-gray-500 text-sm leading-relaxed pb-5">
+                            Vous recevez des mises à jour régulières par WhatsApp et email à chaque étape clé de votre dossier. Notre équipe vous contacte proactivement et reste disponible 6j/7 pour répondre à vos questions. Vous pouvez également nous contacter à tout moment pour un point de situation.
+                        </p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <bouton class="faq-btn w-full flex items-center justify-between p-6 text-left hover:bg-gray-50 transition-colors">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Quel est le délai moyen entre le premier contact et le dépôt du dossier ?</span>
+                        <i class="fa-solid fa-plus text-mint faq-icon flex-shrink-0"></i>
+                    </bouton>
+                    <div class="faq-answer px-6">
+                        <p class="text-gray-500 text-sm leading-relaxed pb-5">
+                            Après la consultation initiale et la réception de vos documents, nous préparons votre dossier en 5 à 15 jours ouvrés selon la complexité. Nous nous assurons que chaque document est complet et conforme avant le dépôt, ce qui réduit considérablement le risque de refus pour dossier incomplet.
+                        </p>
+                    </div>
+                </div>
+                <div class="faq-item border-b-0">
+                    <button class="faq-btn w-full flex items-center justify-between p-6 text-left hover:bg-gray-50 transition-colors">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Que se passe-t-il si l'ambassade demande des documents supplémentaires ?</span>
+                        <i class="fa-solid fa-plus text-mint faq-icon flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="text-gray-500 text-sm leading-relaxed pb-5">
+                            C'est une situation courante que nous gérons régulièrement. Dès réception de la demande, notre équipe analyse les documents requis, vous informe et vous aide à les rassembler dans les délais impartis par l'ambassade. Notre réactivité dans ces situations a sauvé de nombreux dossiers.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!--  CONTACT  -->
+<section class="py-20 bg-white">
+    <div class="max-w-3xl mx-auto px-6 text-center reveal">
+        <div class="w-16 h-16 bg-mint/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+            <i class="fa-solid fa-headset text-3xl text-mint"></i>
+        </div>
+        <h2 class="font-display text-3xl md:text-4xl font-black text-royal mb-4">
+            Vous n'avez pas trouvé votre réponse ?
+        </h2>
+        <p class="text-gray-500 leading-relaxed mb-10 max-w-xl mx-auto">
+            Notre équipe est disponible 6 jours sur 7 pour répondre à toutes vos questions. 
+            N'hésitez pas à nous contacter directement.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+            <a href="contact.html"
+               class="inline-flex items-center gap-2 bg-orange hover:bg-orangeHov text-white font-bold px-7 py-3.5 rounded-full shadow-xl transition-all duration-200 hover:-translate-y-1">
+                <i class="fa-solid fa-paper-plane"></i>
+                Envoyer un message
+            </a>
+            <a href="https://wa.me/237671732551" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe59] text-white font-bold px-7 py-3.5 rounded-full shadow-xl transition-all duration-200 hover:-translate-y-1">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                WhatsApp
+            </a>
+            <a href="tel:+237671732551"
+               class="inline-flex items-center gap-2 bg-royal hover:bg-royalDark text-white font-bold px-7 py-3.5 rounded-full shadow-xl transition-all duration-200 hover:-translate-y-1">
+                <i class="fa-solid fa-phone"></i>
+                Appeler
+            </a>
+        </div>
+    </div>
+</section>
+
+<!--FOOTER -->
+<footer class="bg-royal text-white">
+    <div class="max-w-7xl mx-auto px-6 py-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+            <div class="lg:col-span-1">
+                <img src="Images/logo-kingtech-travel.png" alt="KingTech Travel" class="h-10 w-auto mb-5 brightness-0 invert"
+                     onerror="this.outerHTML='<span class=\'font-display font-bold text-white text-xl\'>KingTech<span class=\'text-orange\'>Travel</span></span>'">
+                <p class="text-blue-200 text-sm leading-relaxed mb-6">Votre partenaire de confiance pour les voyages, l'immigration et les contrats de travail internationaux.</p>
+                <div class="flex gap-3">
+                    <a href="#" class="w-9 h-9 bg-white/10 hover:bg-orange rounded-lg flex items-center justify-center transition-colors duration-200" aria-label="Facebook"><i class="fa-brands fa-facebook-f text-sm"></i></a>
+                    <a href="#" class="w-9 h-9 bg-white/10 hover:bg-orange rounded-lg flex items-center justify-center transition-colors duration-200" aria-label="Instagram"><i class="fa-brands fa-instagram text-sm"></i></a>
+                    <a href="#" class="w-9 h-9 bg-white/10 hover:bg-orange rounded-lg flex items-center justify-center transition-colors duration-200" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in text-sm"></i></a>
+                    <a href="https://wa.me/237671732551" class="w-9 h-9 bg-white/10 hover:bg-orange rounded-lg flex items-center justify-center transition-colors duration-200" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp text-sm"></i></a>
+                </div>
+            </div>
+            <div>
+                <h5 class="font-bold text-white text-sm uppercase tracking-widest mb-5 pb-3 border-b border-white/20">Navigation</h5>
+                <ul class="space-y-3">
+                    <li><a href="home.html" class="text-blue-200 text-sm hover:text-white hover:pl-1 transition-all duration-200 flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-mint"></i> Accueil</a></li>
+                    <li><a href="services.html" class="text-blue-200 text-sm hover:text-white hover:pl-1 transition-all duration-200 flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-mint"></i> Services</a></li>
+                    <li><a href="destination.html" class="text-blue-200 text-sm hover:text-white hover:pl-1 transition-all duration-200 flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-mint"></i> Destinations</a></li>
+                    <li><a href="testimonials.html" class="text-blue-200 text-sm hover:text-white hover:pl-1 transition-all duration-200 flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-mint"></i> Témoignages</a></li>
+                    <li><a href="contact.html" class="text-blue-200 text-sm hover:text-white hover:pl-1 transition-all duration-200 flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-mint"></i> Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-white text-sm uppercase tracking-widest mb-5 pb-3 border-b border-white/20">Groupe KingTech</h5>
+                <ul class="space-y-3">
+                    <li><a href="#" class="text-blue-200 text-sm hover:text-white hover:pl-1 transition-all duration-200 flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-mint"></i> Portail KingTech</a></li>
+                    <li><a href="#" class="text-blue-200 text-sm hover:text-white hover:pl-1 transition-all duration-200 flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-mint"></i> KingTech Design</a></li>
+                    <li><a href="#" class="text-blue-200 text-sm hover:text-white hover:pl-1 transition-all duration-200 flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-mint"></i> KingTech Travel</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-white text-sm uppercase tracking-widest mb-5 pb-3 border-b border-white/20">Contact</h5>
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3">
+                        <div class="w-8 h-8 bg-mint/20 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fa-solid fa-envelope text-mint text-xs"></i></div>
+                        <a href="mailto:ktisservices@gmail.com" class="text-blue-200 text-sm hover:text-white transition-colors break-all">ktisservices@gmail.com</a>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <div class="w-8 h-8 bg-mint/20 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fa-solid fa-phone text-mint text-xs"></i></div>
+                        <a href="tel:+237671732551" class="text-blue-200 text-sm hover:text-white transition-colors">+237 671 73 25 51</a>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <div class="w-8 h-8 bg-mint/20 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fa-solid fa-map-marker-alt text-mint text-xs"></i></div>
+                        <span class="text-blue-200 text-sm">Yaoundé, Douala, Cameroun</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row items-center justify-between gap-3">
+            <p class="text-blue-300 text-xs text-center md:text-left">©️ 2026 KingTech Travel. Tous droits réservés. Filiale du groupe KingTech.</p>
+            <div class="flex items-center gap-4">
+                <a href="#" class="text-blue-300 hover:text-white text-xs transition-colors">Politique de confidentialité</a>
+                <span class="text-white/20">|</span>
+                <a href="#" class="text-blue-300 hover:text-white text-xs transition-colors">Mentions légales</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu
+    const menuBtn    = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('open');
+        const icon = menuBtn.querySelector('i');
+        icon.classList.toggle('fa-bars');
+        icon.classList.toggle('fa-times');
+    });
+
+    // Scroll 
+    const reveals  = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+        });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Sticky header
+    window.addEventListener('scroll', () => {
+        document.querySelector('header').classList.toggle('shadow-lg', window.scrollY > 10);
+    });
+
+    // FAQ 
+    document.querySelectorAll('.faq-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const answer = btn.nextElementSibling;
+            const icon   = btn.querySelector('.faq-icon');
+            const isOpen = answer.classList.contains('open');
+
+            // Close all
+            document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+            document.querySelectorAll('.faq-icon').forEach(i => i.classList.remove('open'));
+
+            // Toggle current
+            if (!isOpen) { answer.classList.add('open'); icon.classList.add('open'); }
+        });
+    });
+
+    // Search 
+    document.getElementById('faq-search').addEventListener('input', function () {
+        const query = this.value.toLowerCase();
+        document.querySelectorAll('.faq-item').forEach(item => {
+            const text = item.querySelector('.faq-btn span').textContent.toLowerCase();
+            item.style.display = text.includes(query) ? '' : 'none';
+        });
+    });
+
+    // Smooth scroll to section
+    function scrollToSection(id) {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+</script>
+</body>
+</html>

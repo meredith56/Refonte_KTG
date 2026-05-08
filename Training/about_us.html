@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script> 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+  <title>About Us</title>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Header  -->
+  <header class="bg-white shadow">
+    <div class="max-w-7xl mx-auto flex items-center justify-between p-4">
+
+      <div class="flex items-center gap-4">
+        <p class="text-blue-700 font-semibold cursor-pointer hover:scale-105 transition">
+          <i class="fa-solid fa-arrow-left"></i> Portail
+        </p>
+
+        <img src="Images/logo-kingtech-formation.png" alt="kingtech-formation" class="h-12">
+            
+      </div>
+
+      <!-- NAVBAR -->
+      <ul id="menu"
+          class="hidden md:flex items-center gap-8 font-semibold">
+
+        <li><a class="hover:text-orange-300 transition" href="home.html">Home</a></li>
+        <li><a class="hover:text-orange-300 transition" href="catalog.html">Catalog</a></li>
+        <li><a class="hover:text-orange-300 transition" href="events.html">Events</a></li>
+        <li><a class="hover:text-orange-300 transition" href="testimonials.html">Testimonials</a></li>
+        <li><a class="text-orange-300" href="about_us.html">About Us</a></li>
+        <li><a href="basket.html"> Basket </a></li>
+        <li><a href="help.html"> Help </a></li>
+        <a href="contact_us.html" class="mt-2 inline-flex items-center justify-center gap-2 bg-orange-500 text-white text-sm font-semibold px-5 py-2.5 rounded-full">
+                <i class="fa-solid fa-paper-plane text-xs"></i> Contact
+            </a>
+
+      </ul>
+
+      <!-- Hamburger -->
+      <bouton id="menu-btn" class="md:hidden text-blue-700 text-2xl">
+        <i class="fa-solid fa-bars"></i>
+      </bouton>
+
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu"
+       class="hidden bg-blue-700 text-white flex flex-col items-center gap-4 py-6 md:hidden">
+
+    <a href="home.html">Home</a>
+    <a href="catalog.html">Catalog</a>
+    <a href="events.html">Events</a>
+    <a href="testimonials.html">Testimonials</a>
+    <a href="about_us.html">About Us</a>
+    <a href="contact_us.html">Contact</a>
+    <a href="basket.html">Basket</a>
+    <a href="help.html">Help</a>
+
+  </div>
+
+  <!-- Main  -->
+  <section class="py-20 px-6 max-w-6xl mx-auto">
+
+    <div class="text-center mb-12">
+      <h3 class="text-blue-700 font-semibold">À Propos</h3>
+      <h1 class="text-4xl font-bold">Un centre de formation d'excellence</h1>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+
+      <div class="space-y-6">
+
+        <p>
+          <strong>KingTech Formation</strong> est un centre de formation professionnelle agréé par le MINEFOP, basé à Douala.
+          Notre mission : rendre la formation professionnelle de qualité accessible à tous.
+        </p>
+
+        <p>
+          Depuis notre création, nous avons formé plus de <strong>500 apprenants</strong> dans
+          des domaines clés tels que l'informatique, le marketing digital, la gestion de projets et la comptabilité.
+        </p>
+
+        <p>
+          Notre approche pédagogique a permis <strong>à 85% de nos diplômés</strong> de trouver un emploi
+          ou lancer leur activité dans les 6 mois suivant leur formation.
+        </p>
+
+      </div>
+
+      <!-- Statistics -->
+      <div class="grid grid-cols-3 gap-6 text-center">
+
+        <div class="bg-white shadow p-6 rounded-xl hover:scale-105 transition">
+          <p class="text-3xl font-bold text-blue-700">85%</p>
+          <p>Taux d'insertion</p>
+        </div>
+
+        <div class="bg-white shadow p-6 rounded-xl hover:scale-105 transition">
+          <p class="text-3xl font-bold text-orange-500">500+</p>
+          <p>Apprenants</p>
+        </div>
+
+        <div class="bg-white shadow p-6 rounded-xl hover:scale-105 transition">
+          <p class="text-3xl font-bold text-teal-500">4.8/5</p>
+          <p>Satisfaction</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="py-20 bg-gray-100">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-4 gap-8 px-6">
+
+      <div class="bg-white p-6 rounded-xl shadow hover:shadow-xl transition text-center">
+        <i class="fa-solid fa-book-open text-blue-700 text-3xl"></i>
+        <h3 class="font-bold mt-4">Pédagogie Active</h3>
+        <p class="mt-2 text-sm">
+          80% de pratique, 20% de théorie.
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl shadow hover:shadow-xl transition text-center">
+        <i class="fa-solid fa-award text-orange-500 text-3xl"></i>
+        <h3 class="font-bold mt-4">Certification MINEFOP</h3>
+        <p class="mt-2 text-sm">
+          Formations agréées officiellement.
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl shadow hover:shadow-xl transition text-center">
+        <i class="fa-solid fa-bullseye text-teal-500 text-3xl"></i>
+        <h3 class="font-bold mt-4">Insertion Professionnelle</h3>
+        <p class="mt-2 text-sm">
+          Accompagnement après formation.
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl shadow hover:shadow-xl transition text-center">
+        <i class="fa-solid fa-handshake text-blue-600 text-3xl"></i>
+        <h3 class="font-bold mt-4">Partenariats Entreprises</h3>
+        <p class="mt-2 text-sm">
+          Réseau de plus de 30 entreprises.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer-->
+  <footer class="bg-blue-900 text-white pt-16 pb-8">
+
+    <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-10 px-6 text-center md:text-left">
+
+      <div class="flex flex-col gap-3">
+        <img src="Images/logo-kingtech-formation.png"
+             class="mb-4 w-40"
+             alt="logo-kingtech-formation">
+
+        <p class="text-sm">
+          Centre de formation professionnelle agréé MINEFOP.
+          Votre avenir commence ici.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <h3 class="font-bold mb-4">Navigation</h3>
+        <p>Accueil</p>
+        <p>Catalogue</p>
+        <p>Événements</p>
+        <p>Contact</p>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <h3 class="font-bold mb-4">Contact</h3>
+        <p><i class="fa-solid fa-envelope"></i> kingtechformation@gmail.com</p>
+        <p><i class="fa-solid fa-phone"></i> +237 690 67 09 30</p>
+        <p><i class="fa-solid fa-location-dot"></i> Yaoundé, Cameroun</p>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <h3 class="font-bold mb-4">KingTech</h3>
+        <p>Portail KingTech</p>
+        <p>KingTech Design</p>
+        <p>KingTech Travel</p>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-10 border-t border-blue-700 pt-6 text-sm">
+      © 2026 KingTech Formation — Centre agréé MINEFOP · Filiale du groupe KingTech.
+    </div>
+
+  </footer>
+
+  <!-- Script menu mobile -->
+  <script>
+    const btn = document.getElementById("menu-btn");
+    const menu = document.getElementById("mobile-menu");
+
+    btn.addEventListener("click", () => {
+      menu.classList.toggle("hidden");
+    });
+  </script>
+
+</body>
+</html>

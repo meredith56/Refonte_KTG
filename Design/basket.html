@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panier & Devis — KingTech Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        royal:     '#1a3a8f',
+                        royalDark: '#122970',
+                        royalLight:'#2350c8',
+                        mint:      '#3eb489',
+                        mintLight: '#4fd1a5',
+                        orange:    '#f97316',
+                        orangeHov: '#ea6c0a',
+                    },
+                    fontFamily: {
+                        display: ['"Playfair Display"', 'serif'],
+                        body:    ['"DM Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'DM Sans', sans-serif; scroll-behavior: smooth; }
+        header { position: sticky; top: 0; z-index: 50; }
+
+        .nav-link { position: relative; padding-bottom: 4px; transition: color .25s; }
+        .nav-link::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: #2350c8; transition: width .3s ease; }
+        .nav-link:hover { color: #2350c8; }
+        .nav-link:hover::after { width: 100%; }
+        .nav-active { color: #2350c8; font-weight: 600; }
+
+        .card-lift { transition: transform .3s ease, box-shadow .3s ease; }
+        .card-lift:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(26,58,143,.15); }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: opacity .7s ease, transform .7s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        #mobile-menu { display: none; }
+        #mobile-menu.open { display: block; }
+
+        .form-input:focus { outline: none; border-color: #1a3a8f; box-shadow: 0 0 0 3px rgba(26,58,143,.15); }
+
+        /* Service card selection */
+        .service-card { cursor: pointer; transition: all .25s ease; border: 2px solid transparent; }
+        .service-card:hover { border-color: #3eb489; background: #f0fdf8; }
+        .service-card.selected { border-color: #1a3a8f; background: #eff6ff; }
+        .service-card.selected .check-icon { display: flex; }
+        .check-icon { display: none; }
+
+        /* bg-mint/10 fix for CDN Tailwind */
+        .bg-mint-soft { background-color: rgba(62,180,137,0.10); }
+
+        /* Custom select arrow */
+        .select-custom { appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%236b7280' d='M1 1l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #1a3a8f; border-radius: 3px; }
+
+        /* Step indicator */
+        .step-line { flex: 1; height: 2px; background: #e5e7eb; margin: 0 8px; position: relative; top: -12px; }
+        .step-line.done { background: #3eb489; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+<!-- HEADER -->
+<header class="bg-white shadow-md">
+    <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between gap-6">
+        <a href="../Home.html" class="flex items-center gap-2 text-royal font-semibold text-sm whitespace-nowrap hover:text-royalLight transition-colors group">
+            <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform duration-200"></i>
+            <span>Portail</span>
+        </a>
+        <a href="home.html" class="flex-shrink-0">
+            <img src="Images/logo-kingtech-design.png" alt="KingTech Design" class="h-10 w-auto"
+                 onerror="this.outerHTML='<span class=\'font-display font-bold text-royal text-xl\'>KingTech<span class=\'text-orange\'>Design</span></span>'">
+        </a>
+        <nav class="hidden md:flex items-center gap-7">
+            <a href="home.html"         class="nav-link text-sm font-medium text-gray-700">Home</a>
+            <a href="porfolio.html"     class="nav-link text-sm font-medium text-gray-700">Portfolio</a>
+            <a href="services.html"     class="nav-link text-sm font-medium text-gray-700">Services</a>
+            <a href="testimonials.html" class="nav-link text-sm font-medium text-gray-700">Testimonials</a>
+            <a href="about.html"        class="nav-link text-sm font-medium text-gray-700">About</a>
+            <a href="basket.html"       class="nav-link nav-active text-sm">Basket</a>
+            <a href="help.html"         class="nav-link text-sm font-medium text-gray-700">Help</a>
+        </nav>
+        <a href="contact.html" class="hidden md:inline-flex items-center gap-2 bg-orange hover:bg-orangeHov text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow transition-all hover:-translate-y-0.5">
+            <i class="fa-solid fa-paper-plane text-xs"></i> Contact
+        </a>
+        <bouton id="menu-btn" class="md:hidden text-royal text-2xl focus:outline-none">
+            <i class="fa-solid fa-bars"></i>
+        </bouton>
+    </div>
+    <div id="mobile-menu" class="md:hidden bg-white border-t border-gray-100 px-6 pb-4">
+        <nav class="flex flex-col gap-3 pt-3">
+            <a href="home.html"         class="text-gray-700 text-sm py-1.5 border-b border-gray-100">Home</a>
+            <a href="porfolio.html"     class="text-gray-700 text-sm py-1.5 border-b border-gray-100">Portfolio</a>
+            <a href="services.html"     class="text-gray-700 text-sm py-1.5 border-b border-gray-100">Services</a>
+            <a href="testimonials.html" class="text-gray-700 text-sm py-1.5 border-b border-gray-100">Testimonials</a>
+            <a href="about.html"        class="text-gray-700 text-sm py-1.5 border-b border-gray-100">About</a>
+            <a href="basket.html"       class="text-royal font-semibold text-sm py-1.5 border-b border-gray-100">Basket</a>
+            <a href="help.html"         class="text-gray-700 text-sm py-1.5 border-b border-gray-100">Help</a>
+            <a href="contact.html" class="mt-2 inline-flex items-center justify-center gap-2 bg-orange text-white text-sm font-semibold px-5 py-2.5 rounded-full">
+                <i class="fa-solid fa-paper-plane text-xs"></i> Contact
+            </a>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="bg-gradient-to-br from-royal via-royalDark to-[#0d1f55] py-16 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-5 pointer-events-none">
+        <div class="absolute top-10 right-20 w-64 h-64 bg-white rounded-full"></div>
+        <div class="absolute bottom-0 left-10 w-40 h-40 bg-orange rounded-full"></div>
+        <div class="absolute top-1/2 left-1/3 w-32 h-32 bg-mint rounded-full"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="flex items-center gap-2 text-blue-300 text-sm mb-4">
+            <a href="home.html" class="hover:text-white transition-colors">Home</a>
+            <i class="fa-solid fa-chevron-right text-xs"></i>
+            <span class="text-white font-semibold">Basket &amp; Quote</span>
+        </div>
+        <h1 class="font-display text-4xl md:text-5xl font-black text-white mb-4">
+            My <span class="text-orange">Basket</span>
+        </h1>
+        <p class="text-blue-100 text-lg max-w-xl">
+            Sélectionnez vos services et obtenez un devis personnalisé en quelques minutes.
+        </p>
+    </div>
+</section>
+
+<!-- ÉTAPES -->
+<section class="bg-white border-b border-gray-100 py-6">
+    <div class="max-w-3xl mx-auto px-6">
+        <div class="flex items-start justify-center gap-0">
+            <!-- Step 1 -->
+            <div class="flex flex-col items-center text-center w-28">
+                <div id="step1-circle" class="w-10 h-10 rounded-full bg-royal text-white flex items-center justify-center font-bold text-sm mb-2">1</div>
+                <span class="text-xs font-semibold text-royal">Choisir</span>
+                <span class="text-xs text-gray-400">vos services</span>
+            </div>
+            <div id="line1" class="step-line mt-1"></div>
+            <!-- Step 2 -->
+            <div class="flex flex-col items-center text-center w-28">
+                <div id="step2-circle" class="w-10 h-10 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center font-bold text-sm mb-2 transition-all duration-300">2</div>
+                <span class="text-xs font-semibold text-gray-500" id="step2-label">Remplir</span>
+                <span class="text-xs text-gray-400">le formulaire</span>
+            </div>
+            <div id="line2" class="step-line mt-1"></div>
+            <!-- Step 3 -->
+            <div class="flex flex-col items-center text-center w-28">
+                <div id="step3-circle" class="w-10 h-10 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center font-bold text-sm mb-2 transition-all duration-300">3</div>
+                <span class="text-xs font-semibold text-gray-500" id="step3-label">Envoyer</span>
+                <span class="text-xs text-gray-400">la demande</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ÉTAPE 1-->
+<section class="py-16 bg-gray-50" id="step-services">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-12 reveal">
+            <span class="inline-flex items-center gap-2 bg-mint text-white text-xs font-bold px-4 py-1.5 rounded-full mb-4">
+                <i class="fa-solid fa-1"></i> Étape 1
+            </span>
+            <h2 class="font-display text-3xl md:text-4xl font-black text-royal mb-4">Choisissez vos services</h2>
+            <p class="text-gray-500 max-w-xl mx-auto">Cliquez sur les services qui vous intéressent. Vous pouvez en sélectionner plusieurs.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
+
+            <div class="service-card card-lift bg-white rounded-2xl p-6 border border-gray-100 shadow-sm reveal relative" data-service="Identité Visuelle" data-price="150000" onclick="toggleService(this)">
+                <div class="check-icon absolute top-4 right-4 w-7 h-7 bg-royal rounded-full items-center justify-center shadow">
+                    <i class="fa-solid fa-check text-white text-xs"></i>
+                </div>
+                <div class="w-12 h-12 bg-mint-soft rounded-xl flex items-center justify-center mb-4">
+                    <i class="fa-solid fa-palette text-xl text-mint"></i>
+                </div>
+                <h3 class="font-display font-bold text-royal mb-2">Identité Visuelle</h3>
+                <p class="text-gray-500 text-sm mb-4 leading-relaxed">Logo, charte graphique et système visuel complet qui reflète votre marque.</p>
+                <div class="flex items-center justify-between pt-3 border-t border-gray-100">
+                    <p class="text-orange font-bold text-sm">À partir de 150 000 FCFA</p>
+                    <span class="text-xs text-gray-400 bg-gray-100 px-2 py-1 rounded-full">Branding</span>
+                </div>
+            </div>
+
+            <div class="service-card card-lift bg-white rounded-2xl p-6 border border-gray-100 shadow-sm reveal relative" data-service="Web Design" data-price="300000" onclick="toggleService(this)" style="animation-delay:.1s">
+                <div class="check-icon absolute top-4 right-4 w-7 h-7 bg-royal rounded-full items-center justify-center shadow">
+                    <i class="fa-solid fa-check text-white text-xs"></i>
+                </div>
+                <div class="w-12 h-12 bg-mint-soft rounded-xl flex items-center justify-center mb-4">
+                    <i class="fa-solid fa-desktop text-xl text-mint"></i>
+                </div>
+                <h3 class="font-display font-bold text-royal mb-2">Web Design</h3>
+                <p class="text-gray-500 text-sm mb-4 leading-relaxed">Site web moderne, responsive et optimisé pour une expérience utilisateur exceptionnelle.</p>
+                <div class="flex items-center justify-between pt-3 border-t border-gray-100">
+                    <p class="text-orange font-bold text-sm">À partir de 300 000 FCFA</p>
+                    <span class="text-xs text-gray-400 bg-gray-100 px-2 py-1 rounded-full">Web</span>
+                </div>
+            </div>
+
+            <div class="service-card card-lift bg-white rounded-2xl p-6 border border-gray-100 shadow-sm reveal relative" data-service="Communication Digitale" data-price="100000" onclick="toggleService(this)" style="animation-delay:.2s">
+                <div class="check-icon absolute top-4 right-4 w-7 h-7 bg-royal rounded-full items-center justify-center shadow">
+                    <i class="fa-solid fa-check text-white text-xs"></i>
+                </div>
+                <div class="w-12 h-12 bg-mint-soft rounded-xl flex items-center justify-center mb-4">
+                    <i class="fa-solid fa-bullhorn text-xl text-mint"></i>
+                </div>
+                <h3 class="font-display font-bold text-royal mb-2">Communication Digitale</h3>
+                <p class="text-gray-500 text-sm mb-4 leading-relaxed">Réseaux sociaux, stratégie de contenu et campagnes publicitaires ciblées.</p>
+                <div class="flex items-center justify-between pt-3 border-t border-gray-100">
+                    <p class="text-orange font-bold text-sm">À partir de 100 000 FCFA/mois</p>
+                    <span class="text-xs text-gray-400 bg-gray-100 px-2 py-1 rounded-full">Digital</span>
+                </div>
+            </div>
+
+            <div class="service-card card-lift bg-white rounded-2xl p-6 border border-gray-100 shadow-sm reveal relative" data-service="Design Graphique" data-price="50000" onclick="toggleService(this)" style="animation-delay:.3s">
+                <div class="check-icon absolute top-4 right-4 w-7 h-7 bg-royal rounded-full items-center justify-center shadow">
+                    <i class="fa-solid fa-check text-white text-xs"></i>
+                </div>
+                <div class="w-12 h-12 bg-mint-soft rounded-xl flex items-center justify-center mb-4">
+                    <i class="fa-solid fa-pen-nib text-xl text-mint"></i>
+                </div>
+                <h3 class="font-display font-bold text-royal mb-2">Design Graphique</h3>
+                <p class="text-gray-500 text-sm mb-4 leading-relaxed">Flyers, brochures, affiches, cartes de visite et packaging.</p>
+                <div class="flex items-center justify-between pt-3 border-t border-gray-100">
+                    <p class="text-orange font-bold text-sm">À partir de 50 000 FCFA</p>
+                    <span class="text-xs text-gray-400 bg-gray-100 px-2 py-1 rounded-full">Print</span>
+                </div>
+            </div>
+
+            <div class="service-card card-lift bg-white rounded-2xl p-6 border border-gray-100 shadow-sm reveal relative" data-service="Photographie & Retouche" data-price="75000" onclick="toggleService(this)" style="animation-delay:.4s">
+                <div class="check-icon absolute top-4 right-4 w-7 h-7 bg-royal rounded-full items-center justify-center shadow">
+                    <i class="fa-solid fa-check text-white text-xs"></i>
+                </div>
+                <div class="w-12 h-12 bg-mint-soft rounded-xl flex items-center justify-center mb-4">
+                    <i class="fa-solid fa-camera text-xl text-mint"></i>
+                </div>
+                <h3 class="font-display font-bold text-royal mb-2">Photographie &amp; Retouche</h3>
+                <p class="text-gray-500 text-sm mb-4 leading-relaxed">Séances photo professionnelles, retouche d'images et montage.</p>
+                <div class="flex items-center justify-between pt-3 border-t border-gray-100">
+                    <p class="text-orange font-bold text-sm">À partir de 75 000 FCFA</p>
+                    <span class="text-xs text-gray-400 bg-gray-100 px-2 py-1 rounded-full">Photo</span>
+                </div>
+            </div>
+
+            <div class="service-card card-lift bg-white rounded-2xl p-6 border border-gray-100 shadow-sm reveal relative" data-service="UI/UX Design" data-price="200000" onclick="toggleService(this)" style="animation-delay:.5s">
+                <div class="check-icon absolute top-4 right-4 w-7 h-7 bg-royal rounded-full items-center justify-center shadow">
+                    <i class="fa-solid fa-check text-white text-xs"></i>
+                </div>
+                <div class="w-12 h-12 bg-mint-soft rounded-xl flex items-center justify-center mb-4">
+                    <i class="fa-solid fa-table-columns text-xl text-mint"></i>
+                </div>
+                <h3 class="font-display font-bold text-royal mb-2">UI/UX Design</h3>
+                <p class="text-gray-500 text-sm mb-4 leading-relaxed">Interfaces intuitives pour vos applications mobiles et web.</p>
+                <div class="flex items-center justify-between pt-3 border-t border-gray-100">
+                    <p class="text-orange font-bold text-sm">À partir de 200 000 FCFA</p>
+                    <span class="text-xs text-gray-400 bg-gray-100 px-2 py-1 rounded-full">UI/UX</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="cart-summary" class="bg-white rounded-2xl border-2 border-royal/20 shadow-lg p-6 mb-4 hidden reveal">
+            <div class="flex items-center justify-between mb-5">
+                <h3 class="font-display font-bold text-royal text-xl">
+                    <i class="fa-solid fa-shopping-cart text-mint mr-2"></i>Récapitulatif
+                </h3>
+                <span id="cart-count" class="bg-orange text-white text-xs font-bold px-3 py-1.5 rounded-full">0 service(s)</span>
+            </div>
+            <div id="cart-items" class="space-y-3 mb-5"></div>
+            <div class="flex items-center justify-between pt-4 border-t-2 border-gray-100">
+                <span class="font-bold text-royal text-lg">Total estimé :</span>
+                <span id="cart-total" class="font-display text-3xl font-black text-orange">0 FCFA</span>
+            </div>
+            <div class="mt-5">
+                <a href="#devis" class="w-full flex items-center justify-center gap-2 bg-royal hover:bg-royalLight text-white font-bold py-3.5 rounded-xl text-sm transition-all hover:-translate-y-0.5 shadow">
+                    <i class="fa-solid fa-arrow-down"></i> Continuer vers le formulaire de devis
+                </a>
+            </div>
+        </div>
+
+        <div id="cart-empty-hint" class="text-center py-6 text-gray-400 text-sm">
+            <i class="fa-solid fa-cart-shopping text-2xl mb-2 block text-gray-300"></i>
+            Cliquez sur un service ci-dessus pour l'ajouter à votre panier
+        </div>
+
+    </div>
+</section>
+
+<!-- ÉTAPE 2 -->
+<section class="py-16 bg-white" id="devis">
+    <div class="max-w-4xl mx-auto px-6">
+        <div class="text-center mb-12 reveal">
+            <span class="inline-flex items-center gap-2 bg-royal text-white text-xs font-bold px-4 py-1.5 rounded-full mb-4">
+                <i class="fa-solid fa-2"></i> Étape 2
+            </span>
+            <h2 class="font-display text-3xl md:text-4xl font-black text-royal mb-4">Formulaire de devis détaillé</h2>
+            <p class="text-gray-500 max-w-xl mx-auto">Remplissez ce formulaire et recevez votre devis personnalisé sous 24h ouvrées.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-gray-100 shadow-xl p-8 reveal">
+            <div class="space-y-6" id="devis-form">
+
+                <div class="grid md:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Nom complet <span class="text-orange">*</span></label>
+                        <div class="relative">
+                            <i class="fa-solid fa-user absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                            <input type="text" id="nom" placeholder="Votre nom complet"
+                                   class="form-input w-full pl-11 pr-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50 text-sm placeholder-gray-400 transition-all">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Email <span class="text-orange">*</span></label>
+                        <div class="relative">
+                            <i class="fa-solid fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                            <input type="email" id="email" placeholder="votreemail@exemple.com"
+                                   class="form-input w-full pl-11 pr-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50 text-sm placeholder-gray-400 transition-all">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Téléphone</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-phone absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                            <input type="tel" id="telephone" placeholder="+237 6XX XX XX XX"
+                                   class="form-input w-full pl-11 pr-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50 text-sm placeholder-gray-400 transition-all">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Entreprise / Organisation</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-building absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                            <input type="text" id="entreprise" placeholder="Nom de votre entreprise"
+                                   class="form-input w-full pl-11 pr-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50 text-sm placeholder-gray-400 transition-all">
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Services sélectionnés <span class="text-orange">*</span></label>
+                    <div class="relative">
+                        <i class="fa-solid fa-list absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                        <input type="text" id="services-input" placeholder="Sélectionnez vos services ci-dessus" readonly
+                               class="form-input w-full pl-11 pr-4 py-3.5 rounded-xl border border-gray-200 bg-gray-100 text-sm text-gray-600 cursor-not-allowed">
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Budget estimé <span class="text-orange">*</span></label>
+                        <div class="relative">
+                            <i class="fa-solid fa-wallet absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                            <select id="budget" class="form-input select-custom w-full pl-11 pr-8 py-3.5 rounded-xl border border-gray-200 bg-gray-50 text-sm text-gray-700 transition-all">
+                                <option value="">Sélectionner un budget</option>
+                                <option value="moins-100k">Moins de 100 000 FCFA</option>
+                                <option value="100k-300k">100 000 — 300 000 FCFA</option>
+                                <option value="300k-500k">300 000 — 500 000 FCFA</option>
+                                <option value="500k-1m">500 000 — 1 000 000 FCFA</option>
+                                <option value="plus-1m">Plus de 1 000 000 FCFA</option>
+                                <option value="a-definir">À définir ensemble</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Délai souhaité <span class="text-orange">*</span></label>
+                        <div class="relative">
+                            <i class="fa-solid fa-calendar absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                            <select id="delai" class="form-input select-custom w-full pl-11 pr-8 py-3.5 rounded-xl border border-gray-200 bg-gray-50 text-sm text-gray-700 transition-all">
+                                <option value="">Sélectionner un délai</option>
+                                <option value="urgent">Urgent (moins d'1 semaine)</option>
+                                <option value="2-semaines">2 semaines</option>
+                                <option value="1-mois">1 mois</option>
+                                <option value="2-3-mois">2 à 3 mois</option>
+                                <option value="flexible">Flexible</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Description de votre projet <span class="text-orange">*</span></label>
+                    <textarea id="message" rows="5" placeholder="Décrivez votre projet, vos objectifs, votre cible, vos inspirations, vos références..."
+                              class="form-input w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50 text-sm placeholder-gray-400 transition-all resize-none"></textarea>
+                </div>
+
+                <button type="button" onclick="submitDevis()"
+                        class="w-full flex items-center justify-center gap-3 bg-orange hover:bg-orangeHov text-white font-bold py-4 rounded-xl shadow-lg transition-all duration-200 hover:-translate-y-0.5 text-sm">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    Envoyer ma demande de devis
+                </button>
+                <p class="text-center text-gray-400 text-xs">
+                    <i class="fa-solid fa-shield-alt text-mint mr-1"></i>
+                    Vos données sont sécurisées et ne seront jamais partagées avec des tiers.
+                </p>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-royal text-white">
+    <div class="max-w-7xl mx-auto px-6 py-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+            <div>
+                <img src="Images/logo-kingtech-design.png" alt="KingTech Design" class="h-10 w-auto mb-5 brightness-0 invert"
+                     onerror="this.outerHTML='<span class=\'font-display font-bold text-white text-xl\'>KingTech<span class=\'text-orange\'>Design</span></span>'">
+                <p class="text-blue-200 text-sm leading-relaxed mb-6">Votre partenaire créatif pour une communication visuelle percutante.</p>
+                <div class="flex gap-3">
+                    <a href="#" class="w-9 h-9 bg-white/10 hover:bg-orange rounded-lg flex items-center justify-center transition-colors"><i class="fa-brands fa-facebook-f text-sm"></i></a>
+                    <a href="#" class="w-9 h-9 bg-white/10 hover:bg-orange rounded-lg flex items-center justify-center transition-colors"><i class="fa-brands fa-instagram text-sm"></i></a>
+                    <a href="#" class="w-9 h-9 bg-white/10 hover:bg-orange rounded-lg flex items-center justify-center transition-colors"><i class="fa-brands fa-linkedin-in text-sm"></i></a>
+                    <a href="#" class="w-9 h-9 bg-white/10 hover:bg-orange rounded-lg flex items-center justify-center transition-colors"><i class="fa-brands fa-whatsapp text-sm"></i></a>
+                </div>
+            </div>
+            <div>
+                <h5 class="font-bold text-white text-sm uppercase tracking-widest mb-5 pb-3 border-b border-white/20">Navigation</h5>
+                <ul class="space-y-3">
+                    <li><a href="home.html"     class="text-blue-200 text-sm hover:text-white flex items-center gap-2 hover:pl-1 transition-all"><i class="fa-solid fa-chevron-right text-xs text-mint"></i> Home</a></li>
+                    <li><a href="services.html" class="text-blue-200 text-sm hover:text-white flex items-center gap-2 hover:pl-1 transition-all"><i class="fa-solid fa-chevron-right text-xs text-mint"></i> Services</a></li>
+                    <li><a href="porfolio.html" class="text-blue-200 text-sm hover:text-white flex items-center gap-2 hover:pl-1 transition-all"><i class="fa-solid fa-chevron-right text-xs text-mint"></i> Portfolio</a></li>
+                    <li><a href="contact.html"  class="text-blue-200 text-sm hover:text-white flex items-center gap-2 hover:pl-1 transition-all"><i class="fa-solid fa-chevron-right text-xs text-mint"></i> Contact</a></li>
+                    <li><a href="help.html"     class="text-blue-200 text-sm hover:text-white flex items-center gap-2 hover:pl-1 transition-all"><i class="fa-solid fa-chevron-right text-xs text-mint"></i> Help</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-white text-sm uppercase tracking-widest mb-5 pb-3 border-b border-white/20">Groupe KingTech</h5>
+                <ul class="space-y-3">
+                    <li><a href="../Home.html"  class="text-blue-200 text-sm hover:text-white flex items-center gap-2 hover:pl-1 transition-all"><i class="fa-solid fa-chevron-right text-xs text-mint"></i> Portail KingTech</a></li>
+                    <li><a href="home.html"     class="text-blue-200 text-sm hover:text-white flex items-center gap-2 hover:pl-1 transition-all"><i class="fa-solid fa-chevron-right text-xs text-mint"></i> KingTech Design</a></li>
+                    <li><a href="../travel.html"class="text-blue-200 text-sm hover:text-white flex items-center gap-2 hover:pl-1 transition-all"><i class="fa-solid fa-chevron-right text-xs text-mint"></i> KingTech Travel</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-white text-sm uppercase tracking-widest mb-5 pb-3 border-b border-white/20">Contact</h5>
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3">
+                        <div class="w-8 h-8 bg-mint/20 rounded-lg flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-envelope text-mint text-xs"></i></div>
+                        <a href="mailto:kingtechdesign28@gmail.com" class="text-blue-200 text-sm hover:text-white break-all">kingtechdesign28@gmail.com</a>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <div class="w-8 h-8 bg-mint/20 rounded-lg flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-phone text-mint text-xs"></i></div>
+                        <a href="tel:+237698964290" class="text-blue-200 text-sm hover:text-white">+237 698 96 42 90</a>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <div class="w-8 h-8 bg-mint/20 rounded-lg flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-map-marker-alt text-mint text-xs"></i></div>
+                        <span class="text-blue-200 text-sm">Yaoundé, Cameroun</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row items-center justify-between gap-3">
+            <p class="text-blue-300 text-xs">&copy; 2026 KingTech Design — Filiale du groupe KingTech. Tous droits réservés.</p>
+            <div class="flex items-center gap-4">
+                <a href="#" class="text-blue-300 hover:text-white text-xs transition-colors">Politique de confidentialité</a>
+                <span class="text-white/20">|</span>
+                <a href="#" class="text-blue-300 hover:text-white text-xs transition-colors">Mentions légales</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('open');
+        const icon = menuBtn.querySelector('i');
+        icon.classList.toggle('fa-bars');
+        icon.classList.toggle('fa-times');
+    });
+
+    // Scroll reveal
+    const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    // Header shadow
+    window.addEventListener('scroll', () => {
+        document.querySelector('header').classList.toggle('shadow-lg', window.scrollY > 10);
+    });
+
+    // ── Panier logic ──
+    let selectedServices = [];
+
+    function toggleService(card) {
+        const service = card.dataset.service;
+        const price = parseInt(card.dataset.price);
+        const idx = selectedServices.findIndex(s => s.name === service);
+        if (idx > -1) {
+            selectedServices.splice(idx, 1);
+            card.classList.remove('selected');
+        } else {
+            selectedServices.push({ name: service, price });
+            card.classList.add('selected');
+        }
+        updateCart();
+        updateSteps();
+    }
+
+    function updateCart() {
+        const summary  = document.getElementById('cart-summary');
+        const hint     = document.getElementById('cart-empty-hint');
+        const countEl  = document.getElementById('cart-count');
+        const itemsEl  = document.getElementById('cart-items');
+        const totalEl  = document.getElementById('cart-total');
+        const inputEl  = document.getElementById('services-input');
+
+        if (selectedServices.length === 0) {
+            summary.classList.add('hidden');
+            hint.style.display = 'block';
+            if (inputEl) inputEl.value = '';
+            return;
+        }
+        hint.style.display = 'none';
+        summary.classList.remove('hidden');
+        countEl.textContent = selectedServices.length + ' service(s)';
+        itemsEl.innerHTML = selectedServices.map(s =>
+            `<div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-check-circle text-mint text-sm"></i>
+                    <span class="text-gray-700 text-sm font-medium">${s.name}</span>
+                </div>
+                <span class="text-orange font-bold text-sm">${s.price.toLocaleString('fr-FR')} FCFA</span>
+            </div>`
+        ).join('');
+        const total = selectedServices.reduce((acc, s) => acc + s.price, 0);
+        totalEl.textContent = total.toLocaleString('fr-FR') + ' FCFA';
+        if (inputEl) inputEl.value = selectedServices.map(s => s.name).join(', ');
+    }
+
+    function updateSteps() {
+        const s2 = document.getElementById('step2-circle');
+        const l1 = document.getElementById('line1');
+        if (selectedServices.length > 0) {
+            s2.classList.remove('bg-gray-200','text-gray-500');
+            s2.classList.add('bg-mint','text-white');
+            l1.classList.add('done');
+        } else {
+            s2.classList.add('bg-gray-200','text-gray-500');
+            s2.classList.remove('bg-mint','text-white');
+            l1.classList.remove('done');
+        }
+    }
+
+    function submitDevis() {
+        const nom     = document.getElementById('nom').value.trim();
+        const email   = document.getElementById('email').value.trim();
+        const budget  = document.getElementById('budget').value;
+        const delai   = document.getElementById('delai').value;
+        const message = document.getElementById('message').value.trim();
+
+        if (!nom || !email || !budget || !delai || !message) {
+            alert('Veuillez remplir tous les champs obligatoires (*).');
+            return;
+        }
+        if (selectedServices.length === 0) {
+            alert('Veuillez sélectionner au moins un service.');
+            return;
+        }
+
+        const btn = document.querySelector('[onclick="submitDevis()"]');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Envoi en cours...';
+
+        setTimeout(() => {
+            btn.innerHTML = '<i class="fa-solid fa-check"></i> Devis envoyé avec succès !';
+            btn.classList.replace('bg-orange', 'bg-mint');
+            // Activate step 3
+            const s3 = document.getElementById('step3-circle');
+            const l2 = document.getElementById('line2');
+            s3.classList.remove('bg-gray-200','text-gray-500');
+            s3.classList.add('bg-mint','text-white');
+            l2.classList.add('done');
+            if (!document.getElementById('success-alert')) {
+                const alertEl = document.createElement('div');
+                alertEl.id = 'success-alert';
+                alertEl.className = 'mt-4 p-5 bg-green-50 border border-green-200 rounded-xl text-green-700 text-sm font-medium text-center';
+                alertEl.innerHTML = '<i class="fa-solid fa-circle-check text-green-500 text-xl mb-2 block"></i>Votre demande de devis a été envoyée ! Nous vous répondrons dans les <strong>24h ouvrées</strong>.';
+                document.getElementById('devis-form').appendChild(alertEl);
+            }
+        }, 2000);
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aide & FAQ — KingTech Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        royal:     '#1a3a8f',
+                        royalDark: '#122970',
+                        royalLight:'#2350c8',
+                        mint:      '#3eb489',
+                        mintLight: '#4fd1a5',
+                        orange:    '#f97316',
+                        orangeHov: '#ea6c0a',
+                    },
+                    fontFamily: {
+                        display: ['"Playfair Display"', 'serif'],
+                        body:    ['"DM Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'DM Sans', sans-serif; scroll-behavior: smooth; }
+        header { position: sticky; top: 0; z-index: 50; }
+
+        .nav-link { position: relative; padding-bottom: 4px; transition: color .25s; }
+        .nav-link::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: #2350c8; transition: width .3s ease; }
+        .nav-link:hover { color: #2350c8; }
+        .nav-link:hover::after { width: 100%; }
+        .nav-active { color: #2350c8; font-weight: 600; }
+
+        .card-lift { transition: transform .3s ease, box-shadow .3s ease; }
+        .card-lift:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(26,58,143,.15); }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: opacity .7s ease, transform .7s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        #mobile-menu { display: none; }
+        #mobile-menu.open { display: block; }
+
+        .form-input:focus { outline: none; border-color: #1a3a8f; box-shadow: 0 0 0 3px rgba(26,58,143,.15); }
+
+        /* FAQ accordion */
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height .4s ease, padding .3s ease; }
+        .faq-answer.open { max-height: 500px; }
+        .faq-icon { transition: transform .3s ease; }
+        .faq-btn.active .faq-icon { transform: rotate(45deg); }
+        .faq-btn.active { color: #1a3a8f; }
+
+        /* Category tabs */
+        .tab-btn { transition: all .2s ease; }
+        .tab-btn.active { background: #1a3a8f; color: white; border-color: #1a3a8f; }
+
+        /* Search highlight */
+        .highlight { background: #fef9c3; border-radius: 3px; padding: 0 2px; }
+
+        /* bg-mint/10 fix for CDN Tailwind */
+        .bg-mint-soft { background-color: rgba(62,180,137,0.10); }
+        .bg-royal-soft { background-color: rgba(26,58,143,0.06); }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #1a3a8f; border-radius: 3px; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+<!-- HEADER -->
+<header class="bg-white shadow-md">
+    <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between gap-6">
+        <a href="../Home.html" class="flex items-center gap-2 text-royal font-semibold text-sm whitespace-nowrap hover:text-royalLight transition-colors group">
+            <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform duration-200"></i>
+            <span>Portail</span>
+        </a>
+        <a href="home.html" class="flex-shrink-0">
+            <img src="Images/logo-kingtech-design.png" alt="KingTech Design" class="h-10 w-auto"
+                 onerror="this.outerHTML='<span class=\'font-display font-bold text-royal text-xl\'>KingTech<span class=\'text-orange\'>Design</span></span>'">
+        </a>
+        <nav class="hidden md:flex items-center gap-7">
+            <a href="home.html"         class="nav-link text-sm font-medium text-gray-700">Home</a>
+            <a href="porfolio.html"     class="nav-link text-sm font-medium text-gray-700">Portfolio</a>
+            <a href="services.html"     class="nav-link text-sm font-medium text-gray-700">Services</a>
+            <a href="testimonials.html" class="nav-link text-sm font-medium text-gray-700">Testimonials</a>
+            <a href="about.html"        class="nav-link text-sm font-medium text-gray-700">About</a>
+            <a href="basket.html"       class="nav-link text-sm font-medium text-gray-700">Basket</a>
+            <a href="help.html"         class="nav-link nav-active text-sm">Help</a>
+        </nav>
+        <a href="contact.html" class="hidden md:inline-flex items-center gap-2 bg-orange hover:bg-orangeHov text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow transition-all hover:-translate-y-0.5">
+            <i class="fa-solid fa-paper-plane text-xs"></i> Contact
+        </a>
+        <bouton id="menu-btn" class="md:hidden text-royal text-2xl focus:outline-none">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </div>
+    <div id="mobile-menu" class="md:hidden bg-white border-t border-gray-100 px-6 pb-4">
+        <nav class="flex flex-col gap-3 pt-3">
+            <a href="home.html"         class="text-gray-700 text-sm py-1.5 border-b border-gray-100">Home</a>
+            <a href="porfolio.html"     class="text-gray-700 text-sm py-1.5 border-b border-gray-100">Portfolio</a>
+            <a href="services.html"     class="text-gray-700 text-sm py-1.5 border-b border-gray-100">Services</a>
+            <a href="testimonials.html" class="text-gray-700 text-sm py-1.5 border-b border-gray-100">Testimonials</a>
+            <a href="about.html"        class="text-gray-700 text-sm py-1.5 border-b border-gray-100">About</a>
+            <a href="basket.html"       class="text-gray-700 text-sm py-1.5 border-b border-gray-100">Basket</a>
+            <a href="help.html"         class="text-royal font-semibold text-sm py-1.5 border-b border-gray-100">Help</a>
+            <a href="contact.html" class="mt-2 inline-flex items-center justify-center gap-2 bg-orange text-white text-sm font-semibold px-5 py-2.5 rounded-full">
+                <i class="fa-solid fa-paper-plane text-xs"></i> Contact
+            </a>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="bg-gradient-to-br from-royal via-royalDark to-[#0d1f55] py-16 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-5 pointer-events-none">
+        <div class="absolute top-5 right-16 w-56 h-56 bg-white rounded-full"></div>
+        <div class="absolute bottom-0 left-8 w-36 h-36 bg-orange rounded-full"></div>
+        <div class="absolute top-1/2 right-1/3 w-24 h-24 bg-mint rounded-full"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="flex items-center gap-2 text-blue-300 text-sm mb-4">
+            <a href="home.html" class="hover:text-white transition-colors">Accueil</a>
+            <i class="fa-solid fa-chevron-right text-xs"></i>
+            <span class="text-white font-semibold">Centre d'aide</span>
+        </div>
+        <h1 class="font-display text-4xl md:text-5xl font-black text-white mb-4">
+            Centre d'<span class="text-orange">Aide</span>
+        </h1>
+        <p class="text-blue-100 text-lg max-w-xl mb-8">
+            Trouvez rapidement des réponses à vos questions sur nos services, tarifs et processus de travail.
+        </p>
+        <!-- Search bar -->
+        <div class="max-w-xl relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+            <input type="text" id="search-input" placeholder="Rechercher une question..." autocomplete="off"
+                   class="w-full pl-11 pr-4 py-4 rounded-2xl bg-white text-gray-800 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange shadow-lg">
+            <bouton onclick="searchFaq()" class="absolute right-3 top-1/2 -translate-y-1/2 bg-orange hover:bg-orangeHov text-white text-xs font-bold px-4 py-2 rounded-xl transition-colors">
+                Rechercher
+            </button>
+        </div>
+        <div id="search-results-count" class="text-blue-200 text-sm mt-3 hidden"></div>
+    </div>
+</section>
+
+<!-- QUICK  -->
+<section class="bg-white py-10 border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <a href="#services-faq" class="flex flex-col items-center gap-3 p-5 bg-gray-50 hover:bg-royal hover:text-white rounded-2xl transition-all group cursor-pointer text-center card-lift">
+                <div class="w-12 h-12 bg-mint-soft group-hover:bg-white/20 rounded-xl flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-palette text-xl text-mint group-hover:text-white"></i>
+                </div>
+                <span class="font-semibold text-sm text-gray-700 group-hover:text-white">Nos services</span>
+            </a>
+            <a href="#tarifs-faq" class="flex flex-col items-center gap-3 p-5 bg-gray-50 hover:bg-royal hover:text-white rounded-2xl transition-all group cursor-pointer text-center card-lift">
+                <div class="w-12 h-12 bg-mint-soft group-hover:bg-white/20 rounded-xl flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-wallet text-xl text-mint group-hover:text-white"></i>
+                </div>
+                <span class="font-semibold text-sm text-gray-700 group-hover:text-white">Tarifs & Devis</span>
+            </a>
+            <a href="#process-faq" class="flex flex-col items-center gap-3 p-5 bg-gray-50 hover:bg-royal hover:text-white rounded-2xl transition-all group cursor-pointer text-center card-lift">
+                <div class="w-12 h-12 bg-mint-soft group-hover:bg-white/20 rounded-xl flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-gears text-xl text-mint group-hover:text-white"></i>
+                </div>
+                <span class="font-semibold text-sm text-gray-700 group-hover:text-white">Processus</span>
+            </a>
+            <a href="#livraison-faq" class="flex flex-col items-center gap-3 p-5 bg-gray-50 hover:bg-royal hover:text-white rounded-2xl transition-all group cursor-pointer text-center card-lift">
+                <div class="w-12 h-12 bg-mint-soft group-hover:bg-white/20 rounded-xl flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-truck-fast text-xl text-mint group-hover:text-white"></i>
+                </div>
+                <span class="font-semibold text-sm text-gray-700 group-hover:text-white">Livraison</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="py-16 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-6">
+
+        <!-- SERVICES -->
+        <div class="mb-14 reveal" id="services-faq">
+            <div class="flex items-center gap-3 mb-7">
+                <div class="w-10 h-10 bg-mint-soft rounded-xl flex items-center justify-center">
+                    <i class="fa-solid fa-palette text-mint text-lg"></i>
+                </div>
+                <h2 class="font-display text-2xl font-black text-royal">Nos services</h2>
+            </div>
+
+            <div class="space-y-3" id="faq-services">
+
+                <div class="faq-item bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                    <button class="faq-btn w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition-colors"
+                            onclick="toggleFaq(this)" data-question="Quels services proposez-vous exactement ?">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Quels services proposez-vous exactement ?</span>
+                        <i class="fa-solid fa-plus faq-icon text-mint flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-5">
+                        <div class="pb-5 pt-1 text-gray-500 text-sm leading-relaxed border-t border-gray-100">
+                            KingTech Design propose 6 services principaux : <strong class="text-royal">Identité Visuelle</strong> (logo, charte graphique), <strong class="text-royal">Web Design</strong> (sites web responsive), <strong class="text-royal">Communication Digitale</strong> (réseaux sociaux, campagnes), <strong class="text-royal">Design Graphique</strong> (print : flyers, brochures, affiches), <strong class="text-royal">Photographie &amp; Retouche</strong>, et <strong class="text-royal">UI/UX Design</strong> pour applications mobiles et web.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                    <button class="faq-btn w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition-colors"
+                            onclick="toggleFaq(this)" data-question="Travaillez-vous avec des entreprises de toutes tailles ?">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Travaillez-vous avec des entreprises de toutes tailles ?</span>
+                        <i class="fa-solid fa-plus faq-icon text-mint flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-5">
+                        <div class="pb-5 pt-1 text-gray-500 text-sm leading-relaxed border-t border-gray-100">
+                            Oui, absolument ! Nous accompagnons aussi bien les <strong class="text-royal">startups et entrepreneurs individuels</strong> que les <strong class="text-royal">PME, grandes entreprises et institutions</strong>. Depuis notre création, nous avons travaillé avec plus de 50 clients aux profils très variés. Chaque projet est traité avec la même rigueur et le même engagement, quelle que soit la taille de votre structure.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                    <button class="faq-btn w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition-colors"
+                            onclick="toggleFaq(this)" data-question="Puis-je commander plusieurs services en même temps ?">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Puis-je commander plusieurs services en même temps ?</span>
+                        <i class="fa-solid fa-plus faq-icon text-mint flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-5">
+                        <div class="pb-5 pt-1 text-gray-500 text-sm leading-relaxed border-t border-gray-100">
+                            Oui, et c'est même recommandé ! Combiner plusieurs services nous permet d'assurer une <strong class="text-royal">cohérence visuelle totale</strong> dans votre communication. Par exemple, créer votre identité visuelle ET votre site web en même temps garantit une harmonie parfaite. Utilisez notre <a href="basket.html" class="text-mint hover:underline font-semibold">panier</a> pour sélectionner plusieurs services et obtenir un devis groupé.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                    <button class="faq-btn w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition-colors"
+                            onclick="toggleFaq(this)" data-question="Proposez-vous des services de maintenance après la livraison ?">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Proposez-vous des services de maintenance après la livraison ?</span>
+                        <i class="fa-solid fa-plus faq-icon text-mint flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-5">
+                        <div class="pb-5 pt-1 text-gray-500 text-sm leading-relaxed border-t border-gray-100">
+                            Oui. Après la livraison de votre projet, nous proposons des <strong class="text-royal">contrats de maintenance mensuelle</strong> pour vos sites web (mises à jour, corrections, évolutions) et des <strong class="text-royal">abonnements de communication digitale</strong> pour gérer vos réseaux sociaux de façon continue. Contactez-nous pour connaître les formules disponibles.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- TARIFS -->
+        <div class="mb-14 reveal" id="tarifs-faq">
+            <div class="flex items-center gap-3 mb-7">
+                <div class="w-10 h-10 bg-mint-soft rounded-xl flex items-center justify-center">
+                    <i class="fa-solid fa-wallet text-mint text-lg"></i>
+                </div>
+                <h2 class="font-display text-2xl font-black text-royal">Tarifs &amp; Devis</h2>
+            </div>
+
+            <div class="space-y-3" id="faq-tarifs">
+
+                <div class="faq-item bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                    <button class="faq-btn w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition-colors"
+                            onclick="toggleFaq(this)" data-question="Quels sont vos tarifs ?">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Quels sont vos tarifs ?</span>
+                        <i class="fa-solid fa-plus faq-icon text-mint flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-5">
+                        <div class="pb-5 pt-1 text-gray-500 text-sm leading-relaxed border-t border-gray-100">
+                            Nos tarifs de base sont les suivants :
+                            <ul class="mt-3 space-y-2">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-mint text-xs"></i> <strong class="text-royal">Identité Visuelle</strong> : à partir de 150 000 FCFA</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-mint text-xs"></i> <strong class="text-royal">Web Design</strong> : à partir de 300 000 FCFA</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-mint text-xs"></i> <strong class="text-royal">Communication Digitale</strong> : à partir de 100 000 FCFA/mois</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-mint text-xs"></i> <strong class="text-royal">Design Graphique</strong> : à partir de 50 000 FCFA</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-mint text-xs"></i> <strong class="text-royal">Photographie &amp; Retouche</strong> : à partir de 75 000 FCFA</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-mint text-xs"></i> <strong class="text-royal">UI/UX Design</strong> : à partir de 200 000 FCFA</li>
+                            </ul>
+                            <p class="mt-3">Ces prix sont indicatifs. Le devis final dépend de la complexité et de l'étendue de votre projet.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                    <button class="faq-btn w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition-colors"
+                            onclick="toggleFaq(this)" data-question="Comment obtenir un devis personnalisé ?">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Comment obtenir un devis personnalisé ?</span>
+                        <i class="fa-solid fa-plus faq-icon text-mint flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-5">
+                        <div class="pb-5 pt-1 text-gray-500 text-sm leading-relaxed border-t border-gray-100">
+                            Pour obtenir un devis, rendez-vous sur notre page <a href="basket.html" class="text-mint hover:underline font-semibold">Panier</a>. Sélectionnez vos services, remplissez le formulaire de devis avec la description de votre projet, votre budget et votre délai souhaité. Vous recevrez une réponse personnalisée <strong class="text-royal">dans les 24 heures ouvrées</strong>. Vous pouvez aussi nous contacter directement par email ou WhatsApp.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                    <button class="faq-btn w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition-colors"
+                            onclick="toggleFaq(this)" data-question="Quels modes de paiement acceptez-vous ?">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Quels modes de paiement acceptez-vous ?</span>
+                        <i class="fa-solid fa-plus faq-icon text-mint flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-5">
+                        <div class="pb-5 pt-1 text-gray-500 text-sm leading-relaxed border-t border-gray-100">
+                            Nous acceptons les paiements via <strong class="text-royal">Mobile Money (MTN MoMo, Orange Money)</strong>, <strong class="text-royal">virement bancaire</strong> et <strong class="text-royal">paiement en espèces</strong> pour les clients basés à Yaoundé. Nous fonctionnons généralement avec un acompte de 50% à la signature du contrat, et le solde à la livraison finale.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                    <button class="faq-btn w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition-colors"
+                            onclick="toggleFaq(this)" data-question="Y a-t-il des frais cachés dans vos devis ?">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Y a-t-il des frais cachés dans vos devis ?</span>
+                        <i class="fa-solid fa-plus faq-icon text-mint flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-5">
+                        <div class="pb-5 pt-1 text-gray-500 text-sm leading-relaxed border-t border-gray-100">
+                            Non. Nos devis sont <strong class="text-royal">transparents et détaillés</strong>. Chaque ligne est clairement expliquée. Si des coûts supplémentaires peuvent survenir (ex : achat de photos stock, nom de domaine, hébergement), nous vous en informons systématiquement en amont et ils requièrent votre accord explicite avant tout engagement.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- PROCESSUS -->
+        <div class="mb-14 reveal" id="process-faq">
+            <div class="flex items-center gap-3 mb-7">
+                <div class="w-10 h-10 bg-mint-soft rounded-xl flex items-center justify-center">
+                    <i class="fa-solid fa-gears text-mint text-lg"></i>
+                </div>
+                <h2 class="font-display text-2xl font-black text-royal">Processus de travail</h2>
+            </div>
+
+            <div class="space-y-3" id="faq-process">
+
+                <div class="faq-item bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                    <button class="faq-btn w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition-colors"
+                            onclick="toggleFaq(this)" data-question="Comment se déroule un projet de A à Z ?">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Comment se déroule un projet de A à Z ?</span>
+                        <i class="fa-solid fa-plus faq-icon text-mint flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-5">
+                        <div class="pb-5 pt-1 text-gray-500 text-sm leading-relaxed border-t border-gray-100">
+                            Notre processus comprend 5 étapes :
+                            <ol class="mt-3 space-y-2 list-none">
+                                <li class="flex items-start gap-2"><span class="w-6 h-6 bg-royal text-white rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">1</span> <span><strong class="text-royal">Brief &amp; Découverte</strong> — Réunion pour comprendre vos besoins, objectifs et cible.</span></li>
+                                <li class="flex items-start gap-2"><span class="w-6 h-6 bg-royal text-white rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">2</span> <span><strong class="text-royal">Proposition &amp; Devis</strong> — Nous vous soumettons une proposition créative et un devis détaillé.</span></li>
+                                <li class="flex items-start gap-2"><span class="w-6 h-6 bg-mint text-white rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">3</span> <span><strong class="text-royal">Création</strong> — Notre équipe produit les premières maquettes ou livrables.</span></li>
+                                <li class="flex items-start gap-2"><span class="w-6 h-6 bg-mint text-white rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">4</span> <span><strong class="text-royal">Révisions</strong> — Vous donnez vos retours, nous affinons jusqu'à votre satisfaction.</span></li>
+                                <li class="flex items-start gap-2"><span class="w-6 h-6 bg-orange text-white rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">5</span> <span><strong class="text-royal">Livraison</strong> — Remise des fichiers finaux dans tous les formats nécessaires.</span></li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                    <button class="faq-btn w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition-colors"
+                            onclick="toggleFaq(this)" data-question="Combien de révisions sont incluses ?">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Combien de révisions sont incluses ?</span>
+                        <i class="fa-solid fa-plus faq-icon text-mint flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-5">
+                        <div class="pb-5 pt-1 text-gray-500 text-sm leading-relaxed border-t border-gray-100">
+                            Le nombre de révisions incluses dépend du service et est précisé dans votre devis. En général, nous incluons <strong class="text-royal">2 à 3 rounds de révisions</strong> pour tous les projets. Des révisions supplémentaires peuvent être ajoutées à la demande, avec un tarif convenu à l'avance. Notre objectif est de vous livrer un résultat qui vous satisfait pleinement.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                    <button class="faq-btn w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition-colors"
+                            onclick="toggleFaq(this)" data-question="Pouvez-vous travailler à distance ?">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Pouvez-vous travailler à distance avec des clients hors Yaoundé ?</span>
+                        <i class="fa-solid fa-plus faq-icon text-mint flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-5">
+                        <div class="pb-5 pt-1 text-gray-500 text-sm leading-relaxed border-t border-gray-100">
+                            Oui, absolument. Nous travaillons avec des clients dans tout le <strong class="text-royal">Cameroun et à l'international</strong>. Toute la collaboration peut se faire à distance via <strong class="text-royal">WhatsApp, email ou vidéoconférence</strong>. Les fichiers sont partagés via des liens de téléchargement sécurisés. La distance n'est pas un obstacle à une collaboration de qualité.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- LIVRAISON -->
+        <div class="mb-6 reveal" id="livraison-faq">
+            <div class="flex items-center gap-3 mb-7">
+                <div class="w-10 h-10 bg-mint-soft rounded-xl flex items-center justify-center">
+                    <i class="fa-solid fa-truck-fast text-mint text-lg"></i>
+                </div>
+                <h2 class="font-display text-2xl font-black text-royal">Délais &amp; Livraison</h2>
+            </div>
+
+            <div class="space-y-3" id="faq-livraison">
+
+                <div class="faq-item bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                    <button class="faq-btn w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition-colors"
+                            onclick="toggleFaq(this)" data-question="Quels sont les délais de livraison habituels ?">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Quels sont les délais de livraison habituels ?</span>
+                        <i class="fa-solid fa-plus faq-icon text-mint flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-5">
+                        <div class="pb-5 pt-1 text-gray-500 text-sm leading-relaxed border-t border-gray-100">
+                            Les délais varient selon le service :
+                            <ul class="mt-3 space-y-2">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-clock text-mint text-xs"></i> <strong class="text-royal">Design Graphique simple</strong> : 2 à 5 jours</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-clock text-mint text-xs"></i> <strong class="text-royal">Identité Visuelle complète</strong> : 1 à 2 semaines</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-clock text-mint text-xs"></i> <strong class="text-royal">Web Design</strong> : 2 à 6 semaines selon la complexité</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-clock text-mint text-xs"></i> <strong class="text-royal">UI/UX Design</strong> : 3 à 8 semaines</li>
+                            </ul>
+                            <p class="mt-3">Des délais express sont possibles selon notre disponibilité, avec une majoration tarifaire.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                    <button class="faq-btn w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition-colors"
+                            onclick="toggleFaq(this)" data-question="Dans quels formats recevrai-je mes fichiers ?">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Dans quels formats recevrai-je mes fichiers ?</span>
+                        <i class="fa-solid fa-plus faq-icon text-mint flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-5">
+                        <div class="pb-5 pt-1 text-gray-500 text-sm leading-relaxed border-t border-gray-100">
+                            Vous recevrez vos fichiers dans tous les formats nécessaires à leur utilisation. Pour les logos et chartes graphiques : <strong class="text-royal">AI, EPS, SVG, PNG, PDF</strong>. Pour les supports print : <strong class="text-royal">PDF haute résolution</strong> prêt à l'impression. Pour le web : <strong class="text-royal">PNG, JPG, WebP, SVG</strong>. Nous fournissons aussi les fichiers sources sur demande.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                    <button class="faq-btn w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition-colors"
+                            onclick="toggleFaq(this)" data-question="À qui appartient le design final livré ?">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">À qui appartient le design final livré ?</span>
+                        <i class="fa-solid fa-plus faq-icon text-mint flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-5">
+                        <div class="pb-5 pt-1 text-gray-500 text-sm leading-relaxed border-t border-gray-100">
+                            Une fois le projet entièrement réglé, <strong class="text-royal">tous les droits de propriété intellectuelle sont cédés au client</strong>. Vous pouvez utiliser, modifier et reproduire vos créations librement et sans restriction. Nous nous réservons uniquement le droit de présenter le projet dans notre portfolio, sauf demande contraire explicite de votre part.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROCESSUS -->
+<section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-12 reveal">
+            <span class="inline-block text-mint font-semibold text-sm uppercase tracking-widest mb-3">Notre méthode</span>
+            <h2 class="font-display text-3xl md:text-4xl font-black text-royal mb-4">Comment ça marche ?</h2>
+            <p class="text-gray-500 max-w-xl mx-auto">Un processus simple et transparent du premier contact jusqu'à la livraison.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-4 reveal">
+
+            <div class="relative text-center">
+                <div class="w-16 h-16 bg-royal rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                    <i class="fa-solid fa-comments text-white text-xl"></i>
+                </div>
+                <div class="hidden md:block absolute top-8 left-[calc(50%+32px)] w-[calc(100%-64px)] h-0.5 bg-gray-200"></div>
+                <span class="inline-block text-xs font-bold text-royal bg-royal/10 px-3 py-1 rounded-full mb-2">Étape 1</span>
+                <h4 class="font-display font-bold text-royal text-sm">Brief</h4>
+                <p class="text-gray-400 text-xs mt-1 leading-relaxed">Échange sur vos besoins et objectifs</p>
+            </div>
+
+            <div class="relative text-center">
+                <div class="w-16 h-16 bg-royal rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                    <i class="fa-solid fa-file-invoice-dollar text-white text-xl"></i>
+                </div>
+                <div class="hidden md:block absolute top-8 left-[calc(50%+32px)] w-[calc(100%-64px)] h-0.5 bg-gray-200"></div>
+                <span class="inline-block text-xs font-bold text-royal bg-royal/10 px-3 py-1 rounded-full mb-2">Étape 2</span>
+                <h4 class="font-display font-bold text-royal text-sm">Devis</h4>
+                <p class="text-gray-400 text-xs mt-1 leading-relaxed">Proposition et devis personnalisé</p>
+            </div>
+
+            <div class="relative text-center">
+                <div class="w-16 h-16 bg-mint rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                    <i class="fa-solid fa-pen-ruler text-white text-xl"></i>
+                </div>
+                <div class="hidden md:block absolute top-8 left-[calc(50%+32px)] w-[calc(100%-64px)] h-0.5 bg-gray-200"></div>
+                <span class="inline-block text-xs font-bold text-mint bg-mint-soft px-3 py-1 rounded-full mb-2">Étape 3</span>
+                <h4 class="font-display font-bold text-royal text-sm">Création</h4>
+                <p class="text-gray-400 text-xs mt-1 leading-relaxed">Design des premières maquettes</p>
+            </div>
+
+            <div class="relative text-center">
+                <div class="w-16 h-16 bg-mint rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                    <i class="fa-solid fa-rotate text-white text-xl"></i>
+                </div>
+                <div class="hidden md:block absolute top-8 left-[calc(50%+32px)] w-[calc(100%-64px)] h-0.5 bg-gray-200"></div>
+                <span class="inline-block text-xs font-bold text-mint bg-mint-soft px-3 py-1 rounded-full mb-2">Étape 4</span>
+                <h4 class="font-display font-bold text-royal text-sm">Révisions</h4>
+                <p class="text-gray-400 text-xs mt-1 leading-relaxed">Ajustements selon vos retours</p>
+            </div>
+
+            <div class="relative text-center">
+                <div class="w-16 h-16 bg-orange rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                    <i class="fa-solid fa-box-open text-white text-xl"></i>
+                </div>
+                <span class="inline-block text-xs font-bold text-orange bg-orange/10 px-3 py-1 rounded-full mb-2">Étape 5</span>
+                <h4 class="font-display font-bold text-royal text-sm">Livraison</h4>
+                <p class="text-gray-400 text-xs mt-1 leading-relaxed">Fichiers finaux dans tous les formats</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="py-16 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-6">
+        <div class="text-center mb-10 reveal">
+            <span class="inline-block text-mint font-semibold text-sm uppercase tracking-widest mb-3">Besoin d'aide ?</span>
+            <h2 class="font-display text-3xl font-black text-royal mb-4">Vous n'avez pas trouvé votre réponse ?</h2>
+            <p class="text-gray-500 max-w-lg mx-auto">Contactez-nous directement, notre équipe répond dans les 24h ouvrées.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-5 reveal">
+
+            <a href="mailto:kingtechdesign28@gmail.com" class="card-lift bg-white rounded-2xl border border-gray-100 shadow-sm p-6 text-center hover:border-royal transition-all">
+                <div class="w-14 h-14 bg-mint-soft rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <i class="fa-solid fa-envelope text-mint text-2xl"></i>
+                </div>
+                <h3 class="font-display font-bold text-royal mb-1">Email</h3>
+                <p class="text-gray-400 text-xs mb-3">Réponse sous 24h</p>
+                <span class="text-sm text-royalLight font-medium break-all">kingtechdesign28@gmail.com</span>
+            </a>
+
+            <a href="https://wa.me/237698964290" target="_blank" class="card-lift bg-white rounded-2xl border border-gray-100 shadow-sm p-6 text-center hover:border-[#25D366] transition-all">
+                <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4" style="background:rgba(37,211,102,0.1)">
+                    <i class="fa-brands fa-whatsapp text-2xl" style="color:#25D366"></i>
+                </div>
+                <h3 class="font-display font-bold text-royal mb-1">WhatsApp</h3>
+                <p class="text-gray-400 text-xs mb-3">Réponse rapide</p>
+                <span class="text-sm font-medium" style="color:#25D366">+237 698 96 42 90</span>
+            </a>
+
+            <a href="contact.html" class="card-lift bg-white rounded-2xl border border-gray-100 shadow-sm p-6 text-center hover:border-orange transition-all">
+                <div class="w-14 h-14 bg-orange/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <i class="fa-solid fa-paper-plane text-orange text-2xl"></i>
+                </div>
+                <h3 class="font-display font-bold text-royal mb-1">Formulaire</h3>
+                <p class="text-gray-400 text-xs mb-3">Message détaillé</p>
+                <span class="text-sm text-orange font-medium">Envoyer un message</span>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-royal text-white">
+    <div class="max-w-7xl mx-auto px-6 py-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+            <div>
+                <img src="Images/logo-kingtech-design.png" alt="KingTech Design" class="h-10 w-auto mb-5 brightness-0 invert"
+                     onerror="this.outerHTML='<span class=\'font-display font-bold text-white text-xl\'>KingTech<span class=\'text-orange\'>Design</span></span>'">
+                <p class="text-blue-200 text-sm leading-relaxed mb-6">Votre partenaire créatif pour une communication visuelle percutante.</p>
+                <div class="flex gap-3">
+                    <a href="#" class="w-9 h-9 bg-white/10 hover:bg-orange rounded-lg flex items-center justify-center transition-colors"><i class="fa-brands fa-facebook-f text-sm"></i></a>
+                    <a href="#" class="w-9 h-9 bg-white/10 hover:bg-orange rounded-lg flex items-center justify-center transition-colors"><i class="fa-brands fa-instagram text-sm"></i></a>
+                    <a href="#" class="w-9 h-9 bg-white/10 hover:bg-orange rounded-lg flex items-center justify-center transition-colors"><i class="fa-brands fa-linkedin-in text-sm"></i></a>
+                    <a href="#" class="w-9 h-9 bg-white/10 hover:bg-orange rounded-lg flex items-center justify-center transition-colors"><i class="fa-brands fa-whatsapp text-sm"></i></a>
+                </div>
+            </div>
+            <div>
+                <h5 class="font-bold text-white text-sm uppercase tracking-widest mb-5 pb-3 border-b border-white/20">Navigation</h5>
+                <ul class="space-y-3">
+                    <li><a href="home.html"     class="text-blue-200 text-sm hover:text-white flex items-center gap-2 hover:pl-1 transition-all"><i class="fa-solid fa-chevron-right text-xs text-mint"></i> Home</a></li>
+                    <li><a href="services.html" class="text-blue-200 text-sm hover:text-white flex items-center gap-2 hover:pl-1 transition-all"><i class="fa-solid fa-chevron-right text-xs text-mint"></i> Services</a></li>
+                    <li><a href="porfolio.html" class="text-blue-200 text-sm hover:text-white flex items-center gap-2 hover:pl-1 transition-all"><i class="fa-solid fa-chevron-right text-xs text-mint"></i> Portfolio</a></li>
+                    <li><a href="basket.html"   class="text-blue-200 text-sm hover:text-white flex items-center gap-2 hover:pl-1 transition-all"><i class="fa-solid fa-chevron-right text-xs text-mint"></i> Basket</a></li>
+                    <li><a href="contact.html"  class="text-blue-200 text-sm hover:text-white flex items-center gap-2 hover:pl-1 transition-all"><i class="fa-solid fa-chevron-right text-xs text-mint"></i> Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-white text-sm uppercase tracking-widest mb-5 pb-3 border-b border-white/20">Groupe KingTech</h5>
+                <ul class="space-y-3">
+                    <li><a href="../Home.html"   class="text-blue-200 text-sm hover:text-white flex items-center gap-2 hover:pl-1 transition-all"><i class="fa-solid fa-chevron-right text-xs text-mint"></i> Portail KingTech</a></li>
+                    <li><a href="home.html"      class="text-blue-200 text-sm hover:text-white flex items-center gap-2 hover:pl-1 transition-all"><i class="fa-solid fa-chevron-right text-xs text-mint"></i> KingTech Design</a></li>
+                    <li><a href="../travel.html" class="text-blue-200 text-sm hover:text-white flex items-center gap-2 hover:pl-1 transition-all"><i class="fa-solid fa-chevron-right text-xs text-mint"></i> KingTech Travel</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-white text-sm uppercase tracking-widest mb-5 pb-3 border-b border-white/20">Contact</h5>
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3">
+                        <div class="w-8 h-8 bg-mint/20 rounded-lg flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-envelope text-mint text-xs"></i></div>
+                        <a href="mailto:kingtechdesign28@gmail.com" class="text-blue-200 text-sm hover:text-white break-all">kingtechdesign28@gmail.com</a>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <div class="w-8 h-8 bg-mint/20 rounded-lg flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-phone text-mint text-xs"></i></div>
+                        <a href="tel:+237698964290" class="text-blue-200 text-sm hover:text-white">+237 698 96 42 90</a>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <div class="w-8 h-8 bg-mint/20 rounded-lg flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-map-marker-alt text-mint text-xs"></i></div>
+                        <span class="text-blue-200 text-sm">Yaoundé, Cameroun</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row items-center justify-between gap-3">
+            <p class="text-blue-300 text-xs">&copy; 2026 KingTech Design — Filiale du groupe KingTech. Tous droits réservés.</p>
+            <div class="flex items-center gap-4">
+                <a href="#" class="text-blue-300 hover:text-white text-xs transition-colors">Politique de confidentialité</a>
+                <span class="text-white/20">|</span>
+                <a href="#" class="text-blue-300 hover:text-white text-xs transition-colors">Mentions légales</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('open');
+        const icon = menuBtn.querySelector('i');
+        icon.classList.toggle('fa-bars');
+        icon.classList.toggle('fa-times');
+    });
+
+    // Scroll reveal
+    const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    // Header shadow
+    window.addEventListener('scroll', () => {
+        document.querySelector('header').classList.toggle('shadow-lg', window.scrollY > 10);
+    });
+
+    // ── FAQ Accordion ──
+    function toggleFaq(btn) {
+        const answer = btn.nextElementSibling;
+        const isOpen = answer.classList.contains('open');
+
+        // Close all
+        document.querySelectorAll('.faq-answer.open').forEach(a => a.classList.remove('open'));
+        document.querySelectorAll('.faq-btn.active').forEach(b => b.classList.remove('active'));
+
+        // Open clicked if was closed
+        if (!isOpen) {
+            answer.classList.add('open');
+            btn.classList.add('active');
+        }
+    }
+
+    // ── Search ──
+    function searchFaq() {
+        const query = document.getElementById('search-input').value.trim().toLowerCase();
+        const countEl = document.getElementById('search-results-count');
+
+        if (!query) {
+            document.querySelectorAll('.faq-item').forEach(item => item.style.display = 'block');
+            countEl.classList.add('hidden');
+            return;
+        }
+
+        let count = 0;
+        document.querySelectorAll('.faq-item').forEach(item => {
+            const btn = item.querySelector('.faq-btn');
+            const answer = item.querySelector('.faq-answer');
+            const text = (btn.dataset.question + ' ' + answer.textContent).toLowerCase();
+            if (text.includes(query)) {
+                item.style.display = 'block';
+                count++;
+                // Auto-open matching items
+                answer.classList.add('open');
+                btn.classList.add('active');
+            } else {
+                item.style.display = 'none';
+            }
+        });
+
+        countEl.textContent = count + ' résultat(s) pour "' + document.getElementById('search-input').value + '"';
+        countEl.classList.remove('hidden');
+    }
+
+    // Search on Enter key
+    document.getElementById('search-input').addEventListener('keydown', e => {
+        if (e.key === 'Enter') searchFaq();
+    });
+
+    // Reset search on empty input
+    document.getElementById('search-input').addEventListener('input', e => {
+        if (!e.target.value) {
+            document.querySelectorAll('.faq-item').forEach(item => item.style.display = 'block');
+            document.getElementById('search-results-count').classList.add('hidden');
+            document.querySelectorAll('.faq-answer.open').forEach(a => a.classList.remove('open'));
+            document.querySelectorAll('.faq-btn.active').forEach(b => b.classList.remove('active'));
+        }
+    });
+</script>
+</body>
+</html>

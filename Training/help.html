@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Aide & FAQ — KingTech Formation</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { scroll-behavior: smooth; }
+
+        /* Nav underline */
+        .nav-link { position: relative; padding-bottom: 3px; transition: color .2s; }
+        .nav-link::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: #1d4ed8; transition: width .3s; }
+        .nav-link:hover::after { width: 100%; }
+        .nav-active { color: #1d4ed8; font-weight: 700; }
+
+        /* Card hover */
+        .card-hover { transition: transform .25s ease, box-shadow .25s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 16px 32px rgba(0,0,0,0.10); }
+
+        /* Mobile menu */
+        #mobile-menu { display: none; }
+        #mobile-menu.open { display: block; }
+
+        /* Reveal */
+        .reveal { opacity: 0; transform: translateY(30px); transition: opacity .6s ease, transform .6s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* FAQ accordion */
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height .4s ease; }
+        .faq-answer.open { max-height: 600px; }
+        .faq-icon { transition: transform .3s ease; }
+        .faq-btn.active .faq-icon { transform: rotate(45deg); }
+        .faq-btn.active { color: #1d4ed8; }
+
+        /* Search */
+        #search-bar:focus { outline: none; border-color: #1d4ed8; box-shadow: 0 0 0 3px rgba(29,78,216,0.15); }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #1d4ed8; border-radius: 3px; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+<!-- ── HEADER ── -->
+<header class="bg-white shadow sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto flex items-center justify-between p-4 gap-6">
+
+        <div class="flex items-center gap-4">
+            <a href="../Home.html" class="text-blue-600 font-semibold flex items-center gap-2 hover:text-blue-800 transition group text-sm">
+                <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform"></i> Portail
+            </a>
+            <a href="home.html">
+                <img src="Images/logo-kingtech-formation.png" class="h-12" alt="KingTech Formation"
+                     onerror="this.outerHTML='<span class=\'font-bold text-blue-700 text-lg\'>KingTech<span class=\'text-orange-500\'>Formation</span></span>'">
+            </a>
+        </div>
+
+        <ul class="hidden md:flex items-center gap-6 font-semibold text-gray-700 text-sm">
+            <li><a href="home.html"         class="nav-link hover:text-blue-600 transition">Home</a></li>
+            <li><a href="catalog.html"      class="nav-link hover:text-blue-600 transition">Catalog</a></li>
+            <li><a href="events.html"       class="nav-link hover:text-blue-600 transition">Events</a></li>
+            <li><a href="testimonials.html" class="nav-link hover:text-blue-600 transition">Testimonials</a></li>
+            <li><a href="about_us.html"     class="nav-link hover:text-blue-600 transition">About Us</a></li>
+            <li><a href="contact_us.html"   class="nav-link hover:text-blue-600 transition">Contact</a></li>
+            <li><a href="basket.html"       class="nav-link hover:text-blue-600 transition">Basket</a></li>
+            <li><a href="help.html"         class="nav-link nav-active">Help</a></li>
+        </ul>
+
+        <button id="menu-btn" class="md:hidden text-blue-600 text-2xl focus:outline-none">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="md:hidden bg-white border-t border-gray-100 px-6 pb-4">
+        <nav class="flex flex-col gap-3 pt-3">
+            <a href="home.html"         class="text-gray-700 text-sm py-1.5 border-b border-gray-100">Home</a>
+            <a href="catalog.html"      class="text-gray-700 text-sm py-1.5 border-b border-gray-100">Catalog</a>
+            <a href="events.html"       class="text-gray-700 text-sm py-1.5 border-b border-gray-100">Events</a>
+            <a href="testimonials.html" class="text-gray-700 text-sm py-1.5 border-b border-gray-100">Testimonials</a>
+            <a href="about_us.html"     class="text-gray-700 text-sm py-1.5 border-b border-gray-100">About Us</a>
+            <a href="contact_us.html"   class="text-gray-700 text-sm py-1.5 border-b border-gray-100">Contact</a>
+            <a href="basket.html"       class="text-gray-700 text-sm py-1.5 border-b border-gray-100">Basket</a>
+            <a href="help.html"         class="text-blue-700 font-bold text-sm py-1.5">Help</a>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="bg-blue-700 py-14 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-5 pointer-events-none">
+        <div class="absolute top-6 right-16 w-56 h-56 bg-white rounded-full"></div>
+        <div class="absolute bottom-0 left-8 w-36 h-36 bg-orange-500 rounded-full"></div>
+        <div class="absolute top-1/2 left-1/3 w-20 h-20 bg-emerald-400 rounded-full"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="flex items-center gap-2 text-blue-200 text-sm mb-4">
+            <a href="home.html" class="hover:text-white transition">Accueil</a>
+            <i class="fa-solid fa-chevron-right text-xs"></i>
+            <span class="text-white font-semibold">Centre d'aide</span>
+        </div>
+        <h1 class="text-4xl md:text-5xl font-bold text-white mb-3">
+            Centre d'<span class="text-orange-400">Aide</span>
+        </h1>
+        <p class="text-blue-100 text-lg max-w-xl mb-8">
+            Retrouvez toutes les réponses à vos questions sur nos formations, inscriptions, tarifs et processus pédagogique.
+        </p>
+        <!-- Barre de recherche -->
+        <div class="max-w-xl relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+            <input type="text" id="search-bar" placeholder="Rechercher une question (ex : inscription, tarif, certificat...)" autocomplete="off"
+                   class="w-full pl-11 pr-32 py-4 rounded-xl bg-white text-gray-800 text-sm placeholder-gray-400 shadow-lg border border-transparent transition-all">
+            <button onclick="searchFaq()" class="absolute right-3 top-1/2 -translate-y-1/2 bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold px-4 py-2 rounded-lg transition">
+                Rechercher
+            </button>
+        </div>
+        <div id="search-count" class="text-blue-200 text-sm mt-3 hidden"></div>
+    </div>
+</section>
+
+<section class="bg-white py-8 border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <a href="#faq-formations" class="flex flex-col items-center gap-3 p-5 bg-gray-50 hover:bg-blue-700 hover:text-white rounded-xl transition-all group text-center card-hover">
+                <div class="w-12 h-12 rounded-xl bg-blue-50 group-hover:bg-white/20 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-graduation-cap text-xl text-blue-700 group-hover:text-white"></i>
+                </div>
+                <span class="font-semibold text-sm text-gray-700 group-hover:text-white">Formations</span>
+            </a>
+            <a href="#faq-inscription" class="flex flex-col items-center gap-3 p-5 bg-gray-50 hover:bg-blue-700 hover:text-white rounded-xl transition-all group text-center card-hover">
+                <div class="w-12 h-12 rounded-xl bg-orange-50 group-hover:bg-white/20 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-file-pen text-xl text-orange-500 group-hover:text-white"></i>
+                </div>
+                <span class="font-semibold text-sm text-gray-700 group-hover:text-white">Inscription</span>
+            </a>
+            <a href="#faq-tarifs" class="flex flex-col items-center gap-3 p-5 bg-gray-50 hover:bg-blue-700 hover:text-white rounded-xl transition-all group text-center card-hover">
+                <div class="w-12 h-12 rounded-xl bg-emerald-50 group-hover:bg-white/20 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-wallet text-xl text-emerald-500 group-hover:text-white"></i>
+                </div>
+                <span class="font-semibold text-sm text-gray-700 group-hover:text-white">Tarifs</span>
+            </a>
+            <a href="#faq-certificats" class="flex flex-col items-center gap-3 p-5 bg-gray-50 hover:bg-blue-700 hover:text-white rounded-xl transition-all group text-center card-hover">
+                <div class="w-12 h-12 rounded-xl bg-teal-50 group-hover:bg-white/20 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-award text-xl text-teal-500 group-hover:text-white"></i>
+                </div>
+                <span class="font-semibold text-sm text-gray-700 group-hover:text-white">Certificats</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section class="py-16 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-6" id="faq-all">
+
+        <!-- FORMATIONS -->
+        <div class="mb-14 reveal" id="faq-formations">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center">
+                    <i class="fa-solid fa-graduation-cap text-blue-700 text-lg"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-blue-900">Nos formations</h2>
+            </div>
+            <div class="space-y-3">
+
+                <div class="faq-item bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+                    <button class="faq-btn w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition"
+                            onclick="toggleFaq(this)" data-q="Quelles formations proposez-vous ?">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Quelles formations proposez-vous ?</span>
+                        <i class="fa-solid fa-plus faq-icon text-emerald-400 flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-5">
+                        <div class="pb-5 pt-1 border-t border-gray-100 text-gray-500 text-sm leading-relaxed">
+                            KingTech Formation propose plus de <strong class="text-blue-700">15 formations certifiantes</strong> dans des domaines clés :
+                            <ul class="mt-3 space-y-2">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400 text-xs"></i> <strong>Informatique</strong> : Développement Web Full-Stack, Infographie & PAO, Bureautique</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400 text-xs"></i> <strong>Marketing</strong> : Marketing Digital, Community Management</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400 text-xs"></i> <strong>Management</strong> : Gestion de Projets (PMP), Leadership</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400 text-xs"></i> <strong>Finance</strong> : Comptabilité & Gestion, Fiscalité</li>
+                            </ul>
+                            <p class="mt-3">Consultez notre <a href="catalog.html" class="text-blue-600 hover:underline font-semibold">catalogue complet</a> pour voir toutes les formations disponibles.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+                    <button class="faq-btn w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition"
+                            onclick="toggleFaq(this)" data-q="Quelle est la durée des formations ?">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Quelle est la durée des formations ?</span>
+                        <i class="fa-solid fa-plus faq-icon text-emerald-400 flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-5">
+                        <div class="pb-5 pt-1 border-t border-gray-100 text-gray-500 text-sm leading-relaxed">
+                            La durée varie selon la formation :
+                            <ul class="mt-3 space-y-2">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-clock text-emerald-400 text-xs"></i> Formations courtes : <strong class="text-blue-700">4 à 6 semaines</strong> (ex : Bureautique, Marketing Digital)</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-clock text-emerald-400 text-xs"></i> Formations intermédiaires : <strong class="text-blue-700">1 à 2 mois</strong> (ex : Comptabilité, Gestion de Projets)</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-clock text-emerald-400 text-xs"></i> Formations longues : <strong class="text-blue-700">3 mois</strong> (ex : Développement Web Full-Stack)</li>
+                            </ul>
+                            <p class="mt-3">Toutes nos formations intègrent des sessions pratiques : <strong>80% pratique, 20% théorie</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+                    <button class="faq-btn w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition"
+                            onclick="toggleFaq(this)" data-q="Les cours se déroulent-ils en présentiel ou en ligne ?">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Les cours se déroulent-ils en présentiel ou en ligne ?</span>
+                        <i class="fa-solid fa-plus faq-icon text-emerald-400 flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-5">
+                        <div class="pb-5 pt-1 border-t border-gray-100 text-gray-500 text-sm leading-relaxed">
+                            Nous proposons les deux modes d'apprentissage :
+                            <ul class="mt-3 space-y-2">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-building text-blue-700 text-xs"></i> <strong>Présentiel</strong> dans nos locaux à Yaoundé — idéal pour la pratique en salle informatique</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-laptop text-orange-500 text-xs"></i> <strong>En ligne</strong> via notre plateforme e-learning pour les apprenants à distance</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-arrows-left-right text-emerald-400 text-xs"></i> <strong>Hybride</strong> : combinaison des deux selon vos disponibilités</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+                    <button class="faq-btn w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition"
+                            onclick="toggleFaq(this)" data-q="Faut-il avoir des prérequis pour s'inscrire ?">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Faut-il des prérequis pour s'inscrire à une formation ?</span>
+                        <i class="fa-solid fa-plus faq-icon text-emerald-400 flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-5">
+                        <div class="pb-5 pt-1 border-t border-gray-100 text-gray-500 text-sm leading-relaxed">
+                            Les prérequis varient selon la formation. La plupart de nos formations sont accessibles à partir du <strong class="text-blue-700">niveau Baccalauréat</strong>, parfois BEPC pour les formations bureautiques. Certaines formations avancées (ex : Développement Web Full-Stack, PMP) nécessitent des bases préalables. Le niveau requis est précisé dans la fiche de chaque formation dans notre <a href="catalog.html" class="text-blue-600 hover:underline font-semibold">catalogue</a>.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- INSCRIPTION -->
+        <div class="mb-14 reveal" id="faq-inscription">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-orange-100 flex items-center justify-center">
+                    <i class="fa-solid fa-file-pen text-orange-500 text-lg"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-blue-900">Inscription</h2>
+            </div>
+            <div class="space-y-3">
+
+                <div class="faq-item bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+                    <button class="faq-btn w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition"
+                            onclick="toggleFaq(this)" data-q="Comment s'inscrire à une formation ?">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Comment s'inscrire à une formation ?</span>
+                        <i class="fa-solid fa-plus faq-icon text-emerald-400 flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-5">
+                        <div class="pb-5 pt-1 border-t border-gray-100 text-gray-500 text-sm leading-relaxed">
+                            L'inscription se fait en 3 étapes simples :
+                            <ol class="mt-3 space-y-2">
+                                <li class="flex items-start gap-2"><span class="w-6 h-6 bg-blue-700 text-white rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">1</span><span>Rendez-vous sur notre page <a href="basket.html" class="text-blue-600 hover:underline font-semibold">Panier</a> et sélectionnez votre formation.</span></li>
+                                <li class="flex items-start gap-2"><span class="w-6 h-6 bg-blue-700 text-white rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">2</span><span>Remplissez le formulaire d'inscription avec vos informations et votre disponibilité.</span></li>
+                                <li class="flex items-start gap-2"><span class="w-6 h-6 bg-emerald-400 text-white rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">3</span><span>Notre équipe vous recontacte dans les <strong>24h ouvrées</strong> pour confirmer et vous communiquer les modalités de paiement.</span></li>
+                            </ol>
+                            <p class="mt-3">Vous pouvez aussi nous appeler directement au <strong class="text-blue-700">+237 690 67 09 30</strong> ou écrire à <strong>kingtechformation@gmail.com</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+                    <button class="faq-btn w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition"
+                            onclick="toggleFaq(this)" data-q="Puis-je m'inscrire à plusieurs formations en même temps ?">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Puis-je m'inscrire à plusieurs formations en même temps ?</span>
+                        <i class="fa-solid fa-plus faq-icon text-emerald-400 flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-5">
+                        <div class="pb-5 pt-1 border-t border-gray-100 text-gray-500 text-sm leading-relaxed">
+                            Oui, c'est possible via notre <a href="basket.html" class="text-blue-600 hover:underline font-semibold">panier</a> qui vous permet de sélectionner plusieurs formations. Cependant, nous vous conseillons de <strong class="text-blue-700">ne pas dépasser 2 formations simultanées</strong> pour garantir votre assimilation et votre réussite. Nos conseillers peuvent vous aider à planifier votre parcours de formation.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+                    <button class="faq-btn w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition"
+                            onclick="toggleFaq(this)" data-q="Quand débutent les prochaines sessions ?">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Quand débutent les prochaines sessions de formation ?</span>
+                        <i class="fa-solid fa-plus faq-icon text-emerald-400 flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-5">
+                        <div class="pb-5 pt-1 border-t border-gray-100 text-gray-500 text-sm leading-relaxed">
+                            De nouvelles sessions démarrent <strong class="text-blue-700">chaque mois</strong>. Les dates exactes sont communiquées lors de la confirmation d'inscription. Nous organisons des sessions <strong>le matin, l'après-midi, le soir et le week-end</strong> pour s'adapter à tous les emplois du temps. Consultez notre page <a href="events.html" class="text-blue-600 hover:underline font-semibold">Événements</a> pour les dates à venir.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+                    <button class="faq-btn w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition"
+                            onclick="toggleFaq(this)" data-q="Puis-je annuler ou reporter mon inscription ?">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Puis-je annuler ou reporter mon inscription ?</span>
+                        <i class="fa-solid fa-plus faq-icon text-emerald-400 flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-5">
+                        <div class="pb-5 pt-1 border-t border-gray-100 text-gray-500 text-sm leading-relaxed">
+                            Oui. En cas d'empêchement, vous pouvez <strong class="text-blue-700">reporter votre inscription à la session suivante</strong> sans frais supplémentaires si vous nous prévenez au moins <strong>72h avant le début de la formation</strong>. Pour une annulation, les conditions de remboursement sont précisées dans votre contrat d'inscription. Contactez-nous dès que possible au <strong>+237 690 67 09 30</strong>.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- TARIFS -->
+        <div class="mb-14 reveal" id="faq-tarifs">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center">
+                    <i class="fa-solid fa-wallet text-emerald-500 text-lg"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-blue-900">Tarifs &amp; Paiement</h2>
+            </div>
+            <div class="space-y-3">
+
+                <div class="faq-item bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+                    <button class="faq-btn w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition"
+                            onclick="toggleFaq(this)" data-q="Quels sont les tarifs des formations ?">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Quels sont les tarifs des formations ?</span>
+                        <i class="fa-solid fa-plus faq-icon text-emerald-400 flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-5">
+                        <div class="pb-5 pt-1 border-t border-gray-100 text-gray-500 text-sm leading-relaxed">
+                            Nos tarifs sont les suivants :
+                            <ul class="mt-3 space-y-2">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400 text-xs"></i> <strong>Bureautique & Outils Microsoft</strong> : 50 000 FCFA</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400 text-xs"></i> <strong>Infographie & PAO</strong> : 80 000 FCFA</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400 text-xs"></i> <strong>Marketing Digital</strong> : 100 000 FCFA</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400 text-xs"></i> <strong>Comptabilité & Gestion</strong> : 90 000 FCFA</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400 text-xs"></i> <strong>Gestion de Projets (PMP)</strong> : 120 000 FCFA</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400 text-xs"></i> <strong>Développement Web Full-Stack</strong> : 150 000 FCFA</li>
+                            </ul>
+                            <p class="mt-3">Ces tarifs incluent les cours, les supports pédagogiques et le certificat de fin de formation.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+                    <button class="faq-btn w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition"
+                            onclick="toggleFaq(this)" data-q="Quels modes de paiement acceptez-vous ?">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Quels modes de paiement acceptez-vous ?</span>
+                        <i class="fa-solid fa-plus faq-icon text-emerald-400 flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-5">
+                        <div class="pb-5 pt-1 border-t border-gray-100 text-gray-500 text-sm leading-relaxed">
+                            Nous acceptons plusieurs modes de paiement :
+                            <ul class="mt-3 space-y-2">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-mobile-screen text-emerald-400 text-xs"></i> <strong>MTN Mobile Money</strong></li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-mobile-screen text-orange-500 text-xs"></i> <strong>Orange Money</strong></li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-building-columns text-blue-700 text-xs"></i> <strong>Virement bancaire</strong></li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-money-bills text-emerald-400 text-xs"></i> <strong>Espèces</strong> dans nos locaux</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-briefcase text-blue-700 text-xs"></i> <strong>Prise en charge entreprise</strong> (convention de formation)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+                    <button class="faq-btn w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition"
+                            onclick="toggleFaq(this)" data-q="Proposez-vous des facilités de paiement ?">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Proposez-vous des facilités de paiement ?</span>
+                        <i class="fa-solid fa-plus faq-icon text-emerald-400 flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-5">
+                        <div class="pb-5 pt-1 border-t border-gray-100 text-gray-500 text-sm leading-relaxed">
+                            Oui ! Nous proposons un <strong class="text-blue-700">paiement en 2 tranches</strong> : 50% à l'inscription et 50% à mi-parcours. Ce dispositif s'applique à toutes nos formations. Pour les formations en entreprise, nous établissons des conventions de formation avec paiement différé. Contactez-nous pour en discuter.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+                    <button class="faq-btn w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition"
+                            onclick="toggleFaq(this)" data-q="Existe-t-il des réductions ou bourses ?">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Existe-t-il des réductions ou des bourses de formation ?</span>
+                        <i class="fa-solid fa-plus faq-icon text-emerald-400 flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-5">
+                        <div class="pb-5 pt-1 border-t border-gray-100 text-gray-500 text-sm leading-relaxed">
+                            Nous proposons des <strong class="text-blue-700">réductions de groupe</strong> (10% à partir de 3 inscrits d'une même entreprise) et des tarifs préférentiels pour les <strong>demandeurs d'emploi</strong> sur présentation de justificatif. Certaines formations peuvent être financées par des organismes partenaires. Renseignez-vous auprès de notre équipe au <strong>+237 690 67 09 30</strong>.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- CERTIFICATS -->
+        <div class="mb-6 reveal" id="faq-certificats">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-teal-100 flex items-center justify-center">
+                    <i class="fa-solid fa-award text-teal-500 text-lg"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-blue-900">Certificats &amp; Insertion</h2>
+            </div>
+            <div class="space-y-3">
+
+                <div class="faq-item bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+                    <button class="faq-btn w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition"
+                            onclick="toggleFaq(this)" data-q="Quel certificat obtient-on à la fin de la formation ?">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Quel certificat obtient-on à la fin de la formation ?</span>
+                        <i class="fa-solid fa-plus faq-icon text-emerald-400 flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-5">
+                        <div class="pb-5 pt-1 border-t border-gray-100 text-gray-500 text-sm leading-relaxed">
+                            À l'issue de chaque formation, vous obtenez un <strong class="text-blue-700">certificat de fin de formation agréé MINEFOP</strong> (Ministère de l'Emploi et de la Formation Professionnelle du Cameroun). Pour la formation Gestion de Projets, vous serez préparé à la <strong>certification PMP internationale</strong>. Ces certificats sont reconnus par les entreprises partenaires de KingTech Formation.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+                    <button class="faq-btn w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition"
+                            onclick="toggleFaq(this)" data-q="Proposez-vous un accompagnement après la formation ?">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Proposez-vous un accompagnement après la formation ?</span>
+                        <i class="fa-solid fa-plus faq-icon text-emerald-400 flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-5">
+                        <div class="pb-5 pt-1 border-t border-gray-100 text-gray-500 text-sm leading-relaxed">
+                            Oui, c'est l'un de nos points forts. Grâce à notre réseau de <strong class="text-blue-700">plus de 30 entreprises partenaires</strong>, nous facilitons l'insertion professionnelle de nos diplômés. <strong>85% de nos diplômés</strong> trouvent un emploi ou lancent leur activité dans les 6 mois suivant la formation. Nous organisons aussi des sessions de networking et de mentorat régulières.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+                    <button class="faq-btn w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition"
+                            onclick="toggleFaq(this)" data-q="Que signifie agréé MINEFOP ?">
+                        <span class="font-semibold text-gray-800 text-sm pr-4">Que signifie « agréé MINEFOP » ?</span>
+                        <i class="fa-solid fa-plus faq-icon text-emerald-400 flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-5">
+                        <div class="pb-5 pt-1 border-t border-gray-100 text-gray-500 text-sm leading-relaxed">
+                            Le <strong class="text-blue-700">MINEFOP</strong> est le Ministère de l'Emploi et de la Formation Professionnelle du Cameroun. Être agréé MINEFOP signifie que KingTech Formation est officiellement reconnu et autorisé par l'État camerounais à dispenser des formations professionnelles. Cela garantit la <strong>qualité des programmes</strong>, la <strong>qualification des formateurs</strong> et la <strong>valeur légale des certificats</strong> délivrés.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ── PROCESSUS EN ÉTAPES ── -->
+<section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-12 reveal">
+            <p class="text-blue-600 font-semibold text-sm mb-2">Notre méthode</p>
+            <h2 class="text-3xl font-bold text-blue-900 mb-3">Comment ça marche ?</h2>
+            <p class="text-gray-500 max-w-xl mx-auto text-sm">Du premier contact à l'obtention de votre certificat, un parcours simple et accompagné.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-4 reveal">
+
+            <div class="relative text-center">
+                <div class="w-16 h-16 bg-blue-700 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                    <i class="fa-solid fa-phone text-white text-xl"></i>
+                </div>
+                <div class="hidden md:block absolute top-8 left-[calc(50%+32px)] w-[calc(100%-64px)] h-0.5 bg-gray-200"></div>
+                <span class="inline-block text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full mb-2">Étape 1</span>
+                <h4 class="font-bold text-blue-900 text-sm">Contact</h4>
+                <p class="text-gray-400 text-xs mt-1 leading-relaxed">Vous nous contactez ou remplissez le formulaire</p>
+            </div>
+
+            <div class="relative text-center">
+                <div class="w-16 h-16 bg-blue-700 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                    <i class="fa-solid fa-file-pen text-white text-xl"></i>
+                </div>
+                <div class="hidden md:block absolute top-8 left-[calc(50%+32px)] w-[calc(100%-64px)] h-0.5 bg-gray-200"></div>
+                <span class="inline-block text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full mb-2">Étape 2</span>
+                <h4 class="font-bold text-blue-900 text-sm">Inscription</h4>
+                <p class="text-gray-400 text-xs mt-1 leading-relaxed">Signature du contrat et confirmation de la session</p>
+            </div>
+
+            <div class="relative text-center">
+                <div class="w-16 h-16 bg-emerald-400 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                    <i class="fa-solid fa-wallet text-white text-xl"></i>
+                </div>
+                <div class="hidden md:block absolute top-8 left-[calc(50%+32px)] w-[calc(100%-64px)] h-0.5 bg-gray-200"></div>
+                <span class="inline-block text-xs font-bold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full mb-2">Étape 3</span>
+                <h4 class="font-bold text-blue-900 text-sm">Paiement</h4>
+                <p class="text-gray-400 text-xs mt-1 leading-relaxed">MoMo, Orange Money, virement ou en 2 tranches</p>
+            </div>
+
+            <div class="relative text-center">
+                <div class="w-16 h-16 bg-emerald-400 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                    <i class="fa-solid fa-book-open-reader text-white text-xl"></i>
+                </div>
+                <div class="hidden md:block absolute top-8 left-[calc(50%+32px)] w-[calc(100%-64px)] h-0.5 bg-gray-200"></div>
+                <span class="inline-block text-xs font-bold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full mb-2">Étape 4</span>
+                <h4 class="font-bold text-blue-900 text-sm">Formation</h4>
+                <p class="text-gray-400 text-xs mt-1 leading-relaxed">80% pratique avec des formateurs experts</p>
+            </div>
+
+            <div class="text-center">
+                <div class="w-16 h-16 bg-orange-500 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                    <i class="fa-solid fa-award text-white text-xl"></i>
+                </div>
+                <span class="inline-block text-xs font-bold text-orange-500 bg-orange-50 px-3 py-1 rounded-full mb-2">Étape 5</span>
+                <h4 class="font-bold text-blue-900 text-sm">Certification</h4>
+                <p class="text-gray-400 text-xs mt-1 leading-relaxed">Certificat agréé MINEFOP + accompagnement emploi</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!--CONTACT-->
+<section class="py-16 bg-gray-100">
+    <div class="max-w-4xl mx-auto px-6">
+        <div class="text-center mb-10 reveal">
+            <p class="text-blue-600 font-semibold text-sm mb-2">Besoin d'aide ?</p>
+            <h2 class="text-3xl font-bold text-blue-900 mb-3">Vous n'avez pas trouvé votre réponse ?</h2>
+            <p class="text-gray-500 max-w-lg mx-auto text-sm">Notre équipe est disponible pour répondre à toutes vos questions.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-5 reveal">
+
+            <a href="mailto:kingtechformation@gmail.com"
+               class="card-hover bg-white rounded-xl border border-gray-100 shadow-sm p-6 text-center hover:border-blue-300 transition-all">
+                <div class="w-14 h-14 rounded-xl bg-blue-50 flex items-center justify-center mx-auto mb-4">
+                    <i class="fa-solid fa-envelope text-blue-700 text-2xl"></i>
+                </div>
+                <h3 class="font-bold text-blue-900 mb-1">Email</h3>
+                <p class="text-gray-400 text-xs mb-3">Réponse sous 24h ouvrées</p>
+                <span class="text-sm text-blue-600 font-medium break-all">kingtechformation@gmail.com</span>
+            </a>
+
+            <a href="https://wa.me/237690670930" target="_blank"
+               class="card-hover bg-white rounded-xl border border-gray-100 shadow-sm p-6 text-center hover:border-green-300 transition-all">
+                <div class="w-14 h-14 rounded-xl flex items-center justify-center mx-auto mb-4" style="background:rgba(37,211,102,0.1)">
+                    <i class="fa-brands fa-whatsapp text-2xl" style="color:#25D366"></i>
+                </div>
+                <h3 class="font-bold text-blue-900 mb-1">WhatsApp</h3>
+                <p class="text-gray-400 text-xs mb-3">Réponse rapide</p>
+                <span class="text-sm font-medium" style="color:#25D366">+237 690 67 09 30</span>
+            </a>
+
+            <a href="contact_us.html"
+               class="card-hover bg-white rounded-xl border border-gray-100 shadow-sm p-6 text-center hover:border-orange-300 transition-all">
+                <div class="w-14 h-14 bg-orange-50 rounded-xl flex items-center justify-center mx-auto mb-4">
+                    <i class="fa-solid fa-paper-plane text-orange-500 text-2xl"></i>
+                </div>
+                <h3 class="font-bold text-blue-900 mb-1">Formulaire</h3>
+                <p class="text-gray-400 text-xs mb-3">Message détaillé</p>
+                <span class="text-sm text-orange-500 font-medium">Nous écrire</span>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="bg-blue-900 text-white mt-8">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-8 p-10">
+
+        <div>
+            <img src="Images/logo-kingtech-formation.png" class="h-14 mb-4" alt="KingTech Formation"
+                 onerror="this.outerHTML='<span class=\'font-bold text-white text-lg\'>KingTech<span class=\'text-orange-400\'>Formation</span></span>'">
+            <p class="text-gray-300 text-sm leading-relaxed mb-5">Centre de formation professionnelle agréé MINEFOP. Votre avenir commence ici.</p>
+            <div class="flex gap-3">
+                <a href="#" class="w-9 h-9 bg-white/10 hover:bg-orange-500 rounded-lg flex items-center justify-center transition"><i class="fa-brands fa-facebook-f text-sm"></i></a>
+                <a href="#" class="w-9 h-9 bg-white/10 hover:bg-orange-500 rounded-lg flex items-center justify-center transition"><i class="fa-brands fa-instagram text-sm"></i></a>
+                <a href="#" class="w-9 h-9 bg-white/10 hover:bg-orange-500 rounded-lg flex items-center justify-center transition"><i class="fa-brands fa-linkedin-in text-sm"></i></a>
+                <a href="#" class="w-9 h-9 bg-white/10 hover:bg-orange-500 rounded-lg flex items-center justify-center transition"><i class="fa-brands fa-whatsapp text-sm"></i></a>
+            </div>
+        </div>
+
+        <div>
+            <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-4 pb-2 border-b border-white/20">Navigation</h4>
+            <ul class="space-y-2">
+                <li><a href="home.html"         class="text-gray-300 text-sm hover:text-white flex items-center gap-2 hover:pl-1 transition-all"><i class="fa-solid fa-chevron-right text-xs text-emerald-400"></i> Accueil</a></li>
+                <li><a href="catalog.html"      class="text-gray-300 text-sm hover:text-white flex items-center gap-2 hover:pl-1 transition-all"><i class="fa-solid fa-chevron-right text-xs text-emerald-400"></i> Catalogue</a></li>
+                <li><a href="events.html"       class="text-gray-300 text-sm hover:text-white flex items-center gap-2 hover:pl-1 transition-all"><i class="fa-solid fa-chevron-right text-xs text-emerald-400"></i> Événements</a></li>
+                <li><a href="basket.html"       class="text-gray-300 text-sm hover:text-white flex items-center gap-2 hover:pl-1 transition-all"><i class="fa-solid fa-chevron-right text-xs text-emerald-400"></i> Panier</a></li>
+                <li><a href="contact_us.html"   class="text-gray-300 text-sm hover:text-white flex items-center gap-2 hover:pl-1 transition-all"><i class="fa-solid fa-chevron-right text-xs text-emerald-400"></i> Contact</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-4 pb-2 border-b border-white/20">Groupe KingTech</h4>
+            <ul class="space-y-2">
+                <li><a href="../Home.html"        class="text-gray-300 text-sm hover:text-white flex items-center gap-2 hover:pl-1 transition-all"><i class="fa-solid fa-chevron-right text-xs text-emerald-400"></i> Portail KingTech</a></li>
+                <li><a href="../design/home.html" class="text-gray-300 text-sm hover:text-white flex items-center gap-2 hover:pl-1 transition-all"><i class="fa-solid fa-chevron-right text-xs text-emerald-400"></i> KingTech Design</a></li>
+                <li><a href="../travel/home.html" class="text-gray-300 text-sm hover:text-white flex items-center gap-2 hover:pl-1 transition-all"><i class="fa-solid fa-chevron-right text-xs text-emerald-400"></i> KingTech Travel</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-4 pb-2 border-b border-white/20">Contact</h4>
+            <ul class="space-y-3">
+                <li class="flex items-start gap-3">
+                    <div class="w-8 h-8 bg-emerald-400/20 rounded-lg flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-envelope text-emerald-400 text-xs"></i></div>
+                    <a href="mailto:kingtechformation@gmail.com" class="text-gray-300 text-sm hover:text-white break-all">kingtechformation@gmail.com</a>
+                </li>
+                <li class="flex items-start gap-3">
+                    <div class="w-8 h-8 bg-emerald-400/20 rounded-lg flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-phone text-emerald-400 text-xs"></i></div>
+                    <a href="tel:+237690670930" class="text-gray-300 text-sm hover:text-white">+237 690 67 09 30</a>
+                </li>
+                <li class="flex items-start gap-3">
+                    <div class="w-8 h-8 bg-emerald-400/20 rounded-lg flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-location-dot text-emerald-400 text-xs"></i></div>
+                    <span class="text-gray-300 text-sm">Yaoundé, Cameroun</span>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+    <div class="border-t border-blue-700 text-center py-4 text-sm text-gray-400">
+        &copy; 2026 KingTech Formation — Centre agréé MINEFOP &middot; Filiale du groupe KingTech. Tous droits réservés.
+    </div>
+</footer>
+
+<script>
+    // Mobile menu
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('open');
+        const icon = menuBtn.querySelector('i');
+        icon.classList.toggle('fa-bars');
+        icon.classList.toggle('fa-times');
+    });
+
+    // Scroll reveal
+    const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    // Header shadow
+    window.addEventListener('scroll', () => {
+        document.querySelector('header').classList.toggle('shadow-lg', window.scrollY > 10);
+    });
+
+    // ── FAQ Accordion ──
+    function toggleFaq(btn) {
+        const answer = btn.nextElementSibling;
+        const isOpen = answer.classList.contains('open');
+        document.querySelectorAll('.faq-answer.open').forEach(a => a.classList.remove('open'));
+        document.querySelectorAll('.faq-btn.active').forEach(b => b.classList.remove('active'));
+        if (!isOpen) { answer.classList.add('open'); btn.classList.add('active'); }
+    }
+
+    // ── Search ──
+    function searchFaq() {
+        const query = document.getElementById('search-bar').value.trim().toLowerCase();
+        const countEl = document.getElementById('search-count');
+        if (!query) {
+            document.querySelectorAll('.faq-item').forEach(i => i.style.display = 'block');
+            countEl.classList.add('hidden');
+            return;
+        }
+        let count = 0;
+        document.querySelectorAll('.faq-item').forEach(item => {
+            const btn = item.querySelector('.faq-btn');
+            const answer = item.querySelector('.faq-answer');
+            const text = (btn.dataset.q + ' ' + answer.textContent).toLowerCase();
+            if (text.includes(query)) {
+                item.style.display = 'block';
+                answer.classList.add('open');
+                btn.classList.add('active');
+                count++;
+            } else {
+                item.style.display = 'none';
+            }
+        });
+        countEl.textContent = count + ' résultat(s) pour "' + document.getElementById('search-bar').value + '"';
+        countEl.classList.remove('hidden');
+    }
+
+    document.getElementById('search-bar').addEventListener('keydown', e => {
+        if (e.key === 'Enter') searchFaq();
+    });
+
+    document.getElementById('search-bar').addEventListener('input', e => {
+        if (!e.target.value) {
+            document.querySelectorAll('.faq-item').forEach(i => i.style.display = 'block');
+            document.getElementById('search-count').classList.add('hidden');
+            document.querySelectorAll('.faq-answer.open').forEach(a => a.classList.remove('open'));
+            document.querySelectorAll('.faq-btn.active').forEach(b => b.classList.remove('active'));
+        }
+    });
+</script>
+</body>
+</html>

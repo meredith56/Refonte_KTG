@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KingTech Design — Agence Créative</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="main.js"></script>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    royal:     '#1a3a8f',
+                    royalDark: '#122970',
+                    royalLight:'#2350c8',
+                    mint:      '#3eb489',
+                    mintLight: '#4fd1a5',
+                    orange:    '#f97316',
+                    orangeHov: '#ea6c0a',
+                },
+                fontFamily: {
+                    display: ['"Playfair Display"', 'serif'],
+                    body:    ['"DM Sans"', 'sans-serif'],
+                },
+            }
+        }
+    }
+</script>
+
+<style>
+    /* ── Global ── */
+    * { box-sizing: border-box; }
+    body { font-family: 'DM Sans', sans-serif; scroll-behavior: smooth; }
+
+    /* ── Sticky Header Shadow ── */
+    header { position: sticky; top: 0; z-index: 50; }
+
+    /* ── Nav Hover underline ── */
+    .nav-link {
+        position: relative;
+        padding-bottom: 4px;
+        transition: color .25s;
+    }
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: 0; left: 0;
+        width: 0; height: 2px;
+        background: #2350c8;
+        transition: width .3s ease;
+    }
+    .nav-link:hover { color: #2350c8; }
+    .nav-link:hover::after { width: 100%; }
+
+    /* ── Hero gradient background ── */
+    .hero-bg {
+        background: linear-gradient(135deg, #1a3a8f 0%, #122970 60%, #0d1f55 100%);
+    }
+
+    /* ── Floating shapes in hero ── */
+    .hero-shape {
+        position: absolute;
+        border-radius: 50%;
+        opacity: .08;
+        animation: float 8s ease-in-out infinite;
+    }
+    @keyframes float {
+        0%, 100% { transform: translateY(0) scale(1); }
+        50%       { transform: translateY(-30px) scale(1.05); }
+    }
+
+    /* ── Card hover lift ── */
+    .card-lift {
+        transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .card-lift:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(26,58,143,.15);
+    }
+
+    /* ── Portfolio image zoom ── */
+    .portfolio-img { overflow: hidden; }
+    .portfolio-img img {
+        transition: transform .5s ease, filter .4s ease;
+        width: 100%; height: 100%; object-fit: cover;
+    }
+    .portfolio-img:hover img {
+        transform: scale(1.1);
+        filter: brightness(.85);
+    }
+    .portfolio-overlay {
+        position: absolute; inset: 0;
+        background: linear-gradient(to top, rgba(26,58,143,.75) 0%, transparent 60%);
+        opacity: 0;
+        transition: opacity .4s ease;
+    }
+    .portfolio-img:hover .portfolio-overlay { opacity: 1; }
+
+    /* ── Testimonial card ── */
+    .testi-card {
+        transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .testi-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 36px rgba(26,58,143,.12);
+    }
+
+    /* ── Section reveal animation ── */
+    .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* ── Mobile menu ── */
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: block; }
+
+    /* ── Active nav ── */
+    .nav-active { color: #2350c8; font-weight: 600; }
+
+    /* ── Input focus ring ── */
+    .form-input:focus {
+        outline: none;
+        border-color: #1a3a8f;
+        box-shadow: 0 0 0 3px rgba(26,58,143,.15);
+    }
+
+    /* ── Stat counter animation ── */
+    .stat-num { transition: all .5s ease; }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #1a3a8f; border-radius: 3px; }
+</style>
+
+
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+<!--HEADER / NAVIGATION -->
+
+<header class="bg-white shadow-md">
+    <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between gap-6">
+
+
+    <!-- Portail -->
+    <a class="flex items-center gap-2 text-royal font-semibold text-sm whitespace-nowrap hover:text-royalLight transition-colors duration-200 group">
+        <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform duration-200"></i>
+        <span>Portail</span>
+    </a>
+
+    <!-- Logo -->
+    <a href="home.html" class="flex-shrink-0">
+        <img src="Images/logo-kingtech-design.png"
+             alt="KingTech Design"
+             class="h-10 w-auto"
+             onerror="this.outerHTML='<span class=\'font-display font-bold text-royal text-xl\'>KingTech<span class=\'text-orange\'>Design</span></span>'">
+    </a>
+
+     <!-- Desktop Nav -->
+    <nav class="hidden md:flex items-center gap-7">
+        <a href="home.html"        class="nav-link nav-active text-sm font-medium text-gray-700"> Home </a>
+        <a href="porfolio.html"    class="nav-link text-sm font-medium text-gray-700">Portfolio</a>
+        <a href="services.html"    class="nav-link text-sm font-medium text-gray-700">Services</a>
+        <a href="testimonials.html"class="nav-link text-sm font-medium text-gray-700">Testimonials</a>
+        <a href="about.html"       class="nav-link text-sm font-medium text-gray-700"> About </a>
+        <a href="basket.html"      class="nav-link text-sm font-medium text-gray-700"> Basket</a>
+        <a href="help.html"        class="nav-link text-sm font-medium text-gray-700"> Help </a>
+    </nav>
+
+
+    <!-- CTA Button -->
+    <a href="contact.html"
+       class="hidden md:inline-flex items-center gap-2 bg-orange hover:bg-orangeHov text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5">
+        <i class="fa-solid fa-paper-plane text-xs"></i>
+        Contact
+    </a>
+
+    <!-- Hamburger -->
+    <button id="menu-btn"
+            class="md:hidden text-royal text-2xl focus:outline-none"
+            aria-label="Menu">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+</div>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="md:hidden bg-white border-t border-gray-100 px-6 pb-4">
+    <nav class="flex flex-col gap-3 pt-3">
+        <a href="home.html"        class="text-royal font-semibold text-sm py-1.5 border-b border-gray-100"> Home </a>
+        <a href="porfolio.html"    class="text-gray-700 hover:text-royalLight text-sm py-1.5 border-b border-gray-100 transition-colors">Portfolio</a>
+        <a href="services.html"    class="text-gray-700 hover:text-royalLight text-sm py-1.5 border-b border-gray-100 transition-colors">Services</a>
+        <a href="testimonials.html"class="text-gray-700 hover:text-royalLight text-sm py-1.5 border-b border-gray-100 transition-colors">Testimonials</a>
+        <a href="about.html"       class="text-gray-700 hover:text-royalLight text-sm py-1.5 border-b border-gray-100 transition-colors"> About </a>
+        <a href="basket.html"      class="text-gray-700 hover:text-royalLight text-sm py-1.5 border-b border-gray-100 transition-colors"> Basket </a>
+        <a href="help.html"        class="text-gray-700 hover:text-royalLight text-sm py-1.5 border-b border-gray-100 transition-colors"> Help </a>
+        <a href="contact.html"
+           class="mt-2 inline-flex items-center justify-center gap-2 bg-orange text-white text-sm font-semibold px-5 py-2.5 rounded-full">
+            <i class="fa-solid fa-paper-plane text-xs"></i> Contact
+        </a>
+    </nav>
+</div>
+</header>
+<!-- CONTACT-->
+<div class="bg-white rounded-2xl..." id="contact-form"></div>
+<section class="py-24 bg-gray-50" id="contact">
+    <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16 reveal">
+        <span class="inline-block text-mint font-semibold text-sm uppercase tracking-widest mb-3">Contact</span>
+        <h2 class="font-display text-4xl md:text-5xl font-black text-royal mb-5">
+            Parlons de votre projet
+        </h2>
+        <p class="text-gray-500 text-lg max-w-xl mx-auto">
+            Prêt à donner vie à vos idées ? Contactez-nous dès aujourd'hui.
+        </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-12 items-start">
+
+        <!-- Contact-->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 reveal">
+            <h3 class="font-display text-2xl font-bold text-royal mb-6">Envoyer un message</h3>
+
+            <div class="space-y-5">
+                  <!-- Nom -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2" for="Nomcomp">
+                        Nom complet
+                    </label>
+                    <div class="relative">
+                        <i class="fa-solid fa-user absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                        <input
+                            type="text"
+                            id="Nomcomp"
+                            name="Nomcomp"
+                            placeholder="Votre nom complet"
+                            class="form-input w-full pl-11 pr-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50 text-gray-800 text-sm placeholder-gray-400 transition-all duration-200"
+                        >
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2" for="Email">
+                        Adresse email
+                         </label>
+                    <div class="relative">
+                        <i class="fa-solid fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                        <input
+                            type="email"
+                            id="Email"
+                            name="Email"
+                            placeholder="votreemail@exemple.com"
+                            required
+                            class="form-input w-full pl-11 pr-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50 text-gray-800 text-sm placeholder-gray-400 transition-all duration-200"
+                        >
+                    </div>
+                </div>
+
+                <!-- Formation -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2" for="Formation">
+                        Service souhaité
+                        </label>
+                    <div class="relative">
+                        <i class="fa-solid fa-list absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                        <input
+                            type="text"
+                            id="Formation"
+                            name="Formation souhaitée"
+                            placeholder="Sélectionner un service"
+                            required
+                            class="form-input w-full pl-11 pr-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50 text-gray-800 text-sm placeholder-gray-400 transition-all duration-200"
+                        >
+                    </div>
+                </div>
+
+                <!-- Message -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2" for="Message">
+                        Votre message
+                    </label>
+                    <textarea
+                        id="Message"
+                         name="Message"
+                        rows="4"
+                        placeholder="Précisez votre demande (inscription, informations, financement...)"
+                        required
+                        class="form-input w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50 text-gray-800 text-sm placeholder-gray-400 transition-all duration-200 resize-none"
+                    ></textarea>
+                </div>
+
+                <!-- Submit -->
+                <button
+                    type="button"
+                    class="w-full flex items-center justify-center gap-3 bg-orange hover:bg-orangeHov text-white font-bold py-4 rounded-xl shadow-lg transition-all duration-200 hover:shadow-orange/30 hover:-translate-y-0.5 text-sm">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    Envoyer ma demande
+                </button>
+
+            </div>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="space-y-6 reveal" style="animation-delay:.2s">
+
+            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex items-start gap-5 card-lift">
+                <div class="w-12 h-12 bg-mint/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-envelope text-mint text-lg"></i>
+                </div>
+                <div>
+                    <p class="font-bold text-royal mb-1">Email</p>
+                    <a href="mailto:kingtechdesign28@gmail.com"
+                       class="text-gray-500 text-sm hover:text-royalLight transition-colors">
+                        kingtechdesign28@gmail.com
+                    </a>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex items-start gap-5 card-lift">
+                <div class="w-12 h-12 bg-mint/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-phone text-mint text-lg"></i>
+                </div>
+                <div>
+                    <p class="font-bold text-royal mb-1">Téléphone</p>
+                    <a href="tel:+237698964290"
+                       class="text-gray-500 text-sm hover:text-royalLight transition-colors">
+                        +237 698 96 42 90
+                    </a>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex items-start gap-5 card-lift">
+                <div class="w-12 h-12 bg-mint/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-map-marker-alt text-mint text-lg"></i>
+                </div>
+                <div>
+                    <p class="font-bold text-royal mb-1">Adresse</p>
+                    <p class="text-gray-500 text-sm">Yaoundé, Cameroun</p>
+                </div>
+            </div>
+
+            <!-- WhatsApp CTA -->
+            <a href="https://wa.me/237698964290"
+               target="_blank"
+               class="flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#1ebe59] text-white font-bold py-4 rounded-2xl shadow-lg transition-all duration-200 hover:-translate-y-0.5 text-sm">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                Discuter sur WhatsApp
+            </a>
+
+        </div>
+    </div>
+</div>
+</section>
+
+<!--  FOOTER-->   
+<footer class="bg-royal text-white">
+
+<!-- Main  -->
+<div class="max-w-7xl mx-auto px-6 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+
+        <!-- Brand Column -->
+        <div class="lg:col-span-1">
+            <img src="Images/logo-kingtech-design.png"
+                 alt="KingTech Design"
+                 class="h-10 w-auto mb-5 brightness-0 invert"
+                 onerror="this.outerHTML='<span class=\'font-display font-bold text-white text-xl\'>KingTech<span class=\'text-orange\'>Design</span></span>'">
+            <p class="text-blue-200 text-sm leading-relaxed mb-6">
+                Votre partenaire créatif pour une communication visuelle percutante et mémorable.
+            </p>
+            <!-- Social Icons -->
+            <div class="flex gap-3">
+                <a href="#"
+                   class="w-9 h-9 bg-white/10 hover:bg-orange rounded-lg flex items-center justify-center transition-colors duration-200">
+                    <i class="fa-brands fa-facebook-f text-sm"></i>
+                </a>
+                <a href="#"
+                   class="w-9 h-9 bg-white/10 hover:bg-orange rounded-lg flex items-center justify-center transition-colors duration-200">
+                    <i class="fa-brands fa-instagram text-sm"></i>
+                </a>
+                <a href="#"
+                   class="w-9 h-9 bg-white/10 hover:bg-orange rounded-lg flex items-center justify-center transition-colors duration-200">
+                    <i class="fa-brands fa-linkedin-in text-sm"></i>
+                </a>
+                <a href="#"
+                   class="w-9 h-9 bg-white/10 hover:bg-orange rounded-lg flex items-center justify-center transition-colors duration-200">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div>
+            <h5 class="font-bold text-white text-sm uppercase tracking-widest mb-5 pb-3 border-b border-white/20">
+                Navigation
+            </h5>
+            <ul class="space-y-3">
+                <li>
+                    <a href="home.html"
+                       class="text-blue-200 text-sm hover:text-white hover:pl-1 transition-all duration-200 flex items-center gap-2">
+                        <i class="fa-solid fa-chevron-right text-xs text-mint"></i> Accueil
+                    </a>
+                </li>
+                <li>
+                    <a href="porfolio.html"
+                       class="text-blue-200 text-sm hover:text-white hover:pl-1 transition-all duration-200 flex items-center gap-2">
+                        <i class="fa-solid fa-chevron-right text-xs text-mint"></i> Portfolio
+                    </a>
+                </li>
+                <li>
+                    <a href="services.html"
+                       class="text-blue-200 text-sm hover:text-white hover:pl-1 transition-all duration-200 flex items-center gap-2">
+                        <i class="fa-solid fa-chevron-right text-xs text-mint"></i> Services
+                    </a>
+                </li>
+                <li>
+                    <a href="testimonials.html"
+                       class="text-blue-200 text-sm hover:text-white hover:pl-1 transition-all duration-200 flex items-center gap-2">
+                        <i class="fa-solid fa-chevron-right text-xs text-mint"></i> Témoignages
+                    </a>
+                </li>
+                <li>
+                    <a href="about.html"
+                       class="text-blue-200 text-sm hover:text-white hover:pl-1 transition-all duration-200 flex items-center gap-2">
+                        <i class="fa-solid fa-chevron-right text-xs text-mint"></i> À Propos
+                    </a>
+                </li>
+                <li>
+                    <a href="contact.html"
+                       class="text-blue-200 text-sm hover:text-white hover:pl-1 transition-all duration-200 flex items-center gap-2">
+                        <i class="fa-solid fa-chevron-right text-xs text-mint"></i> Contact
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Groupe KingTech  -->
+        <div>
+            <h5 class="font-bold text-white text-sm uppercase tracking-widest mb-5 pb-3 border-b border-white/20">
+                Groupe KingTech
+            </h5>
+            <ul class="space-y-3">
+                <li>
+                    <a class="text-blue-200 text-sm hover:text-white hover:pl-1 transition-all duration-200 flex items-center gap-2">
+                        <i class="fa-solid fa-chevron-right text-xs text-mint"></i> Portail KingTech
+                    </a>
+                </li>
+                <li>
+                    <a href="#"
+                       class="text-blue-200 text-sm hover:text-white hover:pl-1 transition-all duration-200 flex items-center gap-2">
+                        <i class="fa-solid fa-chevron-right text-xs text-mint"></i> KingTech Design
+                    </a>
+                </li>
+                <li>
+                    <a href="#"
+                       class="text-blue-200 text-sm hover:text-white hover:pl-1 transition-all duration-200 flex items-center gap-2">
+                        <i class="fa-solid fa-chevron-right text-xs text-mint"></i> KingTech Travel
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Contact  -->
+        <div>
+            <h5 class="font-bold text-white text-sm uppercase tracking-widest mb-5 pb-3 border-b border-white/20">
+                Contact
+            </h5>
+            <ul class="space-y-4">
+                <li class="flex items-start gap-3">
+                    <div class="w-8 h-8 bg-mint/20 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <i class="fa-solid fa-envelope text-mint text-xs"></i>
+                    </div>
+                    <a href="mailto:kingtechdesign28@gmail.com"
+                       class="text-blue-200 text-sm hover:text-white transition-colors break-all">
+                        kingtechdesign28@gmail.com
+                    </a>
+                </li>
+                <li class="flex items-start gap-3">
+                    <div class="w-8 h-8 bg-mint/20 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <i class="fa-solid fa-phone text-mint text-xs"></i>
+                    </div>
+                    <a href="tel:+237698964290"
+                       class="text-blue-200 text-sm hover:text-white transition-colors">
+                        +237 698 96 42 90
+                    </a>
+                </li>
+                <li class="flex items-start gap-3">
+                    <div class="w-8 h-8 bg-mint/20 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <i class="fa-solid fa-map-marker-alt text-mint text-xs"></i>
+                    </div>
+                    <span class="text-blue-200 text-sm">Yaoundé, Cameroun</span>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+</div>
+
+<!-- Footer -->
+<div class="border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row items-center justify-between gap-3">
+        <p class="text-blue-300 text-xs text-center md:text-left">
+            ©️ 2026 KingTech Design — Filiale du groupe KingTech. Tous droits réservés.
+        </p>
+        <div class="flex items-center gap-4">
+            <a href="#" class="text-blue-300 hover:text-white text-xs transition-colors">Politique de confidentialité</a>
+            <span class="text-white/20">|</span>
+            <a href="#" class="text-blue-300 hover:text-white text-xs transition-colors">Mentions légales</a>
+        </div>
+    </div>
+</div>
+
+
+</footer>
+
+
+<script>
+    // ── Mobile Menu Toggle ──
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('open');
+        const icon = menuBtn.querySelector('i');
+        icon.classList.toggle('fa-bars');
+        icon.classList.toggle('fa-times');
+    });
+
+    // ── Scroll Reveal Animation ──
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // ── Portfolio image overlay on hover (JS fallback) ──
+    document.querySelectorAll('.portfolio-img').forEach(item => {
+        const label = item.querySelector('.portfolio-label');
+        item.addEventListener('mouseenter', () => {
+            if (label) label.style.opacity = '1';
+        });
+        item.addEventListener('mouseleave', () => {
+            if (label) label.style.opacity = '0';
+        });
+    });
+
+    // ── Sticky Header Shadow on Scroll ──
+    window.addEventListener('scroll', () => {
+        const header = document.querySelector('header');
+        if (window.scrollY > 10) {
+            header.classList.add('shadow-lg');
+        } else {
+            header.classList.remove('shadow-lg');
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Panier — KingTech Travel</title>
+
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    royal:      '#1a3a8f',
+                    royalDark:  '#122970',
+                    royalLight: '#2350c8',
+                    mint:       '#3eb489',
+                    mintLight:  '#4fd1a5',
+                    orange:     '#f97316',
+                    orangeHov:  '#ea6c0a',
+                },
+                fontFamily: {
+                    display: ['"Playfair Display"', 'serif'],
+                    body:    ['"DM Sans"', 'sans-serif'],
+                },
+            }
+        }
+    }
+</script>
+
+<style>
+    * { box-sizing: border-box; }
+    body { font-family: 'DM Sans', sans-serif; scroll-behavior: smooth; }
+    header { position: sticky; top: 0; z-index: 50; }
+
+    .nav-link { position: relative; padding-bottom: 4px; transition: color .25s; }
+    .nav-link::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: #2350c8; transition: width .3s ease; }
+    .nav-link:hover { color: #2350c8; }
+    .nav-link:hover::after { width: 100%; }
+    .nav-active { color: #2350c8; font-weight: 600; }
+
+    .hero-bg { background: linear-gradient(135deg, #1a3a8f 0%, #122970 60%, #0d1f55 100%); }
+    .hero-shape { position: absolute; border-radius: 50%; opacity: .08; animation: float 8s ease-in-out infinite; }
+    @keyframes float { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-30px) scale(1.05); } }
+
+    .card-lift { transition: transform .3s ease, box-shadow .3s ease; }
+    .card-lift:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(26,58,143,.12); }
+
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: block; }
+
+    .form-input:focus { outline: none; border-color: #1a3a8f; box-shadow: 0 0 0 3px rgba(26,58,143,.15); }
+
+    /* Quantity input */
+    .qty-btn { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 8px; cursor: pointer; transition: background .2s; font-weight: 700; }
+    .qty-btn:hover { background: #f97316; color: white; }
+
+    /* Item remove */
+    .remove-btn { transition: color .2s, transform .2s; }
+    .remove-btn:hover { color: #ef4444; transform: scale(1.15); }
+
+    /* Promo input */
+    .promo-input:focus { outline: none; border-color: #3eb489; box-shadow: 0 0 0 3px rgba(62,180,137,.15); }
+
+    /* Step indicator */
+    .step-active { background: #1a3a8f; color: white; }
+    .step-done   { background: #3eb489; color: white; }
+    .step-todo   { background: #e5e7eb; color: #9ca3af; }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #1a3a8f; border-radius: 3px; }
+
+    /* Empty state animation */
+    @keyframes bounce-slow { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .bounce-slow { animation: bounce-slow 2.5s ease-in-out infinite; }
+</style>
+
+
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+<!-- HEADER -->
+
+<header class="bg-white shadow-md">
+    <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between gap-6">
+        <a href="../accueil.html" class="flex items-center gap-2 text-royal font-semibold text-sm whitespace-nowrap hover:text-royalLight transition-colors duration-200 group">
+            <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform duration-200"></i>
+            <span>Portail</span>
+        </a>
+        <a href="home.html" class="flex-shrink-0">
+            <img src="Images/logo-kingtech-travel.png" alt="KingTech Travel" class="h-10 w-auto"
+                 onerror="this.outerHTML='<span class=\'font-display font-bold text-royal text-xl\'>KingTech<span class=\'text-orange\'>Travel</span></span>'">
+        </a>
+        <nav class="hidden md:flex items-center gap-7">
+            <a href="home.html"         class="nav-link text-sm font-medium text-gray-700">Home</a>
+            <a href="services.html"     class="nav-link text-sm font-medium text-gray-700">Services</a>
+            <a href="destination.html"  class="nav-link text-sm font-medium text-gray-700">Destinations</a>
+            <a href="testimonials.html" class="nav-link text-sm font-medium text-gray-700">Testimonials</a>
+            <a href="about_us.html"     class="nav-link text-sm font-medium text-gray-700">About Us</a>
+            <a href="basket.html"       class="nav-link nav-active text-sm font-medium text-gray-700">
+                Basket
+                <span id="nav-badge" class="ml-1 inline-flex items-center justify-center w-4 h-4 bg-orange text-white text-xs rounded-full font-bold">3</span>
+            </a>
+            <a href="help.html"         class="nav-link text-sm font-medium text-gray-700">Help</a>
+        </nav>
+        <a href="contact.html"
+           class="hidden md:inline-flex items-center gap-2 bg-orange hover:bg-orangeHov text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5">
+            <i class="fa-solid fa-paper-plane text-xs"></i>
+            Contact
+        </a>
+        <button id="menu-btn" class="md:hidden text-royal text-2xl focus:outline-none" aria-label="Ouvrir le menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </div>
+    <div id="mobile-menu" class="md:hidden bg-white border-t border-gray-100 px-6 pb-4">
+        <nav class="flex flex-col gap-3 pt-3">
+            <a href="home.html"         class="text-gray-700 hover:text-royalLight text-sm py-1.5 border-b border-gray-100 transition-colors">Home</a>
+            <a href="services.html"     class="text-gray-700 hover:text-royalLight text-sm py-1.5 border-b border-gray-100 transition-colors">Services</a>
+            <a href="destination.html"  class="text-gray-700 hover:text-royalLight text-sm py-1.5 border-b border-gray-100 transition-colors">Destinations</a>
+            <a href="testimonials.html" class="text-gray-700 hover:text-royalLight text-sm py-1.5 border-b border-gray-100 transition-colors">Testimonials</a>
+            <a href="about_us.html"     class="text-gray-700 hover:text-royalLight text-sm py-1.5 border-b border-gray-100 transition-colors">About Us</a>
+            <a href="basket.html"       class="text-royal font-semibold text-sm py-1.5 border-b border-gray-100">Basket</a>
+            <a href="help.html"         class="text-gray-700 hover:text-royalLight text-sm py-1.5 border-b border-gray-100 transition-colors">Help</a>
+            <a href="contact.html" class="mt-2 inline-flex items-center justify-center gap-2 bg-orange text-white text-sm font-semibold px-5 py-2.5 rounded-full">
+                <i class="fa-solid fa-paper-plane text-xs"></i>
+                Contact
+            </a>
+        </nav>
+    </div>
+</header>
+
+<!--HERO  -->
+
+<section class="hero-bg relative overflow-hidden py-16 flex items-center">
+    <div class="hero-shape w-80 h-80 bg-white"  style="top:-50px; right:-60px; animation-delay:0s;"></div>
+    <div class="hero-shape w-56 h-56 bg-orange" style="bottom:-30px; left:-40px; animation-delay:3s;"></div>
+    <div class="hero-shape w-40 h-40 bg-mint"   style="top:30%; right:15%; animation-delay:5s;"></div>
+
+
+<div class="max-w-7xl mx-auto px-6 relative z-10 w-full">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div>
+            <span class="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white text-xs font-semibold px-4 py-2 rounded-full mb-4 backdrop-blur-sm">
+                <i class="fa-solid fa-basket-shopping text-orange"></i>
+                Mon Panier
+            </span>
+            <h1 class="font-display text-3xl md:text-4xl lg:text-5xl font-black text-white leading-tight">
+                Votre sélection de <span class="text-orange">services</span>
+            </h1>
+            <p class="text-blue-100 text-base mt-3 max-w-xl">
+                Récapitulatif de vos demandes de services. Finalisez votre commande et notre équipe vous contactera sous 24h.
+            </p>
+        </div>
+        <!-- Step indicator -->
+        <div class="flex items-center gap-2 flex-shrink-0">
+            <div class="flex flex-col items-center gap-1">
+                <div class="step-active w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold">1</div>
+                <span class="text-white/70 text-xs">Panier</span>
+            </div>
+            <div class="w-8 h-0.5 bg-white/20 mb-4"></div>
+            <div class="flex flex-col items-center gap-1">
+                <div class="step-todo w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold">2</div>
+                <span class="text-white/40 text-xs">Infos</span>
+            </div>
+            <div class="w-8 h-0.5 bg-white/20 mb-4"></div>
+            <div class="flex flex-col items-center gap-1">
+                <div class="step-todo w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold">3</div>
+                <span class="text-white/40 text-xs">Confirmation</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
+    <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#f9fafb"/>
+    </svg>
+</div>
+
+
+</section>
+
+<!--  BASKET CONTENT-->
+
+<section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-6">
+
+
+    <!-- PANIER REMPLI -->
+    <div id="basket-filled">
+        <div class="grid lg:grid-cols-3 gap-8 items-start">
+
+            <!--  Articles  -->
+            <div class="lg:col-span-2 space-y-5">
+
+                <div class="flex items-center justify-between mb-2">
+                    <h2 class="font-display text-2xl font-bold text-royal">Mes services sélectionnés</h2>
+                    <button onclick="clearBasket()" class="text-sm text-gray-400 hover:text-red-500 transition-colors flex items-center gap-1.5">
+                        <i class="fa-solid fa-trash text-xs"></i>
+                        Vider le panier
+                    </button>
+                </div>
+
+                <!-- Article 1 -->
+                <div class="basket-item bg-white rounded-2xl border border-gray-100 shadow-sm p-6 reveal" data-price="150000" data-id="1">
+                    <div class="flex items-start gap-5">
+                        <div class="w-14 h-14 bg-mint/10 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-passport text-2xl text-mint"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start justify-between gap-3">
+                                <div>
+                                    <span class="text-xs font-bold text-orange uppercase tracking-widest">Visa &amp; Documents</span>
+                                    <h3 class="font-display font-bold text-royal text-lg mt-0.5">Demande de Visa — Canada</h3>
+                                    <p class="text-gray-500 text-sm mt-1">Entrée Express · Résidence permanente · Préparation complète du dossier</p>
+                                </div>
+                                <button onclick="removeItem(this)" class="remove-btn text-gray-300 text-lg flex-shrink-0 mt-1" title="Retirer">
+                                    <i class="fa-solid fa-circle-xmark"></i>
+                                </button>
+                            </div>
+                            <div class="flex items-center justify-between mt-4 flex-wrap gap-3">
+                                <div class="flex items-center gap-1 bg-gray-50 border border-gray-200 rounded-xl px-2 py-1">
+                                    <button class="qty-btn text-gray-500" onclick="changeQty(this, -1)">−</button>
+                                    <span class="qty-value w-8 text-center text-sm font-bold text-royal">1</span>
+                                    <button class="qty-btn text-gray-500" onclick="changeQty(this, 1)">+</button>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-xs text-gray-400">Prix unitaire : 150 000 FCFA</p>
+                                    <p class="item-total font-display font-black text-royal text-xl">150 000 <span class="text-sm font-sans font-semibold">FCFA</span></p>
+                                </div>
+                            </div>
+                            <div class="mt-3 flex flex-wrap gap-2">
+                                <span class="text-xs bg-mint/10 text-mint px-3 py-1 rounded-full font-medium"><i class="fa-solid fa-check mr-1"></i>Consultation incluse</span>
+                                <span class="text-xs bg-royal/10 text-royal px-3 py-1 rounded-full font-medium"><i class="fa-solid fa-clock mr-1"></i>Délai : 4–8 semaines</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Article 2 -->
+                <div class="basket-item bg-white rounded-2xl border border-gray-100 shadow-sm p-6 reveal" style="animation-delay:.1s" data-price="80000" data-id="2">
+                    <div class="flex items-start gap-5">
+                        <div class="w-14 h-14 bg-mint/10 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-briefcase text-2xl text-mint"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start justify-between gap-3">
+                                <div>
+                                    <span class="text-xs font-bold text-orange uppercase tracking-widest">Contrat de Travail</span>
+                                    <h3 class="font-display font-bold text-royal text-lg mt-0.5">Recherche d'emploi — Allemagne</h3>
+                                    <p class="text-gray-500 text-sm mt-1">Ausbildung / Carte bleue · Recherche, vérification &amp; préparation entretien</p>
+                                </div>
+                                <button onclick="removeItem(this)" class="remove-btn text-gray-300 text-lg flex-shrink-0 mt-1" title="Retirer">
+                                    <i class="fa-solid fa-circle-xmark"></i>
+                                </button>
+                            </div>
+                            <div class="flex items-center justify-between mt-4 flex-wrap gap-3">
+                                <div class="flex items-center gap-1 bg-gray-50 border border-gray-200 rounded-xl px-2 py-1">
+                                    <button class="qty-btn text-gray-500" onclick="changeQty(this, -1)">−</button>
+                                    <span class="qty-value w-8 text-center text-sm font-bold text-royal">1</span>
+                                    <button class="qty-btn text-gray-500" onclick="changeQty(this, 1)">+</button>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-xs text-gray-400">Prix unitaire : 80 000 FCFA</p>
+                                    <p class="item-total font-display font-black text-royal text-xl">80 000 <span class="text-sm font-sans font-semibold">FCFA</span></p>
+                                </div>
+                            </div>
+                            <div class="mt-3 flex flex-wrap gap-2">
+                                <span class="text-xs bg-mint/10 text-mint px-3 py-1 rounded-full font-medium"><i class="fa-solid fa-check mr-1"></i>Suivi personnalisé</span>
+                                <span class="text-xs bg-royal/10 text-royal px-3 py-1 rounded-full font-medium"><i class="fa-solid fa-clock mr-1"></i>Délai : 2–4 semaines</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Article 3 -->
+                <div class="basket-item bg-white rounded-2xl border border-gray-100 shadow-sm p-6 reveal" style="animation-delay:.2s" data-price="25000" data-id="3">
+                    <div class="flex items-start gap-5">
+                        <div class="w-14 h-14 bg-mint/10 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-umbrella text-2xl text-mint"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start justify-between gap-3">
+                                <div>
+                                    <span class="text-xs font-bold text-orange uppercase tracking-widest">Assurance Voyage</span>
+                                    <h3 class="font-display font-bold text-royal text-lg mt-0.5">Couverture Complète — 1 mois</h3>
+                                    <p class="text-gray-500 text-sm mt-1">Santé, annulation, bagages · Valable dans 30+ pays</p>
+                                </div>
+                                <button onclick="removeItem(this)" class="remove-btn text-gray-300 text-lg flex-shrink-0 mt-1" title="Retirer">
+                                    <i class="fa-solid fa-circle-xmark"></i>
+                                </button>
+                            </div>
+                            <div class="flex items-center justify-between mt-4 flex-wrap gap-3">
+                                <div class="flex items-center gap-1 bg-gray-50 border border-gray-200 rounded-xl px-2 py-1">
+                                    <button class="qty-btn text-gray-500" onclick="changeQty(this, -1)">−</button>
+                                    <span class="qty-value w-8 text-center text-sm font-bold text-royal">1</span>
+                                    <button class="qty-btn text-gray-500" onclick="changeQty(this, 1)">+</button>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-xs text-gray-400">Prix unitaire : 25 000 FCFA</p>
+                                    <p class="item-total font-display font-black text-royal text-xl">25 000 <span class="text-sm font-sans font-semibold">FCFA</span></p>
+                                </div>
+                            </div>
+                            <div class="mt-3 flex flex-wrap gap-2">
+                                <span class="text-xs bg-mint/10 text-mint px-3 py-1 rounded-full font-medium"><i class="fa-solid fa-check mr-1"></i>Activation immédiate</span>
+                                <span class="text-xs bg-orange/10 text-orange px-3 py-1 rounded-full font-medium"><i class="fa-solid fa-star mr-1"></i>Recommandé</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Continuer les achats -->
+                <div class="text-center pt-2">
+                    <a href="services.html" class="inline-flex items-center gap-2 text-royal hover:text-royalLight text-sm font-semibold transition-colors">
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                        Continuer à parcourir les services
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- Récapitulatif-->
+            <div class="space-y-5 lg:sticky lg:top-24">
+
+                <!-- Résumé commande -->
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 reveal">
+                    <h3 class="font-display text-xl font-bold text-royal mb-5">Récapitulatif</h3>
+
+                    <div class="space-y-3 text-sm">
+                        <div class="flex justify-between text-gray-600">
+                            <span>Sous-total (<span id="item-count">3</span> services)</span>
+                            <span id="subtotal" class="font-semibold">255 000 FCFA</span>
+                        </div>
+                        <div class="flex justify-between text-gray-600">
+                            <span>Frais de dossier</span>
+                            <span class="font-semibold text-mint">Offerts</span>
+                        </div>
+                        <div id="discount-row" class="hidden flex justify-between text-mint">
+                            <span>Réduction promo</span>
+                            <span id="discount-val" class="font-semibold">- 0 FCFA</span>
+                        </div>
+                        <div class="border-t border-gray-100 pt-3 flex justify-between items-center">
+                            <span class="font-bold text-royal">Total estimé</span>
+                            <span id="total" class="font-display font-black text-royal text-2xl">255 000 <span class="text-sm font-sans font-semibold">FCFA</span></span>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-gray-400 mt-3 leading-relaxed">
+                        * Les frais d'ambassade ne sont pas inclus. Un devis définitif vous sera envoyé après étude de votre dossier.
+                    </p>
+
+                    <!-- Code -->
+                    <div class="mt-5 pt-5 border-t border-gray-100">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Code promotionnel</label>
+                        <div class="flex gap-2">
+                            <input id="promo-input" type="text" placeholder="Ex: KTG2026"
+                                class="promo-input flex-1 px-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50 text-sm text-gray-800 placeholder-gray-400 transition-all duration-200">
+                            <button onclick="applyPromo()" class="bg-royal hover:bg-royalDark text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors">
+                                Appliquer
+                            </button>
+                        </div>
+                        <p id="promo-msg" class="text-xs mt-2 hidden"></p>
+                    </div>
+
+                    <!-- CTA commander -->
+                    <a href="contact.html"
+                       class="mt-6 w-full flex items-center justify-center gap-2 bg-orange hover:bg-orangeHov text-white font-bold py-4 rounded-xl shadow-lg transition-all duration-200 hover:-translate-y-0.5 text-sm">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        Confirmer ma demande
+                    </a>
+                    <a href="https://wa.me/237671732551" target="_blank" rel="noopener noreferrer"
+                       class="mt-3 w-full flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe59] text-white font-bold py-3.5 rounded-xl shadow transition-all duration-200 hover:-translate-y-0.5 text-sm">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        Commander via WhatsApp
+                    </a>
+                </div>
+
+                <!-- Garanties -->
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 reveal" style="animation-delay:.15s">
+                    <h4 class="font-bold text-royal text-sm mb-4">Pourquoi nous choisir ?</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3 text-sm text-gray-600">
+                            <div class="w-7 h-7 bg-mint/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-shield-halved text-mint text-xs"></i>
+                            </div>
+                            <span>Dossier sécurisé et traité en toute confidentialité</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-sm text-gray-600">
+                            <div class="w-7 h-7 bg-mint/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-headset text-mint text-xs"></i>
+                            </div>
+                            <span>Suivi personnalisé 6j/7 par notre équipe</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-sm text-gray-600">
+                            <div class="w-7 h-7 bg-mint/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-chart-line text-mint text-xs"></i>
+                            </div>
+                            <span>95% de taux de réussite sur 5 ans d'expérience</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-sm text-gray-600">
+                            <div class="w-7 h-7 bg-mint/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-money-bill-wave text-mint text-xs"></i>
+                            </div>
+                            <span>Paiement en plusieurs tranches disponible</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Contact rapide -->
+                <div class="bg-royal rounded-2xl p-5 text-white reveal" style="animation-delay:.2s">
+                    <p class="font-bold text-sm mb-1">Une question sur votre commande ?</p>
+                    <p class="text-blue-200 text-xs mb-4">Notre équipe répond en moins de 2h.</p>
+                    <a href="tel:+237671732551" class="flex items-center gap-2 text-white text-sm font-semibold hover:text-orange transition-colors">
+                        <i class="fa-solid fa-phone text-orange text-xs"></i>
+                        +237 671 73 25 51
+                    </a>
+                    <a href="mailto:ktgservices@gmail.com" class="flex items-center gap-2 text-white text-sm font-semibold mt-2 hover:text-orange transition-colors">
+                        <i class="fa-solid fa-envelope text-orange text-xs"></i>
+                        ktgservices@gmail.com
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- PANIER VIDE-->
+    <div id="basket-empty" class="hidden text-center py-20">
+        <div class="bounce-slow w-24 h-24 bg-royal/5 rounded-full flex items-center justify-center mx-auto mb-6">
+            <i class="fa-solid fa-basket-shopping text-4xl text-royal/30"></i>
+        </div>
+        <h2 class="font-display text-3xl font-black text-royal mb-3">Votre panier est vide</h2>
+        <p class="text-gray-500 text-lg mb-8 max-w-md mx-auto">
+            Vous n'avez pas encore ajouté de services. Explorez nos offres et démarrez votre projet dès aujourd'hui.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+            <a href="services.html"
+               class="inline-flex items-center gap-2 bg-orange hover:bg-orangeHov text-white font-bold px-7 py-3.5 rounded-full shadow-xl transition-all duration-200 hover:-translate-y-1">
+                <i class="fa-solid fa-arrow-right"></i>
+                Voir nos services
+            </a>
+            <a href="destination.html"
+               class="inline-flex items-center gap-2 bg-royal hover:bg-royalDark text-white font-bold px-7 py-3.5 rounded-full shadow-xl transition-all duration-200 hover:-translate-y-1">
+                <i class="fa-solid fa-globe"></i>
+                Explorer les destinations
+            </a>
+        </div>
+    </div>
+
+</div>
+
+
+</section>
+
+<!--SERVICES SUGGÉRÉS -->
+
+<section id="suggestions-section" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-10 reveal">
+            <span class="inline-block text-mint font-semibold text-sm uppercase tracking-widest mb-2">À ajouter</span>
+            <h2 class="font-display text-3xl font-black text-royal">Complétez votre projet</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+
+        <div class="card-lift bg-gray-50 rounded-2xl border border-gray-100 p-6 reveal flex flex-col">
+            <div class="w-12 h-12 bg-mint/10 rounded-xl flex items-center justify-center mb-4">
+                <i class="fa-solid fa-plane-up text-xl text-mint"></i>
+            </div>
+            <h3 class="font-display font-bold text-royal mb-2">Billet d'Avion</h3>
+            <p class="text-gray-500 text-sm leading-relaxed flex-1 mb-4">Réservation de vols au meilleur prix vers votre destination avec les compagnies les plus fiables.</p>
+            <div class="flex items-center justify-between">
+                <span class="text-royal font-black font-display text-lg">À partir de <br>45 000 FCFA</span>
+                <button onclick="addToBasket('Billet d\'Avion', 45000)"
+                   class="inline-flex items-center gap-1.5 bg-orange hover:bg-orangeHov text-white font-semibold px-4 py-2 rounded-full text-xs transition-all duration-200 hover:-translate-y-0.5">
+                    <i class="fa-solid fa-plus text-xs"></i>
+                    Ajouter
+                </button>
+            </div>
+        </div>
+
+        <div class="card-lift bg-gray-50 rounded-2xl border border-gray-100 p-6 reveal flex flex-col" style="animation-delay:.1s">
+            <div class="w-12 h-12 bg-mint/10 rounded-xl flex items-center justify-center mb-4">
+                <i class="fa-solid fa-file-invoice text-xl text-mint"></i>
+            </div>
+            <h3 class="font-display font-bold text-royal mb-2">Légalisation de Documents</h3>
+            <p class="text-gray-500 text-sm leading-relaxed flex-1 mb-4">Apostille, traduction officielle et légalisation de vos actes d'état civil pour usage international.</p>
+            <div class="flex items-center justify-between">
+                <span class="text-royal font-black font-display text-lg">À partir de <br>30 000 FCFA</span>
+                <button onclick="addToBasket('Légalisation Documents', 30000)"
+                   class="inline-flex items-center gap-1.5 bg-orange hover:bg-orangeHov text-white font-semibold px-4 py-2 rounded-full text-xs transition-all duration-200 hover:-translate-y-0.5">
+                    <i class="fa-solid fa-plus text-xs"></i>
+                    Ajouter
+                </button>
+            </div>
+        </div>
+
+        <div class="card-lift bg-gray-50 rounded-2xl border border-gray-100 p-6 reveal flex flex-col" style="animation-delay:.2s">
+            <div class="w-12 h-12 bg-mint/10 rounded-xl flex items-center justify-center mb-4">
+                <i class="fa-solid fa-user-group text-xl text-mint"></i>
+            </div>
+            <h3 class="font-display font-bold text-royal mb-2">Accompagnement Premium</h3>
+            <p class="text-gray-500 text-sm leading-relaxed flex-1 mb-4">Conseiller dédié, suivi prioritaire, disponibilité 7j/7 et prise en charge complète de votre dossier.</p>
+            <div class="flex items-center justify-between">
+                <span class="text-royal font-black font-display text-lg">À partir de <br>60 000 FCFA</span>
+                <button onclick="addToBasket('Accompagnement Premium', 60000)"
+                   class="inline-flex items-center gap-1.5 bg-orange hover:bg-orangeHov text-white font-semibold px-4 py-2 rounded-full text-xs transition-all duration-200 hover:-translate-y-0.5">
+                    <i class="fa-solid fa-plus text-xs"></i>
+                    Ajouter
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+</section>
+
+<!--FOOTER -->
+
+<footer class="bg-royal text-white">
+    <div class="max-w-7xl mx-auto px-6 py-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+            <div class="lg:col-span-1">
+                <img src="Images/logo-kingtech-travel.png" alt="KingTech Travel" class="h-10 w-auto mb-5 brightness-0 invert"
+                     onerror="this.outerHTML='<span class=\'font-display font-bold text-white text-xl\'>KingTech<span class=\'text-orange\'>Travel</span></span>'">
+                <p class="text-blue-200 text-sm leading-relaxed mb-6">Votre partenaire de confiance pour les voyages, l'immigration et les contrats de travail internationaux.</p>
+                <div class="flex gap-3">
+                    <a href="#" class="w-9 h-9 bg-white/10 hover:bg-orange rounded-lg flex items-center justify-center transition-colors duration-200"><i class="fa-brands fa-facebook-f text-sm"></i></a>
+                    <a href="#" class="w-9 h-9 bg-white/10 hover:bg-orange rounded-lg flex items-center justify-center transition-colors duration-200"><i class="fa-brands fa-instagram text-sm"></i></a>
+                    <a href="#" class="w-9 h-9 bg-white/10 hover:bg-orange rounded-lg flex items-center justify-center transition-colors duration-200"><i class="fa-brands fa-linkedin-in text-sm"></i></a>
+                    <a href="https://wa.me/237671732551" class="w-9 h-9 bg-white/10 hover:bg-orange rounded-lg flex items-center justify-center transition-colors duration-200"><i class="fa-brands fa-whatsapp text-sm"></i></a>
+                </div>
+            </div>
+            <div>
+                <h5 class="font-bold text-white text-sm uppercase tracking-widest mb-5 pb-3 border-b border-white/20">Navigation</h5>
+                <ul class="space-y-3">
+                    <li><a href="home.html" class="text-blue-200 text-sm hover:text-white hover:pl-1 transition-all duration-200 flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-mint"></i> Accueil</a></li>
+                    <li><a href="services.html" class="text-blue-200 text-sm hover:text-white hover:pl-1 transition-all duration-200 flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-mint"></i> Services</a></li>
+                    <li><a href="destination.html" class="text-blue-200 text-sm hover:text-white hover:pl-1 transition-all duration-200 flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-mint"></i> Destinations</a></li>
+                    <li><a href="testimonials.html" class="text-blue-200 text-sm hover:text-white hover:pl-1 transition-all duration-200 flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-mint"></i> Témoignages</a></li>
+                    <li><a href="contact.html" class="text-blue-200 text-sm hover:text-white hover:pl-1 transition-all duration-200 flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-mint"></i> Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-white text-sm uppercase tracking-widest mb-5 pb-3 border-b border-white/20">Groupe KingTech</h5>
+                <ul class="space-y-3">
+                    <li><a href="#" class="text-blue-200 text-sm hover:text-white hover:pl-1 transition-all duration-200 flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-mint"></i> Portail KingTech</a></li>
+                    <li><a href="#" class="text-blue-200 text-sm hover:text-white hover:pl-1 transition-all duration-200 flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-mint"></i> KingTech Design</a></li>
+                    <li><a href="#" class="text-blue-200 text-sm hover:text-white hover:pl-1 transition-all duration-200 flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-mint"></i> KingTech Travel</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-white text-sm uppercase tracking-widest mb-5 pb-3 border-b border-white/20">Contact</h5>
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3">
+                        <div class="w-8 h-8 bg-mint/20 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fa-solid fa-envelope text-mint text-xs"></i></div>
+                        <a href="mailto:ktisservices@gmail.com" class="text-blue-200 text-sm hover:text-white transition-colors break-all">ktisservices@gmail.com</a>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <div class="w-8 h-8 bg-mint/20 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fa-solid fa-phone text-mint text-xs"></i></div>
+                        <a href="tel:+237671732551" class="text-blue-200 text-sm hover:text-white transition-colors">+237 671 73 25 51</a>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <div class="w-8 h-8 bg-mint/20 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fa-solid fa-map-marker-alt text-mint text-xs"></i></div>
+                        <span class="text-blue-200 text-sm">Yaoundé, Douala, Cameroun</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row items-center justify-between gap-3">
+            <p class="text-blue-300 text-xs text-center md:text-left">©️ 2026 KingTech Travel. Tous droits réservés. Filiale du groupe KingTech.</p>
+            <div class="flex items-center gap-4">
+                <a href="#" class="text-blue-300 hover:text-white text-xs transition-colors">Politique de confidentialité</a>
+                <span class="text-white/20">|</span>
+                <a href="#" class="text-blue-300 hover:text-white text-xs transition-colors">Mentions légales</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- NOTIFICATION-->
+
+<div id="toast" class="fixed bottom-6 right-6 z-50 hidden">
+    <div class="bg-royal text-white px-5 py-3.5 rounded-xl shadow-xl flex items-center gap-3 text-sm font-semibold">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-mint text-lg"></i>
+        <span id="toast-msg">Service ajouté !</span>
+    </div>
+</div>
+
+<script>
+    // ── Mobile menu ──
+    const menuBtn    = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('open');
+        const icon = menuBtn.querySelector('i');
+        icon.classList.toggle('fa-bars');
+        icon.classList.toggle('fa-times');
+    });
+
+    // ── Scroll reveal ──
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ── Sticky header ──
+    window.addEventListener('scroll', () => {
+        document.querySelector('header').classList.toggle('shadow-lg', window.scrollY > 10);
+    });
+
+    // ── Basket state ──
+    // Prices stored per item via data-price on .basket-item
+    function getItems() {
+        return Array.from(document.querySelectorAll('.basket-item'));
+    }
+
+    function formatFCFA(n) {
+        return n.toLocaleString('fr-FR') + ' FCFA';
+    }
+
+    function updateTotals() {
+        let subtotal = 0;
+        let count    = 0;
+
+        getItems().forEach(item => {
+            const price = parseInt(item.dataset.price);
+            const qty   = parseInt(item.querySelector('.qty-value').textContent);
+            const line  = price * qty;
+            item.querySelector('.item-total').innerHTML = formatFCFA(line) + '';
+            subtotal += line;
+            count    += qty;
+        });
+
+        // Apply promo
+        let discount = 0;
+        if (activePromo) {
+            discount = Math.round(subtotal * 0.10);
+            document.getElementById('discount-row').classList.remove('hidden');
+            document.getElementById('discount-val').textContent = '- ' + formatFCFA(discount);
+        }
+
+        document.getElementById('subtotal').textContent   = formatFCFA(subtotal);
+        document.getElementById('total').innerHTML        = formatFCFA(subtotal - discount) + ' <span class="text-sm font-sans font-semibold">FCFA</span>';
+        document.getElementById('item-count').textContent = getItems().length;
+        document.getElementById('nav-badge').textContent  = count;
+
+        // Empty check
+        if (getItems().length === 0) {
+            document.getElementById('basket-filled').classList.add('hidden');
+            document.getElementById('basket-empty').classList.remove('hidden');
+            document.getElementById('suggestions-section').classList.add('hidden');
+        }
+    }
+
+    // ── Qty change ──
+    function changeQty(btn, delta) {
+        const item  = btn.closest('.basket-item');
+        const span  = item.querySelector('.qty-value');
+        let qty     = parseInt(span.textContent) + delta;
+        if (qty < 1) qty = 1;
+        span.textContent = qty;
+        updateTotals();
+    }
+
+    // ── Remove item ──
+    function removeItem(btn) {
+        const item = btn.closest('.basket-item');
+        item.style.transition = 'opacity .3s ease, transform .3s ease';
+        item.style.opacity    = '0';
+        item.style.transform  = 'translateX(30px)';
+        setTimeout(() => { item.remove(); updateTotals(); }, 300);
+        showToast('Service retiré du panier', 'fa-circle-minus', '#ef4444');
+    }
+
+    // ── Clear basket ──
+    function clearBasket() {
+        getItems().forEach(item => item.remove());
+        updateTotals();
+        showToast('Panier vidé', 'fa-trash', '#ef4444');
+    }
+
+    // ── Add to basket (from suggestions) ──
+    function addToBasket(name, price) {
+        const container = document.querySelector('#basket-filled .lg\\:col-span-2 .space-y-5');
+
+        // If basket was empty, show it again
+        document.getElementById('basket-filled').classList.remove('hidden');
+        document.getElementById('basket-empty').classList.add('hidden');
+        document.getElementById('suggestions-section').classList.remove('hidden');
+
+        const newItem = document.createElement('div');
+        newItem.className = 'basket-item bg-white rounded-2xl border border-gray-100 shadow-sm p-6';
+        newItem.dataset.price = price;
+        newItem.innerHTML = `
+            <div class="flex items-start gap-5">
+                <div class="w-14 h-14 bg-mint/10 rounded-2xl flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-circle-plus text-2xl text-mint"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-bold text-orange uppercase tracking-widest">Service ajouté</span>
+                            <h3 class="font-display font-bold text-royal text-lg mt-0.5">${name}</h3>
+                        </div>
+                        <button onclick="removeItem(this)" class="remove-btn text-gray-300 text-lg flex-shrink-0 mt-1">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-between mt-4 flex-wrap gap-3">
+                        <div class="flex items-center gap-1 bg-gray-50 border border-gray-200 rounded-xl px-2 py-1">
+                            <button class="qty-btn text-gray-500" onclick="changeQty(this, -1)">−</button>
+                            <span class="qty-value w-8 text-center text-sm font-bold text-royal">1</span>
+                            <button class="qty-btn text-gray-500" onclick="changeQty(this, 1)">+</button>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-xs text-gray-400">Prix unitaire : ${price.toLocaleString('fr-FR')} FCFA</p>
+                            <p class="item-total font-display font-black text-royal text-xl">${price.toLocaleString('fr-FR')} FCFA</p>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+
+        // Insert before "Continuer" link container
+        const continueLink = container.querySelector('.text-center');
+        container.insertBefore(newItem, continueLink);
+        updateTotals();
+        showToast(`"${name}" ajouté au panier !`);
+    }
+
+    // ── Promo code ──
+    let activePromo = false;
+    const PROMO_CODES = { 'KTG2026': 10, 'VOYAGE10': 10, 'BIENVENUE': 10 };
+
+    function applyPromo() {
+        const code = document.getElementById('promo-input').value.trim().toUpperCase();
+        const msg  = document.getElementById('promo-msg');
+        msg.classList.remove('hidden');
+
+        if (PROMO_CODES[code]) {
+            activePromo = true;
+            msg.textContent = `✓ Code "${code}" appliqué — 10% de réduction !`;
+            msg.className   = 'text-xs mt-2 text-mint font-semibold';
+            updateTotals();
+            showToast('Code promo appliqué ! −10%');
+        } else {
+            activePromo = false;
+            msg.textContent = '✗ Code invalide ou expiré.';
+            msg.className   = 'text-xs mt-2 text-red-400 font-semibold';
+        }
+    }
+
+    // ── Toast ──
+    function showToast(msg, icon = 'fa-circle-check', color = '#3eb489') {
+        const toast    = document.getElementById('toast');
+        const toastMsg = document.getElementById('toast-msg');
+        const toastIcon= document.getElementById('toast-icon');
+        toastMsg.textContent  = msg;
+        toastIcon.className   = `fa-solid ${icon} text-lg`;
+        toastIcon.style.color = color;
+        toast.classList.remove('hidden');
+        clearTimeout(toast._timer);
+        toast._timer = setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    // Init
+    updateTotals();
+</script>
+
+</body>
+</html>

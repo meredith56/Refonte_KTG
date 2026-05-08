@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Panier & Inscription — KingTech Formation</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { scroll-behavior: smooth; }
+
+        /* Nav underline */
+        .nav-link { position: relative; padding-bottom: 3px; transition: color .2s; }
+        .nav-link::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: #1d4ed8; transition: width .3s; }
+        .nav-link:hover::after { width: 100%; }
+        .nav-active { color: #1d4ed8; font-weight: 700; }
+
+        /* Formation card selection */
+        .formation-card { cursor: pointer; border: 2px solid transparent; transition: all .25s ease; }
+        .formation-card:hover { border-color: #10b981; background: #f0fdf4; transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,0,0,0.10); }
+        .formation-card.selected { border-color: #1d4ed8; background: #eff6ff; transform: translateY(-4px); box-shadow: 0 12px 28px rgba(29,78,216,0.15); }
+        .formation-card.selected .check-badge { display: flex; }
+        .check-badge { display: none; }
+
+        /* FAQ accordion */
+        #mobile-menu { display: none; }
+        #mobile-menu.open { display: block; }
+
+        /* Reveal */
+        .reveal { opacity: 0; transform: translateY(30px); transition: opacity .6s ease, transform .6s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* Focus ring on inputs */
+        .form-field:focus { outline: none; border-color: #1d4ed8; box-shadow: 0 0 0 3px rgba(29,78,216,0.15); }
+
+        /* Custom select */
+        .select-field { appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%236b7280' d='M1 1l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+
+        /* Step line */
+        .step-connector { flex: 1; height: 2px; background: #e5e7eb; margin: 0 6px; position: relative; top: -14px; transition: background .4s; }
+        .step-connector.done { background: #10b981; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #1d4ed8; border-radius: 3px; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+<!-- ── HEADER ── -->
+<header class="bg-white shadow sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto flex items-center justify-between p-4 gap-6">
+
+        <div class="flex items-center gap-4">
+            <a href="../Home.html" class="text-blue-600 font-semibold flex items-center gap-2 hover:text-blue-800 transition group text-sm">
+                <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform"></i> Portail
+            </a>
+            <a href="home.html">
+                <img src="Images/logo-kingtech-formation.png" class="h-12" alt="KingTech Formation"
+                     onerror="this.outerHTML='<span class=\'font-bold text-blue-700 text-lg\'>KingTech<span class=\'text-orange-500\'>Formation</span></span>'">
+            </a>
+        </div>
+
+        <ul class="hidden md:flex items-center gap-6 font-semibold text-gray-700 text-sm">
+            <li><a href="home.html"         class="nav-link hover:text-blue-600 transition">Home</a></li>
+            <li><a href="catalog.html"      class="nav-link hover:text-blue-600 transition">Catalog</a></li>
+            <li><a href="events.html"       class="nav-link hover:text-blue-600 transition">Events</a></li>
+            <li><a href="testimonials.html" class="nav-link hover:text-blue-600 transition">Testimonials</a></li>
+            <li><a href="about_us.html"     class="nav-link hover:text-blue-600 transition">About Us</a></li>
+            <li><a href="contact_us.html"   class="nav-link hover:text-blue-600 transition">Contact</a></li>
+            <li><a href="basket.html"       class="nav-link nav-active">Basket</a></li>
+            <li><a href="help.html"         class="nav-link hover:text-blue-600 transition">Help</a></li>
+        </ul>
+
+        <bouton id="menu-btn" class="md:hidden text-blue-600 text-2xl focus:outline-none">
+            <i class="fa-solid fa-bars"></i>
+        </bouton>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="md:hidden bg-white border-t border-gray-100 px-6 pb-4">
+        <nav class="flex flex-col gap-3 pt-3">
+            <a href="home.html"         class="text-gray-700 text-sm py-1.5 border-b border-gray-100">Home</a>
+            <a href="catalog.html"      class="text-gray-700 text-sm py-1.5 border-b border-gray-100">Catalog</a>
+            <a href="events.html"       class="text-gray-700 text-sm py-1.5 border-b border-gray-100">Events</a>
+            <a href="testimonials.html" class="text-gray-700 text-sm py-1.5 border-b border-gray-100">Testimonials</a>
+            <a href="about_us.html"     class="text-gray-700 text-sm py-1.5 border-b border-gray-100">About Us</a>
+            <a href="contact_us.html"   class="text-gray-700 text-sm py-1.5 border-b border-gray-100">Contact</a>
+            <a href="basket.html"       class="text-blue-700 font-bold text-sm py-1.5 border-b border-gray-100">Basket</a>
+            <a href="help.html"         class="text-gray-700 text-sm py-1.5">Help</a>
+        </nav>
+    </div>
+</header>
+
+<!-- ── HERO MINI ── -->
+<section class="bg-blue-700 py-14 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-5 pointer-events-none">
+        <div class="absolute top-6 right-16 w-56 h-56 bg-white rounded-full"></div>
+        <div class="absolute bottom-0 left-8 w-36 h-36 bg-orange-500 rounded-full"></div>
+        <div class="absolute top-1/2 right-1/3 w-20 h-20 bg-emerald-400 rounded-full"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="flex items-center gap-2 text-blue-200 text-sm mb-4">
+            <a href="home.html" class="hover:text-white transition">Accueil</a>
+            <i class="fa-solid fa-chevron-right text-xs"></i>
+            <span class="text-white font-semibold">Panier &amp; Inscription</span>
+        </div>
+        <h1 class="text-4xl md:text-5xl font-bold text-white mb-3">
+            Mon <span class="text-orange-400">Panier</span>
+        </h1>
+        <p class="text-blue-100 text-lg max-w-xl">
+            Sélectionnez vos formations et inscrivez-vous en quelques minutes. Réponse sous 24h ouvrées.
+        </p>
+    </div>
+</section>
+
+<!-- ── ÉTAPES ── -->
+<div class="bg-white border-b border-gray-100 py-5">
+    <div class="max-w-2xl mx-auto px-6">
+        <div class="flex items-start justify-center">
+            <div class="flex flex-col items-center text-center w-28">
+                <div id="step1-c" class="w-10 h-10 rounded-full bg-blue-700 text-white flex items-center justify-center font-bold text-sm mb-1 transition-all">1</div>
+                <span class="text-xs font-bold text-blue-700">Choisir</span>
+                <span class="text-xs text-gray-400">vos formations</span>
+            </div>
+            <div id="line1" class="step-connector mt-1"></div>
+            <div class="flex flex-col items-center text-center w-28">
+                <div id="step2-c" class="w-10 h-10 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center font-bold text-sm mb-1 transition-all">2</div>
+                <span class="text-xs font-bold text-gray-500">Remplir</span>
+                <span class="text-xs text-gray-400">le formulaire</span>
+            </div>
+            <div id="line2" class="step-connector mt-1"></div>
+            <div class="flex flex-col items-center text-center w-28">
+                <div id="step3-c" class="w-10 h-10 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center font-bold text-sm mb-1 transition-all">3</div>
+                <span class="text-xs font-bold text-gray-500">Confirmer</span>
+                <span class="text-xs text-gray-400">l'inscription</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ── ÉTAPE 1 : FORMATIONS ── -->
+<section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-12 reveal">
+            <span class="inline-flex items-center gap-2 bg-emerald-400 text-white text-xs font-bold px-4 py-1.5 rounded-full mb-4">
+                <i class="fa-solid fa-1"></i> Étape 1
+            </span>
+            <h2 class="text-3xl md:text-4xl font-bold text-blue-900 mb-3">Choisissez vos formations</h2>
+            <p class="text-gray-500 max-w-xl mx-auto">Cliquez sur les formations qui vous intéressent. Vous pouvez en sélectionner plusieurs.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+
+            <!-- Formation 1 -->
+            <div class="formation-card bg-white rounded-xl shadow p-6 relative reveal"
+                 data-formation="Développement Web Full-Stack" data-prix="150000" data-duree="3 mois" onclick="toggleFormation(this)">
+                <div class="check-badge absolute top-4 right-4 w-7 h-7 bg-blue-700 rounded-full items-center justify-center shadow">
+                    <i class="fa-solid fa-check text-white text-xs"></i>
+                </div>
+                <p class="text-sm text-blue-600 font-semibold mb-1">Informatique</p>
+                <h3 class="text-lg font-bold text-gray-800 mb-2">Développement Web Full-Stack</h3>
+                <p class="text-gray-500 text-sm mb-4 leading-relaxed">Maîtrisez HTML, CSS, JavaScript, React et Node.js pour devenir développeur web complet.</p>
+                <div class="flex items-center gap-4 text-sm text-gray-500 mb-4">
+                    <span><i class="fa-solid fa-clock text-emerald-400"></i> 3 mois</span>
+                    <span><i class="fa-solid fa-user-group text-emerald-400"></i> 15 max</span>
+                    <span><i class="fa-solid fa-certificate text-emerald-400"></i> Certifiant</span>
+                </div>
+                <div class="flex items-center justify-between pt-3 border-t border-gray-100">
+                    <span class="text-orange-500 font-bold text-sm">150 000 FCFA</span>
+                    <span class="text-xs bg-blue-50 text-blue-600 px-2 py-1 rounded-full font-semibold">MINEFOP</span>
+                </div>
+            </div>
+
+            <!-- Formation 2 -->
+            <div class="formation-card bg-white rounded-xl shadow p-6 relative reveal"
+                 data-formation="Marketing Digital" data-prix="100000" data-duree="6 semaines" onclick="toggleFormation(this)" style="animation-delay:.1s">
+                <div class="check-badge absolute top-4 right-4 w-7 h-7 bg-blue-700 rounded-full items-center justify-center shadow">
+                    <i class="fa-solid fa-check text-white text-xs"></i>
+                </div>
+                <p class="text-sm text-orange-500 font-semibold mb-1">Marketing</p>
+                <h3 class="text-lg font-bold text-gray-800 mb-2">Marketing Digital</h3>
+                <p class="text-gray-500 text-sm mb-4 leading-relaxed">Apprenez à créer et gérer des campagnes marketing digitales efficaces sur tous les canaux.</p>
+                <div class="flex items-center gap-4 text-sm text-gray-500 mb-4">
+                    <span><i class="fa-solid fa-clock text-emerald-400"></i> 6 semaines</span>
+                    <span><i class="fa-solid fa-user-group text-emerald-400"></i> 20 max</span>
+                    <span><i class="fa-solid fa-certificate text-emerald-400"></i> Certifiant</span>
+                </div>
+                <div class="flex items-center justify-between pt-3 border-t border-gray-100">
+                    <span class="text-orange-500 font-bold text-sm">100 000 FCFA</span>
+                    <span class="text-xs bg-orange-50 text-orange-500 px-2 py-1 rounded-full font-semibold">Marketing</span>
+                </div>
+            </div>
+
+            <!-- Formation 3 -->
+            <div class="formation-card bg-white rounded-xl shadow p-6 relative reveal"
+                 data-formation="Gestion de Projets (PMP)" data-prix="120000" data-duree="2 mois" onclick="toggleFormation(this)" style="animation-delay:.2s">
+                <div class="check-badge absolute top-4 right-4 w-7 h-7 bg-blue-700 rounded-full items-center justify-center shadow">
+                    <i class="fa-solid fa-check text-white text-xs"></i>
+                </div>
+                <p class="text-sm text-teal-500 font-semibold mb-1">Management</p>
+                <h3 class="text-lg font-bold text-gray-800 mb-2">Gestion de Projets (PMP)</h3>
+                <p class="text-gray-500 text-sm mb-4 leading-relaxed">Préparez-vous à la certification PMP avec une formation complète en gestion de projets.</p>
+                <div class="flex items-center gap-4 text-sm text-gray-500 mb-4">
+                    <span><i class="fa-solid fa-clock text-emerald-400"></i> 2 mois</span>
+                    <span><i class="fa-solid fa-user-group text-emerald-400"></i> 12 max</span>
+                    <span><i class="fa-solid fa-certificate text-emerald-400"></i> PMP</span>
+                </div>
+                <div class="flex items-center justify-between pt-3 border-t border-gray-100">
+                    <span class="text-orange-500 font-bold text-sm">120 000 FCFA</span>
+                    <span class="text-xs bg-teal-50 text-teal-600 px-2 py-1 rounded-full font-semibold">Management</span>
+                </div>
+            </div>
+
+            <!-- Formation 4 -->
+            <div class="formation-card bg-white rounded-xl shadow p-6 relative reveal"
+                 data-formation="Comptabilité & Gestion" data-prix="90000" data-duree="2 mois" onclick="toggleFormation(this)" style="animation-delay:.3s">
+                <div class="check-badge absolute top-4 right-4 w-7 h-7 bg-blue-700 rounded-full items-center justify-center shadow">
+                    <i class="fa-solid fa-check text-white text-xs"></i>
+                </div>
+                <p class="text-sm text-blue-600 font-semibold mb-1">Finance</p>
+                <h3 class="text-lg font-bold text-gray-800 mb-2">Comptabilité &amp; Gestion</h3>
+                <p class="text-gray-500 text-sm mb-4 leading-relaxed">Maîtrisez les bases de la comptabilité et de la gestion d'entreprise pour mieux piloter vos finances.</p>
+                <div class="flex items-center gap-4 text-sm text-gray-500 mb-4">
+                    <span><i class="fa-solid fa-clock text-emerald-400"></i> 2 mois</span>
+                    <span><i class="fa-solid fa-user-group text-emerald-400"></i> 18 max</span>
+                    <span><i class="fa-solid fa-certificate text-emerald-400"></i> Certifiant</span>
+                </div>
+                <div class="flex items-center justify-between pt-3 border-t border-gray-100">
+                    <span class="text-orange-500 font-bold text-sm">90 000 FCFA</span>
+                    <span class="text-xs bg-blue-50 text-blue-600 px-2 py-1 rounded-full font-semibold">Finance</span>
+                </div>
+            </div>
+
+            <!-- Formation 5 -->
+            <div class="formation-card bg-white rounded-xl shadow p-6 relative reveal"
+                 data-formation="Infographie & PAO" data-prix="80000" data-duree="6 semaines" onclick="toggleFormation(this)" style="animation-delay:.4s">
+                <div class="check-badge absolute top-4 right-4 w-7 h-7 bg-blue-700 rounded-full items-center justify-center shadow">
+                    <i class="fa-solid fa-check text-white text-xs"></i>
+                </div>
+                <p class="text-sm text-purple-500 font-semibold mb-1">Design</p>
+                <h3 class="text-lg font-bold text-gray-800 mb-2">Infographie &amp; PAO</h3>
+                <p class="text-gray-500 text-sm mb-4 leading-relaxed">Maîtrisez Photoshop, Illustrator et InDesign pour créer des supports visuels professionnels.</p>
+                <div class="flex items-center gap-4 text-sm text-gray-500 mb-4">
+                    <span><i class="fa-solid fa-clock text-emerald-400"></i> 6 semaines</span>
+                    <span><i class="fa-solid fa-user-group text-emerald-400"></i> 15 max</span>
+                    <span><i class="fa-solid fa-certificate text-emerald-400"></i> Certifiant</span>
+                </div>
+                <div class="flex items-center justify-between pt-3 border-t border-gray-100">
+                    <span class="text-orange-500 font-bold text-sm">80 000 FCFA</span>
+                    <span class="text-xs bg-purple-50 text-purple-500 px-2 py-1 rounded-full font-semibold">Design</span>
+                </div>
+            </div>
+
+            <!-- Formation 6 -->
+            <div class="formation-card bg-white rounded-xl shadow p-6 relative reveal"
+                 data-formation="Bureautique & Outils Microsoft" data-prix="50000" data-duree="1 mois" onclick="toggleFormation(this)" style="animation-delay:.5s">
+                <div class="check-badge absolute top-4 right-4 w-7 h-7 bg-blue-700 rounded-full items-center justify-center shadow">
+                    <i class="fa-solid fa-check text-white text-xs"></i>
+                </div>
+                <p class="text-sm text-emerald-500 font-semibold mb-1">Bureautique</p>
+                <h3 class="text-lg font-bold text-gray-800 mb-2">Bureautique &amp; Outils Microsoft</h3>
+                <p class="text-gray-500 text-sm mb-4 leading-relaxed">Word, Excel, PowerPoint : maîtrisez les outils bureautiques indispensables au monde professionnel.</p>
+                <div class="flex items-center gap-4 text-sm text-gray-500 mb-4">
+                    <span><i class="fa-solid fa-clock text-emerald-400"></i> 1 mois</span>
+                    <span><i class="fa-solid fa-user-group text-emerald-400"></i> 20 max</span>
+                    <span><i class="fa-solid fa-certificate text-emerald-400"></i> Certifiant</span>
+                </div>
+                <div class="flex items-center justify-between pt-3 border-t border-gray-100">
+                    <span class="text-orange-500 font-bold text-sm">50 000 FCFA</span>
+                    <span class="text-xs bg-emerald-50 text-emerald-600 px-2 py-1 rounded-full font-semibold">Bureautique</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!--  panier -->
+        <div id="cart-summary" class="hidden bg-white rounded-xl border-2 border-blue-200 shadow-lg p-6 mb-4 reveal">
+            <div class="flex items-center justify-between mb-5">
+                <h3 class="text-xl font-bold text-blue-900">
+                    <i class="fa-solid fa-shopping-cart text-emerald-400 mr-2"></i>Récapitulatif
+                </h3>
+                <span id="cart-count" class="bg-orange-500 text-white text-xs font-bold px-3 py-1.5 rounded-full">0 formation(s)</span>
+            </div>
+            <div id="cart-items" class="space-y-3 mb-5"></div>
+            <div class="flex items-center justify-between pt-4 border-t-2 border-gray-100">
+                <span class="font-bold text-blue-900 text-lg">Total :</span>
+                <span id="cart-total" class="text-3xl font-bold text-orange-500">0 FCFA</span>
+            </div>
+            <p class="text-xs text-gray-400 mt-2"><i class="fa-solid fa-info-circle text-emerald-400 mr-1"></i>Des facilités de paiement (MTN MoMo, Orange Money) sont disponibles.</p>
+            <div class="mt-5">
+                <a href="#inscription" class="w-full flex items-center justify-center gap-2 bg-blue-700 hover:bg-blue-800 text-white font-bold py-3.5 rounded-xl text-sm transition hover:-translate-y-0.5 shadow">
+                    <i class="fa-solid fa-arrow-down"></i> Continuer vers le formulaire d'inscription
+                </a>
+            </div>
+        </div>
+
+        <!-- Hint vide -->
+        <div id="cart-hint" class="text-center py-6 text-gray-400 text-sm">
+            <i class="fa-solid fa-graduation-cap text-3xl mb-2 block text-gray-300"></i>
+            Cliquez sur une formation pour l'ajouter à votre panier
+        </div>
+
+    </div>
+</section>
+
+<!-- ── ÉTAPE 2-->
+<section class="py-16 bg-white" id="inscription">
+    <div class="max-w-4xl mx-auto px-6">
+        <div class="text-center mb-12 reveal">
+            <span class="inline-flex items-center gap-2 bg-blue-700 text-white text-xs font-bold px-4 py-1.5 rounded-full mb-4">
+                <i class="fa-solid fa-2"></i> Étape 2
+            </span>
+            <h2 class="text-3xl md:text-4xl font-bold text-blue-900 mb-3">Formulaire d'inscription</h2>
+            <p class="text-gray-500 max-w-xl mx-auto">Remplissez ce formulaire et notre équipe vous recontactera sous 24h pour confirmer votre inscription.</p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-xl border border-gray-100 p-8 reveal">
+            <div class="space-y-5" id="inscription-form">
+
+                <div class="grid md:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Nom complet <span class="text-orange-500">*</span></label>
+                        <div class="relative">
+                            <i class="fa-solid fa-user absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                            <input type="text" id="nom" placeholder="Votre nom complet"
+                                   class="form-field w-full pl-10 pr-4 py-3 rounded-lg border border-gray-200 bg-gray-50 text-sm placeholder-gray-400 transition-all">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Email <span class="text-orange-500">*</span></label>
+                        <div class="relative">
+                            <i class="fa-solid fa-envelope absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                            <input type="email" id="email" placeholder="VotreEmail@exemple.com"
+                                   class="form-field w-full pl-10 pr-4 py-3 rounded-lg border border-gray-200 bg-gray-50 text-sm placeholder-gray-400 transition-all">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Téléphone <span class="text-orange-500">*</span></label>
+                        <div class="relative">
+                            <i class="fa-solid fa-phone absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                            <input type="tel" id="telephone" placeholder="+237 6XX XX XX XX"
+                                   class="form-field w-full pl-10 pr-4 py-3 rounded-lg border border-gray-200 bg-gray-50 text-sm placeholder-gray-400 transition-all">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Niveau d'études <span class="text-orange-500">*</span></label>
+                        <div class="relative">
+                            <i class="fa-solid fa-graduation-cap absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                            <select id="niveau" class="form-field select-field w-full pl-10 pr-8 py-3 rounded-lg border border-gray-200 bg-gray-50 text-sm text-gray-700 transition-all">
+                                <option value="">Sélectionner votre niveau</option>
+                                <option value="brevet">Brevet / BEPC</option>
+                                <option value="bac">Baccalauréat</option>
+                                <option value="bts">BTS / DUT</option>
+                                <option value="licence">Licence</option>
+                                <option value="master">Master et plus</option>
+                                <option value="autre">Autre</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Formations sélectionnées <span class="text-orange-500">*</span></label>
+                    <div class="relative">
+                        <i class="fa-solid fa-list absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                        <input type="text" id="formations-input" placeholder="Sélectionnez vos formations ci-dessus" readonly
+                               class="form-field w-full pl-10 pr-4 py-3 rounded-lg border border-gray-200 bg-gray-100 text-sm text-gray-600 cursor-not-allowed">
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Mode de financement <span class="text-orange-500">*</span></label>
+                        <div class="relative">
+                            <i class="fa-solid fa-wallet absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                            <select id="financement" class="form-field select-field w-full pl-10 pr-8 py-3 rounded-lg border border-gray-200 bg-gray-50 text-sm text-gray-700 transition-all">
+                                <option value="">Mode de paiement</option>
+                                <option value="complet">Paiement complet</option>
+                                <option value="tranches">Paiement en 2 tranches</option>
+                                <option value="momo">MTN Mobile Money</option>
+                                <option value="orange">Orange Money</option>
+                                <option value="virement">Virement bancaire</option>
+                                <option value="entreprise">Prise en charge entreprise</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Disponibilité <span class="text-orange-500">*</span></label>
+                        <div class="relative">
+                            <i class="fa-solid fa-calendar absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                            <select id="disponibilite" class="form-field select-field w-full pl-10 pr-8 py-3 rounded-lg border border-gray-200 bg-gray-50 text-sm text-gray-700 transition-all">
+                                <option value="">Votre disponibilité</option>
+                                <option value="matin">Matin (8h–12h)</option>
+                                <option value="aprem">Après-midi (13h–17h)</option>
+                                <option value="soir">Soir (17h–20h)</option>
+                                <option value="samedi">Samedi</option>
+                                <option value="weekend">Week-end</option>
+                                <option value="flexible">Flexible</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Message / Précisions</label>
+                    <textarea id="message" rows="4" placeholder="Précisez votre demande (inscription, informations, financement, objectifs de carrière...)"
+                              class="form-field w-full px-4 py-3 rounded-lg border border-gray-200 bg-gray-50 text-sm placeholder-gray-400 transition-all resize-none"></textarea>
+                </div>
+
+                <button type="button" onclick="submitInscription()"
+                        class="w-full flex items-center justify-center gap-3 bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 rounded-xl shadow-lg transition hover:-translate-y-0.5 text-sm">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    Envoyer ma demande d'inscription
+                </button>
+
+                <p class="text-center text-gray-400 text-xs">
+                    <i class="fa-solid fa-shield-alt text-emerald-400 mr-1"></i>
+                    Vos données sont sécurisées et ne seront jamais partagées. Réponse sous 24h ouvrées.
+                </p>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="bg-blue-900 text-white mt-8">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-8 p-10">
+
+        <div>
+            <img src="Images/logo-kingtech-formation.png" class="h-14 mb-4"
+                 alt="KingTech Formation"
+                 onerror="this.outerHTML='<span class=\'font-bold text-white text-lg\'>KingTech<span class=\'text-orange-400\'>Formation</span></span>'">
+            <p class="text-gray-300 text-sm leading-relaxed mb-5">Centre de formation professionnelle agréé MINEFOP. Votre avenir commence ici.</p>
+            <div class="flex gap-3">
+                <a href="#" class="w-9 h-9 bg-white/10 hover:bg-orange-500 rounded-lg flex items-center justify-center transition"><i class="fa-brands fa-facebook-f text-sm"></i></a>
+                <a href="#" class="w-9 h-9 bg-white/10 hover:bg-orange-500 rounded-lg flex items-center justify-center transition"><i class="fa-brands fa-instagram text-sm"></i></a>
+                <a href="#" class="w-9 h-9 bg-white/10 hover:bg-orange-500 rounded-lg flex items-center justify-center transition"><i class="fa-brands fa-linkedin-in text-sm"></i></a>
+                <a href="#" class="w-9 h-9 bg-white/10 hover:bg-orange-500 rounded-lg flex items-center justify-center transition"><i class="fa-brands fa-whatsapp text-sm"></i></a>
+            </div>
+        </div>
+
+        <div>
+            <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-4 pb-2 border-b border-white/20">Navigation</h4>
+            <ul class="space-y-2">
+                <li><a href="home.html"         class="text-gray-300 text-sm hover:text-white flex items-center gap-2 hover:pl-1 transition-all"><i class="fa-solid fa-chevron-right text-xs text-emerald-400"></i> Accueil</a></li>
+                <li><a href="catalog.html"      class="text-gray-300 text-sm hover:text-white flex items-center gap-2 hover:pl-1 transition-all"><i class="fa-solid fa-chevron-right text-xs text-emerald-400"></i> Catalogue</a></li>
+                <li><a href="events.html"       class="text-gray-300 text-sm hover:text-white flex items-center gap-2 hover:pl-1 transition-all"><i class="fa-solid fa-chevron-right text-xs text-emerald-400"></i> Événements</a></li>
+                <li><a href="testimonials.html" class="text-gray-300 text-sm hover:text-white flex items-center gap-2 hover:pl-1 transition-all"><i class="fa-solid fa-chevron-right text-xs text-emerald-400"></i> Témoignages</a></li>
+                <li><a href="contact_us.html"   class="text-gray-300 text-sm hover:text-white flex items-center gap-2 hover:pl-1 transition-all"><i class="fa-solid fa-chevron-right text-xs text-emerald-400"></i> Contact</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-4 pb-2 border-b border-white/20">Groupe KingTech</h4>
+            <ul class="space-y-2">
+                <li><a href="../Home.html"   class="text-gray-300 text-sm hover:text-white flex items-center gap-2 hover:pl-1 transition-all"><i class="fa-solid fa-chevron-right text-xs text-emerald-400"></i> Portail KingTech</a></li>
+                <li><a href="../design/home.html" class="text-gray-300 text-sm hover:text-white flex items-center gap-2 hover:pl-1 transition-all"><i class="fa-solid fa-chevron-right text-xs text-emerald-400"></i> KingTech Design</a></li>
+                <li><a href="../travel/home.html" class="text-gray-300 text-sm hover:text-white flex items-center gap-2 hover:pl-1 transition-all"><i class="fa-solid fa-chevron-right text-xs text-emerald-400"></i> KingTech Travel</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-4 pb-2 border-b border-white/20">Contact</h4>
+            <ul class="space-y-3">
+                <li class="flex items-start gap-3">
+                    <div class="w-8 h-8 bg-emerald-400/20 rounded-lg flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-envelope text-emerald-400 text-xs"></i></div>
+                    <a href="mailto:kingtechformation@gmail.com" class="text-gray-300 text-sm hover:text-white break-all">kingtechformation@gmail.com</a>
+                </li>
+                <li class="flex items-start gap-3">
+                    <div class="w-8 h-8 bg-emerald-400/20 rounded-lg flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-phone text-emerald-400 text-xs"></i></div>
+                    <a href="tel:+237690670930" class="text-gray-300 text-sm hover:text-white">+237 690 67 09 30</a>
+                </li>
+                <li class="flex items-start gap-3">
+                    <div class="w-8 h-8 bg-emerald-400/20 rounded-lg flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-location-dot text-emerald-400 text-xs"></i></div>
+                    <span class="text-gray-300 text-sm">Yaoundé, Cameroun</span>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+    <div class="border-t border-blue-700 text-center py-4 text-sm text-gray-400">
+        &copy; 2026 KingTech Formation — Centre agréé MINEFOP &middot; Filiale du groupe KingTech. Tous droits réservés.
+    </div>
+</footer>
+
+<script>
+    // Mobile menu
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('open');
+        const icon = menuBtn.querySelector('i');
+        icon.classList.toggle('fa-bars');
+        icon.classList.toggle('fa-times');
+    });
+
+    // Scroll reveal
+    const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    // Header shadow on scroll
+    window.addEventListener('scroll', () => {
+        document.querySelector('header').classList.toggle('shadow-lg', window.scrollY > 10);
+    });
+
+    // ── Panier logic ──
+    let selectedFormations = [];
+
+    function toggleFormation(card) {
+        const nom   = card.dataset.formation;
+        const prix  = parseInt(card.dataset.prix);
+        const duree = card.dataset.duree;
+        const idx   = selectedFormations.findIndex(f => f.nom === nom);
+        if (idx > -1) {
+            selectedFormations.splice(idx, 1);
+            card.classList.remove('selected');
+        } else {
+            selectedFormations.push({ nom, prix, duree });
+            card.classList.add('selected');
+        }
+        updateCart();
+        updateSteps();
+    }
+
+    function updateCart() {
+        const summary  = document.getElementById('cart-summary');
+        const hint     = document.getElementById('cart-hint');
+        const countEl  = document.getElementById('cart-count');
+        const itemsEl  = document.getElementById('cart-items');
+        const totalEl  = document.getElementById('cart-total');
+        const inputEl  = document.getElementById('formations-input');
+
+        if (selectedFormations.length === 0) {
+            summary.classList.add('hidden');
+            hint.style.display = 'block';
+            if (inputEl) inputEl.value = '';
+            return;
+        }
+        hint.style.display = 'none';
+        summary.classList.remove('hidden');
+        countEl.textContent = selectedFormations.length + ' formation(s)';
+        itemsEl.innerHTML = selectedFormations.map(f =>
+            `<div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>
+                    <div>
+                        <span class="text-gray-800 text-sm font-semibold block">${f.nom}</span>
+                        <span class="text-gray-400 text-xs"><i class="fa-solid fa-clock mr-1"></i>${f.duree}</span>
+                    </div>
+                </div>
+                <span class="text-orange-500 font-bold text-sm">${f.prix.toLocaleString('fr-FR')} FCFA</span>
+            </div>`
+        ).join('');
+        const total = selectedFormations.reduce((acc, f) => acc + f.prix, 0);
+        totalEl.textContent = total.toLocaleString('fr-FR') + ' FCFA';
+        if (inputEl) inputEl.value = selectedFormations.map(f => f.nom).join(', ');
+    }
+
+    function updateSteps() {
+        const s2 = document.getElementById('step2-c');
+        const l1 = document.getElementById('line1');
+        if (selectedFormations.length > 0) {
+            s2.className = 'w-10 h-10 rounded-full bg-emerald-400 text-white flex items-center justify-center font-bold text-sm mb-1 transition-all';
+            l1.classList.add('done');
+        } else {
+            s2.className = 'w-10 h-10 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center font-bold text-sm mb-1 transition-all';
+            l1.classList.remove('done');
+        }
+    }
+
+    function submitInscription() {
+        const nom          = document.getElementById('nom').value.trim();
+        const email        = document.getElementById('email').value.trim();
+        const telephone    = document.getElementById('telephone').value.trim();
+        const niveau       = document.getElementById('niveau').value;
+        const financement  = document.getElementById('financement').value;
+        const disponibilite= document.getElementById('disponibilite').value;
+
+        if (!nom || !email || !telephone || !niveau || !financement || !disponibilite) {
+            alert('Veuillez remplir tous les champs obligatoires (*).');
+            return;
+        }
+        if (selectedFormations.length === 0) {
+            alert('Veuillez sélectionner au moins une formation.');
+            return;
+        }
+
+        const btn = document.querySelector('[onclick="submitInscription()"]');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Envoi en cours...';
+
+        setTimeout(() => {
+            btn.innerHTML = '<i class="fa-solid fa-check"></i> Inscription envoyée !';
+            btn.classList.replace('bg-orange-500', 'bg-emerald-500');
+            btn.classList.replace('hover:bg-orange-600', 'hover:bg-emerald-600');
+            // Step 3
+            const s3 = document.getElementById('step3-c');
+            const l2 = document.getElementById('line2');
+            s3.className = 'w-10 h-10 rounded-full bg-emerald-400 text-white flex items-center justify-center font-bold text-sm mb-1 transition-all';
+            l2.classList.add('done');
+            if (!document.getElementById('success-msg')) {
+                const el = document.createElement('div');
+                el.id = 'success-msg';
+                el.className = 'mt-4 p-5 bg-green-50 border border-green-200 rounded-xl text-green-700 text-sm font-medium text-center';
+                el.innerHTML = '<i class="fa-solid fa-circle-check text-green-500 text-2xl mb-2 block"></i>Votre demande d\'inscription a bien été envoyée !<br>Notre équipe vous recontactera dans les <strong>24h ouvrées</strong> pour confirmer votre inscription.';
+                document.getElementById('inscription-form').appendChild(el);
+            }
+        }, 2000);
+    }
+</script>
+</body>
+</html>
